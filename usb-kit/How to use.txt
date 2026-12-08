@@ -1,0 +1,44 @@
+APP INSTALLER - OFFLINE USB STICK (Windows PCs)
+================================================
+
+Copy everything in this folder onto a USB stick (32 GB or bigger is best).
+
+
+1) AT YOUR SHOP (Windows PC WITH internet)
+------------------------------------------
+a. Open "App Installer.html" from the stick.
+b. Click Windows, tick the apps you want, then open the "Offline USB" tab.
+c. Click "Download Make-Offline-USB.ps1" and save it ON THE USB STICK
+   (next to this file).
+d. Right-click Make-Offline-USB.ps1 -> "Run with PowerShell".
+   If Windows asks whether to run it, choose Open / Run once.
+   It saves each app's official installer into the "Installers" folder
+   on the stick. This takes a while for big apps.
+
+   - Run it again any time to add more apps. Apps already on the stick are skipped.
+   - To get newer versions, open PowerShell on the stick and run:
+       powershell -ExecutionPolicy Bypass -File .\Make-Offline-USB.ps1 -Refresh
+   - For old 32-bit PCs, add:  -Arch x86
+
+
+2) AT THE CUSTOMER'S PC (no internet needed)
+--------------------------------------------
+a. Plug in the stick and double-click "Install-from-USB.cmd".
+b. Click Yes on the administrator prompt.
+c. You see a numbered list of the apps on the stick.
+   Press Enter to install all of them,
+   or type numbers to pick some, for example:  1,3,5
+d. Each app installs silently. A table at the end shows "ok" or what needs a look.
+
+
+GOOD TO KNOW
+------------
+- Microsoft Store apps (WhatsApp, MusicBee, Avast) and Ninite-only apps cannot be
+  saved for offline use. The page lists them in the Offline USB tab.
+- A few apps come as a .zip or have no silent setup. The list at the end says
+  "run it by hand": open that app's folder under Installers and run the file.
+- Installers go out of date. Refresh the stick every month or two (-Refresh).
+- The shop PC needs winget 1.8 or newer (Windows 10/11 with an up-to-date
+  "App Installer" from the Microsoft Store).
+- Only the Installers folder, Install-from-USB.cmd and Install-from-USB.ps1
+  are needed at the customer's PC.
