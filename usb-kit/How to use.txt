@@ -3,6 +3,15 @@ APP INSTALLER - OFFLINE USB STICK (Windows PCs)
 
 Copy everything in this folder onto a USB stick (32 GB or bigger is best).
 
+QUICKEST WAY: double-click Start.cmd on the stick. It shows a menu with every
+job: 1 Install apps (pick a pack), 2 Install from this USB (offline),
+3 Update & tune-up, 4 Backup, 5 Restore, 6 Remove unwanted programs,
+7 PC health report. Click Yes when Windows asks for administrator rights.
+Every job adds a line to jobs.csv on the stick.
+Your own packs and tune-up/backup choices are built into Start.cmd when you
+download it from the page's "USB toolkit" tab: download a new one after you
+change them or your shop details.
+
 
 1) AT YOUR SHOP (Windows PC WITH internet)
 ------------------------------------------
