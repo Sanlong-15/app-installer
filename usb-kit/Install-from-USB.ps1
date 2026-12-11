@@ -85,6 +85,27 @@ function Get-PcHealth {
   return $L
 }
 
+# Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).
+function Get-JobPc {
+  $m = ''; $sn = ''; $w = ''
+  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $m = ("$($cs.Manufacturer) $($cs.Model)").Trim() } catch {}
+  try { $sn = "$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)".Trim() } catch {}
+  try { $w = "$((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption)".Trim() } catch {}
+  [pscustomobject]@{ Model = $m; Serial = $sn; Windows = $w }
+}
+function Add-JobLog([string]$dir, [string]$job, [string]$details, [string]$result) {
+  if (-not $dir) { return }
+  $dir = $dir.TrimEnd('\')
+  if ($env:SystemDrive -and $dir -like "$($env:SystemDrive)*") { Write-Host 'Job log skipped: run this file from your USB stick to keep a job log (jobs.csv).' -ForegroundColor DarkGray; return }
+  try {
+    $pc = Get-JobPc
+    $row = [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); PC = $env:COMPUTERNAME; Model = $pc.Model; Serial = $pc.Serial; Windows = $pc.Windows; Job = $job; Details = $details; Result = $result }
+    $f = Join-Path $dir 'jobs.csv'
+    $row | Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
+    Write-Host "Added to the job log: $f" -ForegroundColor DarkGray
+  } catch { Write-Host "Could not add to the job log: $($_.Exception.Message)" -ForegroundColor Yellow }
+}
+
 # Same silent switches winget uses when an app's file does not list its own.
 $defaultSwitches = @{
   msi      = '/quiet /norestart'
@@ -199,5 +220,6 @@ if (-not $DryRun -and $results.Count) {
   try { $rd = Join-Path $PSScriptRoot 'Reports'; New-Item -ItemType Directory -Force -Path $rd -ErrorAction Stop | Out-Null; $f = Join-Path $rd $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {}
   if ($saved.Count) { Write-Host ''; Write-Host 'Report saved:' -ForegroundColor Cyan; $saved | ForEach-Object { Write-Host "  $_" } }
   else { Write-Host 'Could not save the report.' -ForegroundColor Yellow }
+  Add-JobLog $PSScriptRoot 'Install (USB)' (($results | ForEach-Object { $_.App }) -join ', ') "$okCount of $($results.Count) installed"
 }
 Stop-Here ([int]($bad.Count -gt 0))

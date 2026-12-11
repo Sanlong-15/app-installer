@@ -31,7 +31,10 @@ c. You see a numbered list of the apps on the stick.
    Press Enter to install all of them,
    or type numbers to pick some, for example:  1,3,5
 d. Each app installs silently. A table at the end shows "ok" or what needs a look.
-e. A report is saved on the customer's Desktop and in the "Reports" folder on
+e. The job is added to jobs.csv on the stick (date, PC name, model, serial,
+   apps, result). Open it in Excel, or click "Open jobs.csv" in the page's
+   Job log section to search all your jobs.
+f. A report is saved on the customer's Desktop and in the "Reports" folder on
    the stick: your shop details, PC name, date, PC health (model, serial number,
    CPU, RAM, Windows and activation, disk health, battery wear) and each app with
    its version and result.
@@ -57,8 +60,11 @@ GOOD TO KNOW
 REPAIR JOBS: UPDATE & TUNE-UP (needs internet)
 ----------------------------------------------
 On the page, open the "Update & tune-up" tab (no apps need to be ticked), tick
-the jobs you want and download Tune-Up.cmd. On the customer's PC, double-click
-it and click Yes. It can create a restore point, update all apps, remove junk
-apps (Candy Crush, TikTok ...), list trial software, show file extensions, set
-the power plan and start Windows Update. It saves a "Tune-up report" on the
+the jobs you want and download Tune-Up.cmd ONTO YOUR USB STICK. On the
+customer's PC, double-click it from the stick and click Yes. It can create a
+restore point, update all apps, install the PC brand's official driver tool
+(Dell, Lenovo, HP, MSI, or Intel's for other Intel PCs) and list devices with
+driver problems, remove junk apps (Candy Crush, TikTok ...), list trial
+software, show file extensions, set the power plan and start Windows Update.
+Run from the stick, it also adds the job to jobs.csv on the stick. It saves a "Tune-up report" on the
 Desktop with the PC health, the jobs done and each app's old and new version.

@@ -10,6 +10,8 @@ A free page for setting up Windows and Mac computers. Tick the apps you want, ch
 - **Double-click installer** (Windows): download `Install-Apps.cmd`, double-click it on the customer's PC and click Yes.
 - **Customer report**: after installing, the script saves a report (shop details, PC name, date, PC health, apps, versions, results) on the Desktop.
 - **Update & tune-up** (Windows): `Tune-Up.cmd` creates a restore point, updates all apps, removes junk apps, lists trial software, tweaks settings and saves a tune-up report with the PC's health.
+- **Driver helper**: the tune-up installs the PC brand's official driver tool (Dell, Lenovo, HP, MSI, or Intel's) and lists devices with driver problems.
+- **Job log**: every job run from the USB stick adds a line to `jobs.csv` (date, PC, model, serial, what was done); open it in Excel or in the page's Job log.
 - **Shop details and QR card**: your shop name, phone and address on the page and on every report, plus a printable QR code card for the counter.
 - **Offline USB** (Windows): save official installers onto a USB stick at your shop, then install them on a customer's PC with no internet. See [`usb-kit/How to use.txt`](usb-kit/How%20to%20use.txt).
 
