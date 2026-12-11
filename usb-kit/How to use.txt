@@ -57,6 +57,30 @@ GOOD TO KNOW
   from the page's Shop details; you can also edit it in Notepad.
 
 
+BEFORE A WINDOWS REINSTALL: BACKUP & RESTORE (no internet needed)
+-----------------------------------------------------------------
+Backup.cmd and Restore.cmd are in this folder (or download them from the
+page's "Backup & restore" tab to choose which folders to include).
+Use a stick or external drive big enough for the customer's files.
+a. Before reinstalling: double-click Backup.cmd ON THE DRIVE and click Yes.
+   It lists every user's Desktop, Documents, Pictures, Videos, Music,
+   Downloads and Favorites with their sizes and the free space, then press
+   Enter to copy them into Backups\<PC name> <date> on the drive.
+   It also saves Chrome, Edge and Firefox bookmarks, the Wi-Fi networks with
+   passwords and the Windows product key / licence and Office version, and
+   writes a "Backup report.txt".
+b. After reinstalling: sign in AS THE CUSTOMER, double-click Restore.cmd on
+   the drive and pick the backup (Enter = newest). Files go back into their
+   folders (newer files already on the PC are kept), bookmarks go back into
+   the browsers and the Wi-Fi networks are added. A "Restore report" is saved
+   on the Desktop.
+c. Install Chrome / Firefox and open them once BEFORE restoring, so their
+   bookmarks can go straight back in. Otherwise run Restore.cmd again later.
+d. The "_Keys and WiFi" folder has Wi-Fi passwords: delete it when the job is
+   done. OneDrive files are not copied; they come back when the customer
+   signs in to OneDrive.
+
+
 REPAIR JOBS: UPDATE & TUNE-UP (needs internet)
 ----------------------------------------------
 On the page, open the "Update & tune-up" tab (no apps need to be ticked), tick
