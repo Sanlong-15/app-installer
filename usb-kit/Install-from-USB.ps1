@@ -5,7 +5,10 @@
 #   -All      install everything without asking
 #   -DryRun   only show what would be installed
 #   -NoPause  do not wait for Enter at the end
-param([switch]$All, [switch]$DryRun, [switch]$NoPause)
+#   -Shop     name printed at the top of the customer report
+# After installing it saves a report (apps, versions, date, PC name) on the Desktop
+# and in the Reports folder on the stick.
+param([switch]$All, [switch]$DryRun, [switch]$NoPause, [string]$Shop = 'App Installer')
 
 $ErrorActionPreference = 'Continue'
 $root = Join-Path $PSScriptRoot 'Installers'
@@ -22,6 +25,7 @@ if (-not $DryRun) {
     $argsList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"")
     if ($All) { $argsList += '-All' }
     if ($NoPause) { $argsList += '-NoPause' }
+    $argsList += @('-Shop', "`"$Shop`"")
     try { Start-Process powershell.exe -Verb RunAs -ArgumentList $argsList | Out-Null }
     catch { Write-Host 'Administrator rights are needed to install apps.' -ForegroundColor Yellow; Stop-Here 1 }
     exit 0
@@ -131,12 +135,12 @@ foreach ($app in $pick) {
     Write-Host "   needed first: $($d.BaseName) -> $r"
   }
   $mains = @(Get-ChildItem -LiteralPath $app.FullName -Filter *.yaml -File)
-  if (-not $mains.Count) { $results += [pscustomobject]@{ App = $app.Name; Result = 'nothing downloaded for this app' }; continue }
+  if (-not $mains.Count) { $results += [pscustomobject]@{ App = $app.Name; Version = ''; Result = 'nothing downloaded for this app' }; continue }
   foreach ($y in $mains) {
     Write-Host "   installing $($y.BaseName)..."
     $r = Install-One $y
     Write-Host "   -> $r"
-    $results += [pscustomobject]@{ App = $app.Name; Result = $r }
+    $results += [pscustomobject]@{ App = $app.Name; Version = "$((Read-Manifest $y.FullName).Version)"; Result = $r }
   }
 }
 
@@ -145,4 +149,26 @@ $results | Format-Table -AutoSize | Out-String | Write-Host
 $bad = @($results | Where-Object { $_.Result -ne 'ok' -and $_.Result -notlike 'would run*' })
 if ($bad.Count) { Write-Host "$($bad.Count) app(s) need a look (see the list above)." -ForegroundColor Yellow }
 else { Write-Host 'All done.' -ForegroundColor Green }
+
+# Customer report: a plain text receipt on the Desktop and on the stick.
+if (-not $DryRun -and $results.Count) {
+  $now = Get-Date
+  $winName = try { (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption } catch { 'Windows' }
+  $okCount = @($results | Where-Object { $_.Result -eq 'ok' }).Count
+  $lines = @("$Shop - App install report", ('=' * 60),
+    "PC name : $env:COMPUTERNAME", "System  : $winName", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), "Source  : offline USB stick", '',
+    ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))
+  foreach ($x in $results) {
+    $res = if ($x.Result -eq 'ok') { 'Installed' } else { "Not installed: $($x.Result)" }
+    $lines += ('{0,-30} {1,-16} {2}' -f $x.App, $x.Version, $res)
+  }
+  $lines += @('', "$okCount of $($results.Count) installed.")
+  $name = "Install report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt"
+  $saved = @()
+  $desk = [Environment]::GetFolderPath('Desktop')
+  if ($desk) { try { $f = Join-Path $desk $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {} }
+  try { $rd = Join-Path $PSScriptRoot 'Reports'; New-Item -ItemType Directory -Force -Path $rd -ErrorAction Stop | Out-Null; $f = Join-Path $rd $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {}
+  if ($saved.Count) { Write-Host ''; Write-Host 'Report saved:' -ForegroundColor Cyan; $saved | ForEach-Object { Write-Host "  $_" } }
+  else { Write-Host 'Could not save the report.' -ForegroundColor Yellow }
+}
 Stop-Here ([int]($bad.Count -gt 0))

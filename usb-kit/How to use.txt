@@ -8,16 +8,17 @@ Copy everything in this folder onto a USB stick (32 GB or bigger is best).
 ------------------------------------------
 a. Open "App Installer.html" from the stick.
 b. Click Windows, tick the apps you want, then open the "Offline USB" tab.
-c. Click "Download Make-Offline-USB.ps1" and save it ON THE USB STICK
-   (next to this file).
-d. Right-click Make-Offline-USB.ps1 -> "Run with PowerShell".
-   If Windows asks whether to run it, choose Open / Run once.
+c. Type your shop name in "Shop name on the report" (it is printed on the
+   customer's report), then click "Download Make-Offline-USB.cmd" and save it
+   ON THE USB STICK (next to this file).
+d. Double-click Make-Offline-USB.cmd.
+   If Windows says "Windows protected your PC", click More info -> Run anyway.
    It saves each app's official installer into the "Installers" folder
    on the stick. This takes a while for big apps.
 
    - Run it again any time to add more apps. Apps already on the stick are skipped.
-   - To get newer versions, open PowerShell on the stick and run:
-       powershell -ExecutionPolicy Bypass -File .\Make-Offline-USB.ps1 -Refresh
+   - To get newer versions, open Command Prompt on the stick and run:
+       Make-Offline-USB.cmd -Refresh
    - For old 32-bit PCs, add:  -Arch x86
 
 
@@ -29,6 +30,9 @@ c. You see a numbered list of the apps on the stick.
    Press Enter to install all of them,
    or type numbers to pick some, for example:  1,3,5
 d. Each app installs silently. A table at the end shows "ok" or what needs a look.
+e. A report is saved on the customer's Desktop and in the "Reports" folder on
+   the stick: PC name, date, and each app with its version and result.
+   Give it to the customer as a receipt, or keep the stick copy for your records.
 
 
 GOOD TO KNOW
@@ -42,3 +46,5 @@ GOOD TO KNOW
   "App Installer" from the Microsoft Store).
 - Only the Installers folder, Install-from-USB.cmd and Install-from-USB.ps1
   are needed at the customer's PC.
+- The shop name on the report comes from Install-from-USB.cmd. To change it,
+  open that file in Notepad and edit the text after -Shop.
