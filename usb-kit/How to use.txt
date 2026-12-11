@@ -6,7 +6,7 @@ Copy everything in this folder onto a USB stick (32 GB or bigger is best).
 QUICKEST WAY: double-click Start.cmd on the stick. It shows a menu with every
 job: 1 Install apps (pick a pack), 2 Install from this USB (offline),
 3 Update & tune-up, 4 Backup, 5 Restore, 6 Remove unwanted programs,
-7 PC health report. Click Yes when Windows asks for administrator rights.
+7 PC health + speed test, 8 Fresh Windows setup. Click Yes when Windows asks for administrator rights.
 Every job adds a line to jobs.csv on the stick.
 Your own packs and tune-up/backup choices are built into Start.cmd when you
 download it from the page's "USB toolkit" tab: download a new one after you
@@ -88,6 +88,31 @@ c. Install Chrome / Firefox and open them once BEFORE restoring, so their
 d. The "_Keys and WiFi" folder has Wi-Fi passwords: delete it when the job is
    done. OneDrive files are not copied; they come back when the customer
    signs in to OneDrive.
+
+
+SPEED TEST: SHOW THE CUSTOMER BEFORE AND AFTER
+----------------------------------------------
+Run menu job 7 (PC health + speed test) when the PC comes in, do your work,
+restart the PC, then run job 7 again. The second report shows start-up time,
+disk speed, CPU speed and start-up programs Before / Now with the change in %.
+The results are kept in "Speed tests.csv" on the stick (by serial number).
+The tune-up also runs a speed test before the work.
+
+
+AFTER A WINDOWS REINSTALL: FRESH WINDOWS SETUP
+----------------------------------------------
+Sign in as the customer and run Fresh-Setup.cmd (or menu job 8). It turns
+off ads and suggestions, simplifies search and the taskbar, shows file
+extensions, sets power/sleep, time zone and privacy, and quiets Edge.
+Choose the options in the page's "Fresh Windows setup" tab.
+Suggested order: Fresh setup, install apps, then Restore.cmd.
+
+
+CUSTOMER RECEIPT
+----------------
+In the page, scroll to "Customer receipt", click "Load report files" and pick
+the reports from the job (or click "Receipt" on a line in the Job log).
+Add the customer's name, phone and price, then click "Print receipt".
 
 
 REPAIR JOBS: UPDATE & TUNE-UP (needs internet)

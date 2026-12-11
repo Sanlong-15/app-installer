@@ -74,13 +74,34 @@ label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font
 .tunelist small{display:block;color:var(--muted);font-size:12.5px}
 .printcard{display:none}
 @media print{
-  body > *:not(#printCard){display:none!important}
-  .printcard{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px;width:9cm;margin:1cm auto;padding:.8cm;border:2px solid #000;border-radius:14px;color:#000;background:#fff;font-family:system-ui,sans-serif}
+  body:not(.pr-receipt) > *:not(#printCard){display:none!important}
+  body.pr-receipt > *:not(#printReceipt){display:none!important}
+  body.pr-receipt #printReceipt{display:block!important}
+  body:not(.pr-receipt) .printcard{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px;width:9cm;margin:1cm auto;padding:.8cm;border:2px solid #000;border-radius:14px;color:#000;background:#fff;font-family:system-ui,sans-serif}
   .printcard svg{width:5.5cm;height:5.5cm}
   .printcard h2{margin:0;font-size:20pt}
   .printcard p{margin:0;font-size:11pt}
   .printcard .big{font-size:14pt;font-weight:700}
 }
+.printreceipt{display:none;color:#000;background:#fff;font-size:11pt;max-width:17cm;margin:0 auto}
+.printreceipt .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #000;padding-bottom:8px}
+.printreceipt h2{margin:0;font-size:20pt}
+.printreceipt .rno{text-align:right;font-size:11pt}
+.printreceipt .rno b{font-size:16pt;letter-spacing:.05em}
+.printreceipt h3{margin:14px 0 4px;font-size:10pt;text-transform:uppercase;letter-spacing:.06em;color:#444}
+.printreceipt .work{white-space:pre-wrap;border:1px solid #999;border-radius:6px;padding:8px 10px;min-height:3cm}
+.printreceipt .tot{display:flex;justify-content:space-between;align-items:center;border:2px solid #000;border-radius:6px;padding:8px 12px;margin-top:12px;font-size:14pt}
+.printreceipt .sig{display:flex;gap:40px;margin-top:28px}
+.printreceipt .sig div{flex:1;border-top:1px solid #000;padding-top:4px;font-size:9pt}
+.printreceipt .foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:9pt;color:#333}
+.printreceipt .foot svg{width:2.2cm;height:2.2cm}
+#receipt{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#receipt h2{margin:0 0 6px;font-size:20px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.rgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.rgrid input,.rgrid select,.rgrid textarea{font:inherit;font-size:16px;color:var(--text);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.rgrid .wide{grid-column:1/-1}
+.rgrid textarea{min-height:110px;resize:vertical}
 #jobs{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 #jobs h2{margin:0 0 6px;font-size:20px}
 .jobsub{margin:0 0 10px;font-size:14px;color:var(--muted)}
@@ -186,6 +207,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
     <div class="stat"><b id="stLogos">0</b><span>with logos</span></div>
     <div class="stat"><b id="stTicked">0</b><span>ticked</span></div>
   </div>
+  <p id="appCheck" class="note" hidden></p>
 
   <div class="toolbar">
     <div class="seg" role="group" aria-label="System">
@@ -224,6 +246,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
       <button role="tab" data-tab="usb" aria-selected="false">Offline USB</button>
       <button role="tab" data-tab="tune" aria-selected="false">Update &amp; tune-up</button>
       <button role="tab" data-tab="backup" aria-selected="false">Backup &amp; restore</button>
+      <button role="tab" data-tab="fresh" aria-selected="false">Fresh Windows setup</button>
       <button role="tab" data-tab="toolkit" aria-selected="false">USB toolkit</button>
     </div>
     <div id="panel"></div>
@@ -238,6 +261,29 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
     </div>
     <div id="jobsOut"></div>
   </section>
+
+  <section id="receipt" aria-labelledby="rcH">
+    <h2 id="rcH">Customer receipt</h2>
+    <p class="jobsub">Load the report files from the job (install, tune-up, backup…) or click <b>Receipt</b> on a job log line: the PC and the work done are filled in. Add the customer, price and warranty, then print.</p>
+    <div class="row">
+      <label class="btn primary sm filebtn">Load report files<input type="file" id="rcFiles" accept=".txt,text/plain" multiple></label>
+      <button type="button" class="btn sm" id="rcClear">Clear</button>
+    </div>
+    <div class="rgrid">
+      <label>Customer name<input id="rcName" autocomplete="off"></label>
+      <label>Customer phone<input id="rcPhone" autocomplete="off" inputmode="tel"></label>
+      <label>Computer<input id="rcPc" autocomplete="off" placeholder="Model, serial number"></label>
+      <label class="wide">Work done<textarea id="rcWork" placeholder="One job per line"></textarea></label>
+      <label>Price<input id="rcPrice" autocomplete="off" placeholder="e.g. $45"></label>
+      <label>Payment<select id="rcPaid"><option>Paid - cash</option><option>Paid - card</option><option>Paid - bank transfer</option><option>Not paid yet</option></select></label>
+      <label>Warranty<input id="rcWarranty" autocomplete="off"></label>
+      <label class="wide">Notes (optional)<input id="rcNotes" autocomplete="off" placeholder="e.g. Customer's old files are on the Desktop in a folder called Old PC"></label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn primary" id="rcPrint">Print receipt</button>
+      <span class="note" id="rcNoNote" style="margin:0"></span>
+    </div>
+  </section>
 </div>
 
 <div class="bar"><div class="in">
@@ -247,6 +293,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
   <button type="button" class="btn primary" id="goBtn">Go to install ↓</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="printreceipt" id="printReceipt" aria-hidden="true"></div>
 <div class="printcard" id="printCard" aria-hidden="true">
   <h2 id="pcName"></h2>
   <p class="big">Set up your computer</p>
@@ -427,7 +474,7 @@ const CATALOG = {
   ["HWiNFO","REALiX.HWiNFO","","","","hwinfo.com"],
   ["CrystalDiskInfo","CrystalDewWorld.CrystalDiskInfo","","","","crystalmark.info"],
   ["Rufus","Rufus.Rufus","","","","rufus.ie"],
-  ["balenaEtcher","Balena.Etcher","balenaetcher","","si:balena","etcher.balena.io"],
+  ["balenaEtcher","Balena.Etcher","etcher","","si:balena","etcher.balena.io"],
   ["AutoHotkey","AutoHotkey.AutoHotkey","","","si:autohotkey","autohotkey.com"],
   ["Rectangle","","rectangle","","","rectangleapp.com"],
   ["AppCleaner","","appcleaner","","","freemacsoft.net/appcleaner"],
@@ -598,7 +645,7 @@ const ticked = new Set((Array.isArray(saved.ticked) ? saved.ticked : []).filter(
 const savedOs = saved.os === "win" || saved.os === "mac" ? saved.os : null;
 let os = savedOs || (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "mac" : "win");
 let osChosen = !!savedOs;
-let tab = ["cmd", "ninite", "script", "usb", "tune", "backup", "toolkit"].includes(saved.tab) ? saved.tab : "cmd";
+let tab = ["cmd", "ninite", "script", "usb", "tune", "backup", "fresh", "toolkit"].includes(saved.tab) ? saved.tab : "cmd";
 const logoOK = new Set();
 /* Inside a sandboxed viewer (an iframe), downloads are blocked, so the script tab offers Copy instead. */
 const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -801,6 +848,7 @@ const PS_VERSION_FN = [
   "  return ''",
   "}"
 ].join("\n");
+const PS_SPEED = "# Speed test: start-up time, disk speed, CPU speed and start-up programs. Results are kept in\n# \"Speed tests.csv\" on the USB stick, so the next test on the same PC shows before and after.\nfunction Get-SpeedNow {\n  $drive = if ($env:SystemDrive) { $env:SystemDrive.TrimEnd(':') } else { 'C' }\n  $r = [ordered]@{ Boot = ''; Read = ''; Write = ''; Cpu = ''; Startup = '' }\n  try {\n    $ev = Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Diagnostics-Performance/Operational'; Id = 100 } -MaxEvents 1 -ErrorAction Stop\n    $ms = ([xml]$ev.ToXml()).Event.EventData.Data | Where-Object { $_.Name -eq 'BootTime' } | ForEach-Object { [double]$_.'#text' }\n    if ($ms) { $r.Boot = [math]::Round($ms / 1000, 1) }\n  } catch {}\n  $ws = Get-Command winsat.exe -ErrorAction SilentlyContinue\n  if ($ws) {\n    foreach ($k in 'Read', 'Write') {\n      try {\n        $o = & $ws.Source disk -seq ('-' + $k.ToLower()) -drive $drive 2>$null | Out-String\n        if ($o -match '([\\d.,]+)\\s*MB/s') { $r[$k] = [math]::Round([double]($matches[1] -replace ',', ''), 0) }\n      } catch {}\n    }\n  }\n  if (-not $r.Write) {\n    # No winsat (or no admin rights): time writing a 256 MB file straight to the disk.\n    $f = Join-Path ([IO.Path]::GetTempPath()) 'qf-speed.tmp'\n    try {\n      $buf = New-Object byte[] (4MB); (New-Object Random 7).NextBytes($buf)\n      $sw = [Diagnostics.Stopwatch]::StartNew()\n      $fs = New-Object IO.FileStream($f, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None, 4MB, [IO.FileOptions]::WriteThrough)\n      for ($i = 0; $i -lt 64; $i++) { $fs.Write($buf, 0, $buf.Length) }\n      $fs.Flush($true); $fs.Close(); $sw.Stop()\n      $r.Write = [math]::Round(256 / $sw.Elapsed.TotalSeconds, 0)\n    } catch {} finally { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }\n  }\n  try {\n    $data = New-Object byte[] (32MB); (New-Object Random 3).NextBytes($data)\n    $sha = [Security.Cryptography.SHA256]::Create()\n    $null = $sha.ComputeHash($data)  # warm up\n    $sw = [Diagnostics.Stopwatch]::StartNew(); for ($i = 0; $i -lt 8; $i++) { $null = $sha.ComputeHash($data) }; $sw.Stop()\n    $r.Cpu = [math]::Round(256 / $sw.Elapsed.TotalSeconds, 0)\n  } catch {}\n  try { $r.Startup = @(Get-CimInstance Win32_StartupCommand -ErrorAction Stop).Count } catch {}\n  [pscustomobject]$r\n}\nfunction Invoke-SpeedTest([string]$dir) {\n  Write-Host 'Speed test (about 1 minute)...' -ForegroundColor Cyan\n  $now = Get-SpeedNow\n  $pc = Get-JobPc\n  $key = if ($pc.Serial) { $pc.Serial } else { $env:COMPUTERNAME }\n  $prev = $null; $f = $null\n  if ($dir) {\n    $dir = $dir.TrimEnd('\\')\n    if (-not ($env:SystemDrive -and $dir -like \"$($env:SystemDrive)*\")) { $f = Join-Path $dir 'Speed tests.csv' }\n  }\n  if ($f -and (Test-Path -LiteralPath $f)) { $prev = @(Import-Csv -LiteralPath $f | Where-Object { $_.Key -eq $key }) | Select-Object -Last 1 }\n  $rows = @(\n    @('Start-up time (s)', 'Boot', 'lower'), @('Disk read (MB/s)', 'Read', 'higher'), @('Disk write (MB/s)', 'Write', 'higher'),\n    @('CPU speed (MB/s)', 'Cpu', 'higher'), @('Start-up programs', 'Startup', 'lower'))\n  $out = @()\n  if ($prev) { $out += ('{0,-20} {1,18} {2,10}  {3}' -f 'Test', \"Before ($($prev.Date.Substring(0, 10)))\", 'Now', 'Change') }\n  else { $out += ('{0,-20} {1,10}' -f 'Test', 'Now') }\n  foreach ($x in $rows) {\n    $n = \"$($now.($x[1]))\"; if (-not $n) { $n = 'n/a' }\n    if ($prev) {\n      $b = \"$($prev.($x[1]))\"; if (-not $b) { $b = 'n/a' }; $ch = ''\n      if ($b -ne 'n/a' -and $n -ne 'n/a' -and [double]$b -gt 0) {\n        $pct = [math]::Round(([double]$n - [double]$b) / [double]$b * 100)\n        $better = if ($x[2] -eq 'lower') { $pct -lt 0 } else { $pct -gt 0 }\n        $ch = if ($pct -eq 0) { 'same' } elseif ($better) { \"$([math]::Abs($pct))% better\" } else { \"$([math]::Abs($pct))% worse\" }\n      }\n      $out += ('{0,-20} {1,18} {2,10}  {3}' -f $x[0], $b, $n, $ch)\n    } else { $out += ('{0,-20} {1,10}' -f $x[0], $n) }\n  }\n  if (-not $prev) { $out += 'First test of this PC. Run the speed test again after your work (and a restart) to show before and after.' }\n  if ($f) {\n    try {\n      [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); Key = $key; PC = $env:COMPUTERNAME; Boot = $now.Boot; Read = $now.Read; Write = $now.Write; Cpu = $now.Cpu; Startup = $now.Startup } |\n        Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop\n    } catch {}\n  } else { $out += '(Not saved for before/after: run it from your USB stick.)' }\n  $out\n}";
 const PS_REMOVE = "# Remove unwanted programs: lists what is installed, marks likely junk with *, and removes the ones you pick.\n$junkRx = 'McAfee|Norton|WildTangent|Toolbar|Booking\\.com|ExpressVPN|Web Companion|Driver ?(Booster|Easy|Updater|Support)|PC ?(Cleaner|Optimizer|Accelerate|App Store)|Advanced SystemCare|Segurazo|Reimage|Restoro|Trial'\n$uninstKeys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'\nfunction Get-InstalledPrograms {\n  @(Get-ItemProperty $uninstKeys -ErrorAction SilentlyContinue |\n    Where-Object { $_.DisplayName -and $_.SystemComponent -ne 1 -and -not $_.ParentKeyName -and $_.DisplayName -notmatch '^(Microsoft Visual C\\+\\+|Microsoft \\.NET|Microsoft Windows Desktop Runtime|Microsoft Edge|Microsoft Update Health|Windows |Update for )' } |\n    Sort-Object DisplayName -Unique |\n    ForEach-Object { [pscustomobject]@{ Name = $_.DisplayName; Publisher = \"$($_.Publisher)\"; Key = $_.PSChildName; Msi = ($_.WindowsInstaller -eq 1); Quiet = $_.QuietUninstallString; Junk = ($_.DisplayName -match $junkRx) } } |\n    Sort-Object @{ Expression = { -not $_.Junk } }, Name)\n}\nfunction Remove-Program($p) {\n  if ($p.Msi -and $p.Key -match '^\\{[0-9A-Fa-f-]{36}\\}$') {\n    $pr = Start-Process msiexec.exe -ArgumentList \"/x $($p.Key) /qn /norestart\" -Wait -PassThru\n    if ($pr.ExitCode -in 0, 1605, 3010, 1641) { return }\n  }\n  if (Get-Command winget -ErrorAction SilentlyContinue) {\n    winget uninstall --name \"$($p.Name)\" --exact --silent --accept-source-agreements --disable-interactivity | Out-Null\n    if ($LASTEXITCODE -eq 0) { return }\n  }\n  if ($p.Quiet) { Start-Process cmd.exe -ArgumentList \"/c $($p.Quiet)\" -Wait | Out-Null }\n}\nfunction Invoke-RemovePrograms {\n  $out = @()\n  $progs = @(Get-InstalledPrograms)\n  if (-not $progs.Count) { return @('Remove programs: none found') }\n  Write-Host ''\n  Write-Host \"Installed programs ($($progs.Count)). * = probably unwanted (trials, toolbars, 'PC cleaners'):\" -ForegroundColor Cyan\n  for ($i = 0; $i -lt $progs.Count; $i++) { Write-Host ('{0,4}. {1} {2}  {3}' -f ($i + 1), $(if ($progs[$i].Junk) { '*' } else { ' ' }), $progs[$i].Name, $progs[$i].Publisher) }\n  $sug = @($progs | Where-Object { $_.Junk })\n  Write-Host ''\n  $a = Read-Host \"Type numbers to remove (for example 2,5), S for all * ($($sug.Count)), or press Enter to remove nothing\"\n  if ($a -match '^\\s*[sS]\\s*$') { $pick = $sug }\n  else { $pick = @($a -split '[,\\s]+' | Where-Object { $_ -match '^\\d+$' } | ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $progs.Count } | Select-Object -Unique | ForEach-Object { $progs[$_ - 1] }) }\n  if (-not $pick.Count) { return @('Remove programs: nothing picked') }\n  Write-Host ''\n  $pick | ForEach-Object { Write-Host \"  - $($_.Name)\" }\n  if ((Read-Host \"Remove these $($pick.Count) program(s)? Type Y to confirm\") -notmatch '^[yY]') { return @('Remove programs: cancelled') }\n  foreach ($p in $pick) { Write-Host \"Removing $($p.Name)...\" -ForegroundColor Cyan; Remove-Program $p }\n  $left = @(Get-InstalledPrograms | ForEach-Object { $_.Name })\n  $gone = @($pick | Where-Object { $left -notcontains $_.Name } | ForEach-Object { $_.Name })\n  $still = @($pick | Where-Object { $left -contains $_.Name } | ForEach-Object { $_.Name })\n  if ($gone.Count) { $out += \"Removed programs: $($gone -join ', ')\" }\n  if ($still.Count) {\n    $out += \"Still installed, remove by hand in Settings > Apps: $($still -join ', ')\"\n    if ($still -match 'McAfee') { $out += 'For McAfee, the McAfee Consumer Product Removal tool (MCPR) from mcafee.com removes it completely.' }\n  }\n  return $out\n}";
 const PS_MENU = "$ErrorActionPreference = 'Continue'\n$here = if ($env:AI_DIR) { $env:AI_DIR.TrimEnd('\\') } elseif ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }\n$PsExe = 'powershell.exe'\nfunction Test-Admin { try { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $false } }\n# Each job is a separate script, kept here as base64 so nothing in it can break this file.\nfunction Invoke-Job([string]$title, [string]$b64, [bool]$admin) {\n  $body = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64))\n  $f = Join-Path ([IO.Path]::GetTempPath()) ('qf-toolkit-' + [guid]::NewGuid().ToString('N').Substring(0, 8) + '.ps1')\n  $pre = '$env:AI_DIR = ' + \"'\" + ($here + '\\').Replace(\"'\", \"''\") + \"'\" + '; $env:AI_SELF = ''toolkit'''\n  Set-Content -LiteralPath $f -Value @($pre, $body) -Encoding UTF8\n  Write-Host ''\n  if ($admin -and -not (Test-Admin)) {\n    Write-Host \"$title needs administrator rights: click Yes. It opens in its own window; come back here when it is done.\" -ForegroundColor Cyan\n    try { Start-Process $PsExe -Verb RunAs -Wait -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"`\"$f`\"\") }\n    catch { Write-Host 'Cancelled (no administrator rights).' -ForegroundColor Yellow }\n  } else { & $PsExe -NoProfile -ExecutionPolicy Bypass -File $f }\n  Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue\n}\nwhile ($true) {\n  Write-Host ''\n  Write-Host ('=' * 56) -ForegroundColor DarkGray\n  Write-Host \"  $ShopTitle - toolkit    PC: $env:COMPUTERNAME\" -ForegroundColor Cyan\n  Write-Host ('=' * 56) -ForegroundColor DarkGray\n  for ($i = 0; $i -lt $Menu.Count; $i++) { Write-Host ('  {0}. {1}' -f ($i + 1), $Menu[$i].Title) }\n  Write-Host '  0. Close'\n  $c = Read-Host 'Type a number'\n  if ($null -eq $c) { break }\n  if ($c -eq '0' -or $c -match '^[qQ]') { break }\n  if ($c -notmatch '^\\d+$' -or [int]$c -lt 1 -or [int]$c -gt $Menu.Count) { continue }\n  $m = $Menu[[int]$c - 1]\n  if ($m.Kind -eq 'packs') {\n    Write-Host ''\n    for ($i = 0; $i -lt $Packs.Count; $i++) { Write-Host ('  {0}. {1}' -f ($i + 1), $Packs[$i].Title) }\n    $p = Read-Host 'Which apps? Type a number (Enter = back)'\n    if ($p -match '^\\d+$' -and [int]$p -ge 1 -and [int]$p -le $Packs.Count) { Invoke-Job $Packs[[int]$p - 1].Title $Packs[[int]$p - 1].B64 $true }\n  } elseif ($m.Kind -eq 'usb') {\n    $u = Join-Path $here 'Install-from-USB.ps1'\n    if (Test-Path -LiteralPath $u) { & $PsExe -NoProfile -ExecutionPolicy Bypass -File $u }\n    else { Write-Host 'No offline installers on this stick yet. Make them at the shop with Make-Offline-USB.cmd (page: Offline USB tab).' -ForegroundColor Yellow }\n  } else { Invoke-Job $m.Title $m.B64 $m.Admin }\n}";
 const PS_JOBLOG = "# Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).\nfunction Get-JobPc {\n  $m = ''; $sn = ''; $w = ''\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $m = (\"$($cs.Manufacturer) $($cs.Model)\").Trim() } catch {}\n  try { $sn = \"$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\".Trim() } catch {}\n  try { $w = \"$((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption)\".Trim() } catch {}\n  [pscustomobject]@{ Model = $m; Serial = $sn; Windows = $w }\n}\nfunction Add-JobLog([string]$dir, [string]$job, [string]$details, [string]$result) {\n  if (-not $dir) { return }\n  $dir = $dir.TrimEnd('\\')\n  if ($env:SystemDrive -and $dir -like \"$($env:SystemDrive)*\") { Write-Host 'Job log skipped: run this file from your USB stick to keep a job log (jobs.csv).' -ForegroundColor DarkGray; return }\n  try {\n    $pc = Get-JobPc\n    $row = [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); PC = $env:COMPUTERNAME; Model = $pc.Model; Serial = $pc.Serial; Windows = $pc.Windows; Job = $job; Details = $details; Result = $result }\n    $f = Join-Path $dir 'jobs.csv'\n    $row | Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop\n    Write-Host \"Added to the job log: $f\" -ForegroundColor DarkGray\n  } catch { Write-Host \"Could not add to the job log: $($_.Exception.Message)\" -ForegroundColor Yellow }\n}";
@@ -917,6 +965,7 @@ function renderInstall(){
   panel.innerHTML = "";
   document.getElementById("copyBtn").disabled = !list.length;
   if (tab === "tune") { document.getElementById("instSub").textContent = "Update apps, clean up and check the health of a customer's PC."; renderTune(); return; }
+  if (tab === "fresh") { document.getElementById("instSub").textContent = "Set up a newly installed Windows the way customers like it, in one click."; renderFresh(); return; }
   if (tab === "toolkit") { document.getElementById("instSub").textContent = "Every job in one Start.cmd with a menu, for your USB stick."; renderToolkit(); return; }
   if (tab === "backup") { document.getElementById("instSub").textContent = "Save a customer's files, bookmarks, Wi-Fi and keys before reinstalling Windows, then put them back."; renderBackup(); return; }
   if (list.length) renderAuto(list, sys);
@@ -1035,6 +1084,7 @@ function shopField(){
 /* ---------- update & tune-up ---------- */
 const TUNE_KEY = "app-installer-tune";
 const TUNE_OPTS = [
+  ["speed", true, "Speed test (before and after)", "Measures start-up time, disk speed, CPU speed and start-up programs before the work, and saves them on the stick. After the restart, run 'PC health + speed test' from Start.cmd to show the customer before and after."],
   ["restore", true, "Create a restore point first", "So you can undo everything from System Restore."],
   ["update", true, "Update all installed apps", "Uses winget. The report lists each app's old and new version."],
   ["remove", true, "Remove unwanted programs", "Lists the installed programs on the PC, marks trials, toolbars and 'PC cleaners' with *, and removes the ones you pick (it asks first)."],
@@ -1053,12 +1103,13 @@ function tuneScript(){
   const o = tuneOpts(), T = TUNE_PS;
   return [
     T.head.replace("$health = @(Get-PcHealth)", "").trimEnd(),
-    PS_HEALTH, PS_JOBLOG, o.update ? T.upgrades_fn : "", o.remove ? PS_REMOVE : "",
-    "$health = @(Get-PcHealth)",
+    PS_HEALTH, PS_JOBLOG, o.update ? T.upgrades_fn : "", o.remove ? PS_REMOVE : "", o.speed ? PS_SPEED : "",
+    "$health = @(Get-PcHealth)", "$speed = @()", o.speed && "$speed = @(Invoke-SpeedTest $env:AI_DIR)",
     o.restore && T.restore, o.remove && "$log += @(Invoke-RemovePrograms)", o.junk && T.junk, o.drivers && T.drivers, o.ext && T.ext, o.power && T.power, o.update && T.update, o.trial && T.trial, o.wu && T.wu,
     "# Report",
     "$now = Get-Date",
     `$lines = ${psArr(shopHeader("Update & tune-up report"))} + @(('=' * 76), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '', 'PC HEALTH') + $health`,
+    "if ($speed.Count) { $lines += @('', 'SPEED TEST (measured before the work, compared with the last test of this PC)') + $speed }",
     T.report
   ].filter(Boolean).join("\n");
 }
@@ -1153,16 +1204,64 @@ function renderBackup(){
   const det = el("details"); det.append(el("summary", {}, "Show the Backup script")); det.append(el("pre", {}, b1())); panel.append(det);
   panel.append(shopField());
 }
+/* ---------- Fresh Windows setup ---------- */
+const PS_FRESH = "# Fresh Windows setup - App Installer. Run it right after installing Windows, signed in as the customer.\n# Changes this user's settings (and a few PC settings when it has administrator rights).\n$ErrorActionPreference = 'Continue'\n$log = @()\nfunction Set-Reg([string]$path, [string]$name, $value, [string]$type = 'DWord') {\n  try {\n    if (-not (Test-Path -LiteralPath $path)) { New-Item -Path $path -Force -ErrorAction Stop | Out-Null }\n    New-ItemProperty -LiteralPath $path -Name $name -Value $value -PropertyType $type -Force -ErrorAction Stop | Out-Null\n    return $true\n  } catch { return $false }\n}\n$isAdmin = $false\ntry { $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch {}\n$build = 0; try { $build = [int](Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction Stop).CurrentBuildNumber } catch {}\n$win11 = $build -ge 22000\n$cdm = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager'\n$adv = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'\nWrite-Host \"Fresh Windows setup for $env:USERNAME on $env:COMPUTERNAME...\" -ForegroundColor Cyan\n\nif ($Opt.ads) {\n  $ok = $true\n  foreach ($n in 'SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled', 'SubscribedContent-338393Enabled', 'SubscribedContent-353694Enabled', 'SubscribedContent-353696Enabled', 'SubscribedContent-310093Enabled', 'SystemPaneSuggestionsEnabled', 'SilentInstalledAppsEnabled', 'SoftLandingEnabled', 'PreInstalledAppsEnabled', 'OemPreInstalledAppsEnabled', 'RotatingLockScreenOverlayEnabled') { $ok = (Set-Reg $cdm $n 0) -and $ok }\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo' 'Enabled' 0) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement' 'ScoobeSystemSettingEnabled' 0) -and $ok\n  $ok = (Set-Reg $adv 'Start_IrisRecommendations' 0) -and $ok\n  $log += $(if ($ok) { 'Ads, tips and suggested apps turned off (Start, lock screen, \"finish setting up\" screens)' } else { 'Ads and suggestions: some settings could not be changed' })\n}\nif ($Opt.search) {\n  $ok = Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search' 'SearchboxTaskbarMode' 1\n  $ok = (Set-Reg 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer' 'DisableSearchBoxSuggestions' 1) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings' 'IsDynamicSearchBoxEnabled' 0) -and $ok\n  $log += $(if ($ok) { 'Search: small search icon on the taskbar, no Bing web results in Start' } else { 'Search settings could not all be changed' })\n}\nif ($Opt.taskbar) {\n  $done = @(); $hand = \n  if (Set-Reg $adv 'ShowTaskViewButton' 0) { $done += 'Task view' }\n  if ($win11) {\n    if (Set-Reg $adv 'TaskbarMn' 0) { $done += 'Chat' }\n    if (Set-Reg $adv 'TaskbarDa' 0) { $done += 'Widgets' } else { $hand = ' Widgets: turn off by hand in Settings > Personalisation > Taskbar (Windows blocks this change).' }\n  } else {\n    if (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds' 'ShellFeedsTaskbarViewMode' 2) { $done += 'News and interests' }\n    Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\People' 'PeopleBand' 0 | Out-Null\n  }\n  if ($Opt.left -and $win11) { if (Set-Reg $adv 'TaskbarAl' 0) { $done += 'Start button moved to the left' } }\n  $log += \"Taskbar tidied: $($done -join ', ') hidden.$hand\"\n}\nif ($Opt.explorer) {\n  $ok = Set-Reg $adv 'HideFileExt' 0\n  $ok = (Set-Reg $adv 'LaunchTo' 1) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel' '{20D04FE0-3AEA-1069-A2D8-08002B30309D}' 0) -and $ok\n  $log += $(if ($ok) { 'File Explorer: shows file extensions, opens on \"This PC\", This PC icon on the desktop' } else { 'File Explorer settings could not all be changed' })\n}\nif ($Opt.power) {\n  $laptop = $false; try { $laptop = [bool](Get-CimInstance Win32_Battery -ErrorAction Stop) } catch {}\n  & powercfg /change monitor-timeout-ac 15 2>$null | Out-Null\n  & powercfg /change standby-timeout-ac $(if ($laptop) { 30 } else { 0 }) 2>$null | Out-Null\n  & powercfg /change monitor-timeout-dc 5 2>$null | Out-Null\n  & powercfg /change standby-timeout-dc 15 2>$null | Out-Null\n  $log += $(if ($laptop) { 'Power: plugged in, screen off 15 min and sleep 30 min; on battery 5 / 15 min' } else { 'Power: screen off after 15 min, the PC never sleeps' })\n}\nif ($Opt.time) {\n  if ($isAdmin) {\n    Set-Reg 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\tzautoupdate' 'Start' 3 | Out-Null\n    Set-Reg 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters' 'Type' 'NTP' 'String' | Out-Null\n    try { Start-Service w32time -ErrorAction Stop; & w32tm /resync /force 2>$null | Out-Null } catch {}\n    $tz = ''; try { $tz = (Get-TimeZone).DisplayName } catch {}\n    $log += \"Time: set time zone automatically and synced the clock (now: $tz)\"\n  } else { $log += 'Time zone: skipped (needs administrator rights)' }\n}\nif ($Opt.privacy) {\n  $ok = Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy' 'TailoredExperiencesWithDiagnosticDataEnabled' 0\n  $ok = (Set-Reg 'HKCU:\\Control Panel\\International\\User Profile' 'HttpAcceptLanguageOptOut' 1) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' 'Start_TrackProgs' 0) -and $ok\n  $log += $(if ($ok) { 'Privacy: no tailored ads from diagnostic data, websites cannot read the language list' } else { 'Privacy settings could not all be changed' })\n}\nif ($Opt.edge) {\n  if ($isAdmin) {\n    $e = 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge'\n    $ok = Set-Reg $e 'HideFirstRunExperience' 1\n    $ok = (Set-Reg $e 'ShowRecommendationsEnabled' 0) -and $ok\n    $ok = (Set-Reg $e 'PromotionalTabsEnabled' 0) -and $ok\n    $log += $(if ($ok) { 'Edge: no first-run pages or pop-up promotions' } else { 'Edge settings could not all be changed' })\n  } else { $log += 'Edge: skipped (needs administrator rights)' }\n}\n# Restart Explorer so taskbar and Explorer changes show now\ntry { Get-Process explorer -ErrorAction Stop | Stop-Process -Force -ErrorAction Stop; Start-Sleep -Seconds 2; if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe } } catch {}\n\n$now = Get-Date\n$lines = @(Get-ShopHeader 'Fresh Windows setup') + @(('=' * 60), \"PC name : $env:COMPUTERNAME\", \"User    : $env:USERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '', 'DONE') + @($log | ForEach-Object { \"- $_\" })\n$lines += @('', 'Some changes show fully after signing out and in again.')\nWrite-Host ''; $log | ForEach-Object { Write-Host \"  $_\" }\n$f = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Setup report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\ntry { Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $f -Leaf)\" -ForegroundColor Cyan } catch {}\nAdd-JobLog $env:AI_DIR 'Fresh Windows setup' ($log -join '; ') 'done'\nWrite-Host ''\nWrite-Host 'Fresh setup finished. Sign out and in again to see every change.' -ForegroundColor Green\nif ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }";
+const FRESH_KEY = "app-installer-fresh";
+const FRESH_OPTS = [
+  ["ads", true, "Turn off ads and suggestions", "Suggested apps in Start, tips, lock screen ads, the advertising ID and the “Let's finish setting up your device” screens."],
+  ["search", true, "Simple search", "A small search icon instead of the wide search box, and no Bing web results when searching in Start."],
+  ["taskbar", true, "Tidy the taskbar", "Hides Task view, Chat and Widgets (Windows 11) or News and interests (Windows 10)."],
+  ["left", false, "Start button on the left (Windows 11)", "For customers used to Windows 10."],
+  ["explorer", true, "File Explorer", "Shows file extensions, opens on This PC, and puts a This PC icon on the desktop."],
+  ["power", true, "Power and sleep", "Desktops: screen off after 15 minutes and never sleep. Laptops: 15/30 minutes plugged in, 5/15 on battery."],
+  ["time", true, "Time zone and clock", "Sets the time zone automatically and syncs the clock."],
+  ["privacy", true, "Privacy", "No tailored ads from diagnostic data, and websites cannot read the language list."],
+  ["edge", true, "Quiet Edge", "Skips Edge's first-run pages and stops its pop-up promotions."]
+];
+function freshOpts(){
+  let v = {}; try { v = JSON.parse(localStorage.getItem(FRESH_KEY)) || {}; } catch(e) {}
+  const o = {}; FRESH_OPTS.forEach(([k, d]) => o[k] = typeof v[k] === "boolean" ? v[k] : d); return o;
+}
+function freshScript(){
+  const o = freshOpts();
+  return ["# Fresh-Setup.cmd - App Installer",
+    "$Opt = @{ " + FRESH_OPTS.map(([k]) => `${k} = $${o[k]}`).join("; ") + " }",
+    psShopFn(), PS_JOBLOG, PS_FRESH].join("\n");
+}
+function renderFresh(){
+  if (os !== "win") { panel.append(el("p", {className:"note"}, "Fresh Windows setup is for Windows PCs. Switch to Windows to use it.")); return; }
+  panel.append(el("p", {className:"note"}, "Run it right after installing Windows (or on a new PC), signed in as the customer, before restoring their files. Tick what you want:"));
+  const ul = el("ul", {className:"tunelist"}), o = freshOpts();
+  FRESH_OPTS.forEach(([k, , label, help]) => {
+    const li = el("li"), lab = el("label"), cb = el("input", {type:"checkbox", checked: o[k]});
+    cb.onchange = () => { const n = freshOpts(); n[k] = cb.checked; try { localStorage.setItem(FRESH_KEY, JSON.stringify(n)); } catch(e) {} renderInstall(); };
+    const txt = el("span", {}, label); txt.append(el("small", {}, help));
+    lab.append(cb, txt); li.append(lab); ul.append(li);
+  });
+  panel.append(ul);
+  panel.append(el("p", {className:"note"}, "It only changes settings: nothing is installed or removed, and everything can be changed back in Settings. The customer's account must be an administrator (the first account on a new PC always is). A Setup report is saved on the Desktop. The screen flickers once when the taskbar restarts."));
+  const body = () => asCmd(freshScript(), true);
+  const row = el("div", {className:"row"});
+  const d = el("button", {className:"btn primary", type:"button"}, "Download Fresh-Setup.cmd"); d.onclick = () => download("Fresh-Setup.cmd", body());
+  const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
+  EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row);
+  if (EMBEDDED) panel.append(el("p", {className:"note"}, "Paste it into Notepad and save it as Fresh-Setup.cmd (Save as type: All files)."));
+  const det = el("details"); det.append(el("summary", {}, "Show the script")); det.append(el("pre", {}, body())); panel.append(det);
+  panel.append(shopField());
+}
+
 /* ---------- USB toolkit: one Start.cmd with a menu ---------- */
 const b64 = t => btoa(unescape(encodeURIComponent(t)));
 function healthJob(){
-  return [PS_HEALTH, psShopFn(), PS_JOBLOG,
+  return [PS_HEALTH, PS_SPEED, psShopFn(), PS_JOBLOG,
+    "Write-Host 'Checking this PC...' -ForegroundColor Cyan",
+    "$health = @(Get-PcHealth); $speed = @(Invoke-SpeedTest $env:AI_DIR)",
     "$now = Get-Date",
-    "$lines = @(Get-ShopHeader 'PC health report') + @(('=' * 60), \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '') + @(Get-PcHealth)",
+    "$lines = @(Get-ShopHeader 'PC health report') + @(('=' * 60), \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '') + $health + @('', 'SPEED TEST') + $speed",
     "$lines | ForEach-Object { Write-Host $_ }",
     "$f = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Health report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"",
     "try { Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $f -Leaf)\" -ForegroundColor Cyan } catch {}",
-    "Add-JobLog $env:AI_DIR 'Health check' '' 'report saved'",
+    "Add-JobLog $env:AI_DIR 'Health + speed test' ((@($speed | Select-Object -Skip 1 -First 5) -replace '\\s{2,}', ' ') -join '; ') 'report saved'",
     "if ($env:AI_SELF) { Read-Host 'Press Enter to go back' | Out-Null }"].join("\n");
 }
 function removeJob(){
@@ -1206,7 +1305,8 @@ function toolkitScript(){
      entry("Backup customer files (before a reinstall)", "job", backupScript(), true),
      entry("Restore customer files (after a reinstall)", "job", restoreScript(), false),
      entry("Remove unwanted programs", "job", removeJob(), true),
-     entry("PC health report only", "job", healthJob(), false)].join(",\n"),
+     entry("PC health + speed test", "job", healthJob(), true),
+     entry("Fresh Windows setup (after a reinstall)", "job", freshScript(), true)].join(",\n"),
     ")",
     PS_MENU
   ].join("\n");
@@ -1220,9 +1320,10 @@ function renderToolkit(){
    "Update & tune-up, with the jobs ticked in the Update & tune-up tab",
    "Backup and Restore customer files, with the choices from the Backup & restore tab",
    "Remove unwanted programs (it lists them and asks first)",
-   "PC health report only"].forEach(t => ol.append(el("li", {}, t)));
+   "PC health + speed test: run it when the PC comes in and again after your work, and the report shows before and after",
+   "Fresh Windows setup, with the choices from the Fresh Windows setup tab"].forEach(t => ol.append(el("li", {}, t)));
   panel.append(ol);
-  panel.append(el("p", {className:"note"}, "Jobs that need administrator rights ask for Yes and open in their own window. Every job adds a line to jobs.csv on the stick. Make a new Start.cmd after you change packs, tune-up or backup choices, or shop details."));
+  panel.append(el("p", {className:"note"}, "Jobs that need administrator rights ask for Yes and open in their own window. Every job adds a line to jobs.csv on the stick. Make a new Start.cmd after you change packs, tune-up, backup or fresh setup choices, or shop details."));
   const body = () => asCmd(toolkitScript(), false);
   const row = el("div", {className:"row"});
   const d = el("button", {className:"btn primary", type:"button"}, "Download Start.cmd"); d.onclick = () => download("Start.cmd", body());
@@ -1392,6 +1493,23 @@ packForm.addEventListener("submit", e => {
 
 /* ---------- share link: #apps=id,id&os=win ---------- */
 const PUBLIC_URL = "https://sanlong-15.github.io/app-installer/";
+/* Monthly app name check: a GitHub Action writes app-check.json next to the page. */
+async function loadAppCheck(){
+  const box = document.getElementById("appCheck");
+  let r;
+  try { r = await (await fetch(PUBLIC_URL + "app-check.json", {cache: "no-store"})).json(); } catch(e) { return; }
+  if (!r || !r.checked) return;
+  const run = el("a", {href: "https://github.com/Sanlong-15/app-installer/actions/workflows/app-check.yml", target: "_blank", rel: "noopener"}, "check again");
+  box.textContent = "";
+  if (!r.problems || !r.problems.length) {
+    box.append(`✓ App names checked ${r.checked}: all ${r.count} winget and Homebrew names are still valid. (Checked automatically every month · `, run, ")");
+  } else {
+    box.classList.add("warn");
+    box.append(`⚠ App name check ${r.checked}: ${r.problems.length} app name(s) changed, so they may fail to install: ` +
+      r.problems.map(p => `${p.name} (${p.kind}${p.new ? ", now " + p.new : ""})`).join(", ") + ". Untick them for now and ask for a page update. (", run, ")");
+  }
+  box.hidden = false;
+}
 function shareUrl(){
   const base = !EMBEDDED && /^https?:$/.test(location.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? location.origin + location.pathname : PUBLIC_URL;
   return `${base}#apps=${[...ticked].join(",")}&os=${os}`;
@@ -1468,9 +1586,9 @@ function renderJobs(){
   const pcs = new Set(jobRows.map(r => (r[si] || "").trim() || "pc:" + (r[pi] || "")));
   out.append(el("p", {className:"jobsum"}, `${jobRows.length} job${jobRows.length === 1 ? "" : "s"} on ${pcs.size} PC${pcs.size === 1 ? "" : "s"}` + (q ? ` · ${show.length} match “${q}”` : "") + ". Newest first."));
   const wrap = el("div", {className:"jobwrap"}), t = el("table", {className:"jobtable"});
-  const hr = el("tr"); jobHead.forEach(h => hr.append(el("th", {}, h))); const th = el("thead"); th.append(hr); t.append(th);
+  const hr = el("tr"); jobHead.forEach(h => hr.append(el("th", {}, h))); hr.append(el("th", {}, "")); const th = el("thead"); th.append(hr); t.append(th);
   const tb = el("tbody");
-  show.slice().reverse().forEach(r => { const tr = el("tr"); jobHead.forEach((h, i) => { const td = el("td", {className: h === "Details" ? "det" : ""}); if (h === "Details") { const d = el("div", {className:"clamp", title:"Click to show all"}, r[i] || ""); d.onclick = () => d.classList.toggle("open"); td.append(d); } else td.textContent = r[i] || ""; tr.append(td); }); tb.append(tr); });
+  show.slice().reverse().forEach(r => { const tr = el("tr"); jobHead.forEach((h, i) => { const td = el("td", {className: h === "Details" ? "det" : ""}); if (h === "Details") { const d = el("div", {className:"clamp", title:"Click to show all"}, r[i] || ""); d.onclick = () => d.classList.toggle("open"); td.append(d); } else td.textContent = r[i] || ""; tr.append(td); }); const tdb = el("td"), rb = el("button", {className:"btn sm", type:"button"}, "Receipt"); rb.onclick = () => rcFromJob(r); tdb.append(rb); tr.append(tdb); tb.append(tr); });
   t.append(tb); wrap.append(t); out.append(wrap);
 }
 document.getElementById("jobsFile").addEventListener("change", e => {
@@ -1487,7 +1605,97 @@ document.getElementById("jobsFile").addEventListener("change", e => {
 });
 document.getElementById("jobsQ").addEventListener("input", renderJobs);
 
-build(); applySharedLink(); renderPacks(); renderShop(); refresh();
+/* ---------- customer receipt ---------- */
+const RC_KEY = "app-installer-receipt";
+function rcState(){ let v = {}; try { v = JSON.parse(localStorage.getItem(RC_KEY)) || {}; } catch(e) {} return {next: Number(v.next) > 0 ? Number(v.next) : 1, warranty: typeof v.warranty === "string" ? v.warranty : "30 days on the work done"}; }
+function rcSave(o){ try { localStorage.setItem(RC_KEY, JSON.stringify(o)); } catch(e) {} }
+const rc = id => document.getElementById(id);
+function rcNo(n){ return "R-" + String(n).padStart(4, "0"); }
+function rcShowNo(){ rc("rcNoNote").textContent = "Receipt number " + rcNo(rcState().next) + " · printed receipts are numbered automatically"; }
+function rcAddWork(lines){
+  const have = rc("rcWork").value.split("\n").map(x => x.trim()).filter(Boolean);
+  lines.forEach(l => { if (l && !have.includes(l)) have.push(l); });
+  rc("rcWork").value = have.join("\n");
+}
+function rcSetPc(model, serial, pcname){
+  if (rc("rcPc").value.trim()) return;
+  rc("rcPc").value = [model, serial && "S/N " + serial, pcname && "(" + pcname + ")"].filter(Boolean).join(" ");
+}
+/* Read a report .txt made by the App Installer scripts and turn it into receipt lines. */
+function rcParseReport(text){
+  const L = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const val = k => { const l = L.find(x => new RegExp("^" + k + "\\s*:").test(x)); return l ? l.replace(/^[^:]*:\s*/, "").trim() : ""; };
+  const title = (L[0] || "").replace(/^.* - /, "").replace(/\s*report$/i, "").trim();
+  const out = [];
+  const bullets = start => { const i = L.findIndex(x => x.trim() === start); if (i < 0) return []; const r = []; for (let j = i + 1; j < L.length && L[j].startsWith("- "); j++) r.push(L[j].slice(2).trim());
+    /* only work that was done goes on a receipt */
+    return r.filter(b => !/\bNOT\b|could not|none found|nothing picked|skipped|cancelled|^Trial software|^Remove programs:/i.test(b)).map(b => b.replace(/\s*\(listed below\)/, "").replace(/\s*Widgets: turn off by hand.*$/, "")); };
+  if (/app install/i.test(title)) {
+    const h = L.findIndex(x => /^App\s+Version\s+Result/.test(x)), ok = [], bad = [];
+    if (h >= 0) for (let j = h + 2; j < L.length && L[j].trim(); j++) { const name = L[j].slice(0, 30).trim(), res = L[j].slice(48).trim(); (/^(Installed|Already installed)/.test(res) ? ok : bad).push(name); }
+    out.push("Installed apps" + (val("Source").includes("USB") ? " from USB" : "") + ": " + (ok.join(", ") || "none"));
+    if (bad.length) out.push("Could not install: " + bad.join(", "));
+  } else if (/tune-up/i.test(title)) {
+    out.push("Update & tune-up:"); bullets("JOBS DONE").forEach(b => out.push("  - " + b));
+  } else if (/fresh windows setup/i.test(title)) {
+    out.push("Windows set up:"); bullets("DONE").forEach(b => out.push("  - " + b));
+  } else if (/^backup/i.test(title)) {
+    const t = L.find(x => /^Total:/.test(x)); out.push("Backup of customer files" + (t ? " (" + t.replace(/^Total:\s*/, "").replace(/\.\s.*$/, "") + ")" : ""));
+    if (L.some(x => x.trim() === "BROWSER BOOKMARKS")) out.push("Backup of browser bookmarks");
+    if (L.some(x => /^KEYS AND WI-FI/.test(x))) out.push("Saved Wi-Fi passwords and product keys");
+  } else if (/^restore/i.test(title)) {
+    out.push("Restored customer files" + (L.some(x => x.trim() === "BROWSER BOOKMARKS") ? ", bookmarks" : "") + (L.some(x => x.trim() === "WI-FI NETWORKS") ? " and Wi-Fi networks" : ""));
+  } else if (/programs removed/i.test(title)) {
+    L.filter(x => /^Removed programs:/.test(x)).forEach(x => out.push(x));
+  } else if (/health/i.test(title)) {
+    out.push(L.some(x => /^SPEED TEST/.test(x)) ? "PC health check and speed test" : "PC health check");
+  } else if (title) out.push(title);
+  return {pc: val("PC name"), model: val("Model"), serial: val("Serial"), work: out};
+}
+rc("rcFiles").addEventListener("change", async e => {
+  const files = [...(e.target.files || [])]; let n = 0;
+  for (const f of files) {
+    try { const r = rcParseReport(await f.text()); if (!r.work.length && !r.pc) continue; rcSetPc(r.model, r.serial, r.pc); rcAddWork(r.work); n++; } catch(err) {}
+  }
+  e.target.value = "";
+  toast(n ? `Added ${n} report${n === 1 ? "" : "s"} to the receipt` : "Those files are not App Installer reports");
+});
+function rcFromJob(r){
+  const g = k => (r[jobHead.indexOf(k)] || "").trim();
+  rcSetPc(g("Model"), g("Serial"), g("PC"));
+  rcAddWork([g("Job") + (g("Result") ? " (" + g("Result") + ")" : "")]);
+  rc("receipt").scrollIntoView({behavior: "smooth"}); toast("Added to the receipt");
+}
+rc("rcClear").onclick = () => { ["rcName", "rcPhone", "rcPc", "rcWork", "rcPrice", "rcNotes"].forEach(id => rc(id).value = ""); rc("rcPaid").selectedIndex = 0; };
+rc("rcWarranty").addEventListener("change", () => { const st = rcState(); st.warranty = rc("rcWarranty").value; rcSave(st); });
+rc("rcPrint").onclick = () => {
+  if (!rc("rcWork").value.trim()) { toast("Add the work done first"); rc("rcWork").focus(); return; }
+  const st = rcState(), info = shopInfo(), box = rc("printReceipt"); box.innerHTML = "";
+  const head = el("div", {className:"rh"}), left = el("div");
+  left.append(el("h2", {}, info.name || shopName()));
+  [info.phone, info.address, info.web].filter(Boolean).forEach(x => left.append(el("div", {}, x)));
+  const right = el("div", {className:"rno"}); right.append(el("div", {}, "RECEIPT"), el("b", {}, rcNo(st.next)), el("div", {}, new Date().toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"})));
+  head.append(left, right); box.append(head);
+  const sec = (t, v) => { if (!v) return; box.append(el("h3", {}, t)); box.append(el("div", {}, v)); };
+  sec("Customer", [rc("rcName").value.trim(), rc("rcPhone").value.trim()].filter(Boolean).join(" · "));
+  sec("Computer", rc("rcPc").value.trim());
+  box.append(el("h3", {}, "Work done")); box.append(el("div", {className:"work"}, rc("rcWork").value.trim()));
+  const tot = el("div", {className:"tot"}); tot.append(el("span", {}, rc("rcPaid").value), el("b", {}, rc("rcPrice").value.trim() || "-")); box.append(tot);
+  sec("Warranty", rc("rcWarranty").value.trim());
+  sec("Notes", rc("rcNotes").value.trim());
+  const sig = el("div", {className:"sig"}); sig.append(el("div", {}, "Customer signature"), el("div", {}, "For " + (info.name || shopName()))); box.append(sig);
+  const foot = el("div", {className:"foot"}), qr = document.querySelector("#printCard svg");
+  foot.append(el("span", {}, "Thank you! Free app installer: sanlong-15.github.io/app-installer"));
+  if (qr) foot.append(qr.cloneNode(true));
+  box.append(foot);
+  document.body.classList.add("pr-receipt");
+  try { window.print(); st.next++; rcSave(st); rcShowNo(); }
+  catch(e) { toast("Printing is blocked here. Open the page from its website to print."); }
+  setTimeout(() => document.body.classList.remove("pr-receipt"), 500);
+};
+rc("rcWarranty").value = rcState().warranty; rcShowNo();
+
+build(); applySharedLink(); loadAppCheck(); renderPacks(); renderShop(); refresh();
 window.addEventListener("hashchange", () => { if (/[#&]apps=/.test(location.hash)) { applySharedLink(); refresh(); } });
 </script>
 </body>

@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Monthly app name check: are all winget IDs and Homebrew names in index.html still valid?
+Writes app-check.json, which the page reads to warn about renamed or removed apps."""
+import json, os, re, sys, urllib.request, urllib.error, datetime, concurrent.futures
+
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def get(url, auth=False):
+    req = urllib.request.Request(url, headers={"User-Agent": "app-installer-check", "Accept": "application/vnd.github+json"})
+    if auth and TOKEN: req.add_header("Authorization", "Bearer " + TOKEN)
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: return r.status, json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return 404, None
+            last = e
+        except Exception as e: last = e
+    raise RuntimeError(f"{url}: {last}")
+
+def catalog():
+    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    body = re.search(r"const CATALOG = (\{.*?\n\});", html, re.S).group(1)
+    body = re.sub(r",(\s*[\]}])", r"\1", body)  # allow trailing commas
+    rows = []
+    for cat, items in json.loads(body).items():
+        for r in items: rows.append({"name": r[0], "win": r[1], "brew": r[2]})
+    return rows
+
+API = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/"
+_dir_cache = {}
+def list_dir(path):
+    if path not in _dir_cache:
+        st, data = get(API + path, auth=True)
+        _dir_cache[path] = {d["name"].lower(): d["name"] for d in (data or []) if d.get("type") == "dir"}
+    return _dir_cache[path]
+
+def winget_ok(pid):
+    parts = pid.split(".")
+    path = pid[0].lower() + "/" + "/".join(parts)
+    st, _ = get(API + urllib.request.quote(path), auth=True)
+    if st != 404: return True
+    # winget IDs ignore upper/lower case: walk the folders case-insensitively
+    cur = pid[0].lower()
+    for p in parts:
+        hit = list_dir(cur).get(p.lower())
+        if not hit: return False
+        cur += "/" + hit
+    return True
+
+def main():
+    rows = catalog()
+    problems, checked = [], 0
+    store = re.compile(r"^(XP|9N|9P)[0-9A-Z]{8,}$")
+    wins = [r for r in rows if r["win"] and not store.match(r["win"].split(" ")[0])]
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        for r, ok in zip(wins, ex.map(lambda r: winget_ok(r["win"].split(" ")[0]), wins)):
+            checked += 1
+            if not ok: problems.append({"name": r["name"], "kind": "Windows (winget)", "id": r["win"], "note": "not found in winget any more (renamed or removed)"})
+    _, casks = get("https://formulae.brew.sh/api/cask.json")
+    _, forms = get("https://formulae.brew.sh/api/formula.json")
+    names = {c["token"] for c in casks} | {f["name"] for f in forms}
+    for f in forms: names |= set(f.get("aliases") or [])  # e.g. "python" -> python@3.x
+    renamed = {}
+    for c in casks:
+        for o in c.get("old_tokens") or []: renamed[o] = c["token"]
+    for f in forms:
+        for o in f.get("oldnames") or []: renamed[o] = f["name"]
+    for r in rows:
+        b = r["brew"]
+        if not b: continue
+        b = b.split(":", 1)[1] if b.startswith("f:") else b  # f: marks a formula, the rest are casks
+        checked += 1
+        if b not in names:
+            p = {"name": r["name"], "kind": "Mac (Homebrew)", "id": b, "note": "not found in Homebrew any more"}
+            if b in renamed: p["note"] = "renamed"; p["new"] = renamed[b]
+            problems.append(p)
+    out = {"checked": datetime.date.today().isoformat(), "count": checked, "problems": problems}
+    open(os.path.join(ROOT, "app-check.json"), "w").write(json.dumps(out, indent=1) + "\n")
+    print(f"checked {checked}, problems {len(problems)}")
+    for p in problems: print(" -", p)
+
+if __name__ == "__main__": main()

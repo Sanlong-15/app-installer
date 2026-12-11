@@ -1,0 +1,26 @@
+name: Monthly app name check
+on:
+  schedule:
+    - cron: "0 3 1 * *"   # 03:00 UTC on the 1st of every month
+  workflow_dispatch: {}   # "Run workflow" button in the Actions tab
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check winget IDs and Homebrew names
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/check_apps.py
+      - name: Save the result for the page
+        run: |
+          git config user.name "app-check bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app-check.json
+          git diff --cached --quiet || git commit -m "Monthly app name check"
+          git push
