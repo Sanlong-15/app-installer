@@ -5,9 +5,10 @@
 #   -All      install everything without asking
 #   -DryRun   only show what would be installed
 #   -NoPause  do not wait for Enter at the end
-#   -Shop     name printed at the top of the customer report
-# After installing it saves a report (apps, versions, date, PC name) on the Desktop
-# and in the Reports folder on the stick.
+#   -Shop     name printed at the top of the customer report (or put it in shop.txt)
+# After installing it saves a report (shop details, PC health, apps and versions) on
+# the Desktop and in the Reports folder on the stick. The report header comes from
+# shop.txt next to this file: shop name on the first line, then phone, address, website.
 param([switch]$All, [switch]$DryRun, [switch]$NoPause, [string]$Shop = 'App Installer')
 
 $ErrorActionPreference = 'Continue'
@@ -56,6 +57,32 @@ function Read-Manifest([string]$path) {
     Silent  = (& $get 'Silent')
     Custom  = (& $get 'Custom')
   }
+}
+
+# PC health for the report. Each check is separate so one failure does not stop the rest.
+function Get-PcHealth {
+  $L = @()
+  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $L += ("Model    : $($cs.Manufacturer) $($cs.Model)").TrimEnd(); $L += ('RAM      : {0:N0} GB' -f ($cs.TotalPhysicalMemory / 1GB)) } catch {}
+  try { $L += "Serial   : $((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)" } catch {}
+  try { $L += "CPU      : $(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Name.Trim())" } catch {}
+  try {
+    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop
+    $rv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue
+    $L += "Windows  : $($os.Caption) $($rv.DisplayVersion) (build $($os.BuildNumber))"
+  } catch {}
+  try {
+    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter "PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'" -ErrorAction Stop)[0]
+    $L += 'Activated: ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'NO - needs a look' })
+  } catch {}
+  try { foreach ($d in @(Get-PhysicalDisk -ErrorAction Stop)) { $L += ('Disk     : {0} ({1}, {2:N0} GB) health {3}' -f $d.FriendlyName, $d.MediaType, ($d.Size / 1GB), $d.HealthStatus) } } catch {}
+  try { foreach ($v in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction Stop)) { if ($v.Size) { $L += ('Drive {0}: {1:N0} GB free of {2:N0} GB' -f $v.DeviceID.TrimEnd(':'), ($v.FreeSpace / 1GB), ($v.Size / 1GB)) } } } catch {}
+  try {
+    $full = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop)[0].FullChargedCapacity
+    $des = @(Get-CimInstance -Namespace root\wmi -ClassName BatteryStaticData -ErrorAction Stop)[0].DesignedCapacity
+    if ($full -and $des) { $L += ('Battery  : {0:N0}% of its original capacity' -f (100 * $full / $des)) }
+  } catch {}
+  if (-not $L.Count) { $L += '(health details not available on this PC)' }
+  return $L
 }
 
 # Same silent switches winget uses when an app's file does not list its own.
@@ -153,10 +180,12 @@ else { Write-Host 'All done.' -ForegroundColor Green }
 # Customer report: a plain text receipt on the Desktop and on the stick.
 if (-not $DryRun -and $results.Count) {
   $now = Get-Date
-  $winName = try { (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption } catch { 'Windows' }
   $okCount = @($results | Where-Object { $_.Result -eq 'ok' }).Count
-  $lines = @("$Shop - App install report", ('=' * 60),
-    "PC name : $env:COMPUTERNAME", "System  : $winName", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), "Source  : offline USB stick", '',
+  $shopLines = @($Shop)
+  $shopFile = Join-Path $PSScriptRoot 'shop.txt'
+  if (Test-Path -LiteralPath $shopFile) { $t = @(Get-Content -LiteralPath $shopFile -ErrorAction SilentlyContinue | Where-Object { $_.Trim() }); if ($t.Count) { $shopLines = $t } }
+  $lines = @("$($shopLines[0]) - App install report") + @($shopLines | Select-Object -Skip 1) + @(('=' * 60),
+    "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), "Source  : offline USB stick", '', 'PC HEALTH') + @(Get-PcHealth) + @('',
     ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))
   foreach ($x in $results) {
     $res = if ($x.Result -eq 'ok') { 'Installed' } else { "Not installed: $($x.Result)" }

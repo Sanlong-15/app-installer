@@ -62,6 +62,25 @@ label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font
 .pack.full{border-color:var(--accent);background:var(--accent-soft)}
 .shopname{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
 .shopname input{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:0 1 240px}
+.shopline{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.shopline b{color:var(--ink)}
+.shopform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.shopform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.shopform input{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.shopform .row{grid-column:1/-1;margin:0}
+.tunelist{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.tunelist label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
+.tunelist input{margin-top:3px;width:18px;height:18px;flex:none}
+.tunelist small{display:block;color:var(--muted);font-size:12.5px}
+.printcard{display:none}
+@media print{
+  body > *:not(#printCard){display:none!important}
+  .printcard{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px;width:9cm;margin:1cm auto;padding:.8cm;border:2px solid #000;border-radius:14px;color:#000;background:#fff;font-family:system-ui,sans-serif}
+  .printcard svg{width:5.5cm;height:5.5cm}
+  .printcard h2{margin:0;font-size:20pt}
+  .printcard p{margin:0;font-size:11pt}
+  .printcard .big{font-size:14pt;font-weight:700}
+}
 .packform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .packform label{font-size:13px;color:var(--muted);width:100%}
 .packform input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -124,16 +143,29 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
   <header>
     <div class="toprow">
       <p class="kicker">Free app installer for Windows and Mac</p>
-      <button type="button" class="btn look" id="lookBtn" aria-pressed="false">Dark mode</button>
+      <span class="row" style="margin:0;gap:8px"><button type="button" class="btn sm" id="shopBtn" aria-expanded="false">Shop details</button><button type="button" class="btn look" id="lookBtn" aria-pressed="false">Dark mode</button></span>
     </div>
     <h1>Set up your computer</h1>
     <p class="lede">Tick the apps you want, choose Windows or Mac, then install them all at once with one command or Ninite. Your ticks stay saved in this browser.</p>
+    <p class="shopline" id="shopLine"></p>
     <ol class="steps" id="steps">
       <li data-s="1"><b>1</b>Pick apps</li>
       <li data-s="2"><b>2</b>Choose system</li>
       <li data-s="3"><b>3</b>Install</li>
     </ol>
   </header>
+  <form id="shopForm" class="shopform" hidden>
+    <label>Shop name <input id="shName" maxlength="40" autocomplete="organization"></label>
+    <label>Phone <input id="shPhone" maxlength="40" autocomplete="off"></label>
+    <label>Address <input id="shAddr" maxlength="80" autocomplete="off"></label>
+    <label>Website or Facebook <input id="shWeb" maxlength="80" autocomplete="off"></label>
+    <div class="row">
+      <button type="submit" class="btn primary sm">Save</button>
+      <button type="button" class="btn sm" id="printQrBtn">Print QR counter card</button>
+      <button type="button" class="btn sm" id="shopClose">Close</button>
+      <span style="font-size:13px;color:var(--muted)">Shown at the top of this page and printed on every customer report. Saved in this browser.</span>
+    </div>
+  </form>
 
   <div class="stats">
     <div class="stat"><b id="stApps">0</b><span>apps</span></div>
@@ -177,6 +209,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
       <button role="tab" data-tab="ninite" aria-selected="false">Ninite</button>
       <button role="tab" data-tab="script" aria-selected="false">Download script</button>
       <button role="tab" data-tab="usb" aria-selected="false">Offline USB</button>
+      <button role="tab" data-tab="tune" aria-selected="false">Update &amp; tune-up</button>
     </div>
     <div id="panel"></div>
   </section>
@@ -189,6 +222,14 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
   <button type="button" class="btn primary" id="goBtn">Go to install ↓</button>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="printcard" id="printCard" aria-hidden="true">
+  <h2 id="pcName"></h2>
+  <p class="big">Set up your computer</p>
+  <p>Scan to open our free app installer</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM16 4h1v1h-1zM20 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM24 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM25 6h3v1h-3zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM22 7h2v1h-2zM25 7h1v1h-1zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM18 8h3v1h-3zM24 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h4v1h-4zM23 9h1v1h-1zM26 9h3v1h-3zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h4v1h-4zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h4v1h-4zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h3v1h-3zM30 12h5v1h-5zM4 13h2v1h-2zM11 13h1v1h-1zM13 13h3v1h-3zM17 13h2v1h-2zM21 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h11v1h-11zM17 14h5v1h-5zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h3v1h-3zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h5v1h-5zM20 15h5v1h-5zM32 15h4v1h-4zM4 16h2v1h-2zM7 16h1v1h-1zM9 16h3v1h-3zM13 16h4v1h-4zM18 16h1v1h-1zM20 16h1v1h-1zM24 16h6v1h-6zM31 16h3v1h-3zM35 16h2v1h-2zM6 17h4v1h-4zM11 17h1v1h-1zM15 17h2v1h-2zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h6v1h-6zM16 18h1v1h-1zM19 18h2v1h-2zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h2v1h-2zM33 18h3v1h-3zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h2v1h-2zM14 19h2v1h-2zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h3v1h-3zM29 19h3v1h-3zM33 19h2v1h-2zM6 20h1v1h-1zM8 20h7v1h-7zM19 20h1v1h-1zM21 20h1v1h-1zM27 20h3v1h-3zM31 20h2v1h-2zM36 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h6v1h-6zM20 21h1v1h-1zM23 21h3v1h-3zM27 21h1v1h-1zM29 21h3v1h-3zM33 21h2v1h-2zM36 21h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM9 22h2v1h-2zM15 22h2v1h-2zM18 22h3v1h-3zM22 22h1v1h-1zM25 22h1v1h-1zM28 22h5v1h-5zM34 22h1v1h-1zM4 23h1v1h-1zM7 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h5v1h-5zM23 23h5v1h-5zM31 23h4v1h-4zM4 24h2v1h-2zM7 24h8v1h-8zM16 24h2v1h-2zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h3v1h-3zM31 24h3v1h-3zM4 25h1v1h-1zM6 25h2v1h-2zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h4v1h-4zM24 25h1v1h-1zM26 25h3v1h-3zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM8 26h10v1h-10zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM31 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM13 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h8v1h-8zM33 27h4v1h-4zM4 28h1v1h-1zM6 28h1v1h-1zM10 28h5v1h-5zM16 28h3v1h-3zM21 28h1v1h-1zM23 28h1v1h-1zM28 28h6v1h-6zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM17 29h2v1h-2zM20 29h4v1h-4zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h3v1h-3zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h6v1h-6zM20 31h3v1h-3zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM18 32h1v1h-1zM20 32h1v1h-1zM24 32h3v1h-3zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h3v1h-3zM17 33h3v1h-3zM22 33h1v1h-1zM25 33h1v1h-1zM27 33h3v1h-3zM32 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h4v1h-4zM19 34h4v1h-4zM24 34h2v1h-2zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM16 35h2v1h-2zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h3v1h-3zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h1v1h-1zM15 36h2v1h-2zM19 36h1v1h-1zM21 36h2v1h-2zM24 36h1v1h-1zM27 36h3v1h-3zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg>
+  <p>sanlong-15.github.io/app-installer</p>
+  <p id="pcContact"></p>
+</div>
 
 <script>
 /* Catalog. Row: [name, wingetId, brew, niniteSlug, icon, domain]
@@ -532,7 +573,7 @@ const ticked = new Set((Array.isArray(saved.ticked) ? saved.ticked : []).filter(
 const savedOs = saved.os === "win" || saved.os === "mac" ? saved.os : null;
 let os = savedOs || (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "mac" : "win");
 let osChosen = !!savedOs;
-let tab = ["cmd", "ninite", "script", "usb"].includes(saved.tab) ? saved.tab : "cmd";
+let tab = ["cmd", "ninite", "script", "usb", "tune"].includes(saved.tab) ? saved.tab : "cmd";
 const logoOK = new Set();
 /* Inside a sandboxed viewer (an iframe), downloads are blocked, so the script tab offers Copy instead. */
 const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -684,12 +725,22 @@ function brewCmd(list){
   return out.join(" && ");
 }
 /* ---------- shop name on the customer report ---------- */
-const SHOP_KEY = "app-installer-shop";
-function shopName(){
-  let v = ""; try { v = localStorage.getItem(SHOP_KEY) || ""; } catch(e) {}
-  v = v.replace(/[^A-Za-z0-9 .,&()'-]/g, "").trim().slice(0, 40);
-  return v || "QF Fix Computer";
+const SHOP_KEY = "app-installer-shop", SHOPINFO_KEY = "app-installer-shopinfo";
+const SHOP_DEFAULT = {name:"QF Fix Computer", phone:"", address:"", web:""};
+const cleanField = (v, n) => String(v || "").replace(/[\u0000-\u001f"%^<>|`]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
+function shopInfo(){
+  let v = {}; try { v = JSON.parse(localStorage.getItem(SHOPINFO_KEY)) || {}; } catch(e) {}
+  if (typeof v !== "object" || Array.isArray(v)) v = {};
+  if (!v.name) { try { v.name = localStorage.getItem(SHOP_KEY) || ""; } catch(e) {} }
+  return {name: cleanField(v.name, 40) || SHOP_DEFAULT.name, phone: cleanField(v.phone, 40), address: cleanField(v.address, 80), web: cleanField(v.web, 80)};
 }
+function shopName(){ return shopInfo().name; }
+/* Lines at the top of every report: "<shop> - <title>", then phone, address, website. */
+function shopHeader(title){
+  const i = shopInfo();
+  return [`${i.name} - ${title}`, i.phone && "Phone   : " + i.phone, i.address && "Address : " + i.address, i.web && "Web     : " + i.web].filter(Boolean);
+}
+const psArr = a => "@(" + a.map(psq).join(", ") + ")";
 /* Wraps a PowerShell script in a .cmd file: double-click to run, no right-click or policy steps.
    cmd runs the top part; PowerShell skips it as a <# comment #> and runs the rest. */
 function asCmd(ps, admin){
@@ -725,13 +776,14 @@ const PS_VERSION_FN = [
   "  return ''",
   "}"
 ].join("\n");
+const PS_HEALTH = "# PC health for the report. Each check is separate so one failure does not stop the rest.\nfunction Get-PcHealth {\n  $L = @()\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $L += (\"Model    : $($cs.Manufacturer) $($cs.Model)\").TrimEnd(); $L += ('RAM      : {0:N0} GB' -f ($cs.TotalPhysicalMemory / 1GB)) } catch {}\n  try { $L += \"Serial   : $((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\" } catch {}\n  try { $L += \"CPU      : $(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Name.Trim())\" } catch {}\n  try {\n    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop\n    $rv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction SilentlyContinue\n    $L += \"Windows  : $($os.Caption) $($rv.DisplayVersion) (build $($os.BuildNumber))\"\n  } catch {}\n  try {\n    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'\" -ErrorAction Stop)[0]\n    $L += 'Activated: ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'NO - needs a look' })\n  } catch {}\n  try { foreach ($d in @(Get-PhysicalDisk -ErrorAction Stop)) { $L += ('Disk     : {0} ({1}, {2:N0} GB) health {3}' -f $d.FriendlyName, $d.MediaType, ($d.Size / 1GB), $d.HealthStatus) } } catch {}\n  try { foreach ($v in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction Stop)) { if ($v.Size) { $L += ('Drive {0}: {1:N0} GB free of {2:N0} GB' -f $v.DeviceID.TrimEnd(':'), ($v.FreeSpace / 1GB), ($v.Size / 1GB)) } } } catch {}\n  try {\n    $full = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop)[0].FullChargedCapacity\n    $des = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStaticData -ErrorAction Stop)[0].DesignedCapacity\n    if ($full -and $des) { $L += ('Battery  : {0:N0}% of its original capacity' -f (100 * $full / $des)) }\n  } catch {}\n  if (-not $L.Count) { $L += '(health details not available on this PC)' }\n  return $L\n}";
+const TUNE_PS = {"head": "# Update & tune-up - App Installer. Double-click Tune-Up.cmd (it asks for administrator rights).\n# Checks the PC, does the jobs you ticked, then saves a report on the Desktop.\n$ErrorActionPreference = 'Continue'\n$log = @(); $upd = @(); $trial = @()\nWrite-Host 'Checking this PC...' -ForegroundColor Cyan\n$health = @(Get-PcHealth)", "restore": "Write-Host 'Creating a restore point...' -ForegroundColor Cyan\ntry {\n  Enable-ComputerRestore -Drive \"$env:SystemDrive\\\" -ErrorAction Stop\n  New-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore' -Name SystemRestorePointCreationFrequency -Value 0 -PropertyType DWord -Force -ErrorAction SilentlyContinue | Out-Null\n  Checkpoint-Computer -Description 'Before tune-up' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop\n  $log += 'Restore point created (Before tune-up)'\n} catch { $log += \"Restore point NOT created: $(($_.Exception.Message -split \"`r?`n\")[0])\" }", "junk": "Write-Host 'Removing junk apps...' -ForegroundColor Cyan\n$junkNames = @('king.com.*', '*CandyCrush*', '*Disney*', '*TikTok*', '*Facebook*', '*Instagram*', '*Twitter*', 'Amazon.com.Amazon', '*PrimeVideo*', 'Microsoft.Getstarted', 'Microsoft.WindowsFeedbackHub', 'Microsoft.BingNews')\n$gone = @()\nforeach ($n in $junkNames) {\n  foreach ($p in @(Get-AppxPackage -AllUsers -Name $n -ErrorAction SilentlyContinue)) {\n    try { Remove-AppxPackage -Package $p.PackageFullName -AllUsers -ErrorAction Stop; $gone += $p.Name }\n    catch { try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop; $gone += $p.Name } catch {} }\n  }\n  try {\n    foreach ($q in @(Get-AppxProvisionedPackage -Online -ErrorAction Stop | Where-Object { $_.DisplayName -like $n })) {\n      Remove-AppxProvisionedPackage -Online -PackageName $q.PackageName -ErrorAction SilentlyContinue | Out-Null; $gone += $q.DisplayName\n    }\n  } catch {}\n}\n$gone = @($gone | Sort-Object -Unique)\n$log += $(if ($gone.Count) { \"Removed junk apps: $($gone -join ', ')\" } else { 'Junk apps: none found' })", "ext": "try { Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name HideFileExt -Value 0 -ErrorAction Stop; $log += 'File extensions are now shown (.pdf, .exe, ...)' }\ncatch { $log += 'Could not change the file extensions setting' }", "power": "powercfg /setactive SCHEME_MIN 2>$null\n$log += $(if ($LASTEXITCODE -eq 0) { 'Power plan set to High performance' } else { 'Could not set the High performance power plan' })", "update": "if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { $log += 'App updates skipped: winget is missing (install \"App Installer\" from the Microsoft Store)' }\nelse {\n  Write-Host 'Checking for app updates...' -ForegroundColor Cyan\n  $before = @(Get-Upgrades)\n  if ($before.Count) {\n    Write-Host \"Updating $($before.Count) app(s)...\" -ForegroundColor Cyan\n    winget upgrade --all --silent --accept-source-agreements --accept-package-agreements --disable-interactivity\n    $after = @(Get-Upgrades)\n    foreach ($b in $before) {\n      $still = @($after | Where-Object { $_.Id -eq $b.Id }).Count\n      $upd += [pscustomobject]@{ Name = $b.Name; Before = $b.Version; After = $(if ($still) { $b.Version } else { $b.Available }); Result = $(if ($still) { 'Not updated (update by hand)' } else { 'Updated' }) }\n    }\n    $log += \"Apps updated: $(@($upd | Where-Object { $_.Result -eq 'Updated' }).Count) of $($before.Count)\"\n  } else { $log += 'Apps: all already up to date' }\n}", "trial": "$keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'\n$trial = @(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match 'McAfee|Norton|WildTangent|ExpressVPN|Booking\\.com|Trial' } | ForEach-Object { $_.DisplayName } | Sort-Object -Unique)\n$log += $(if ($trial.Count) { \"Trial or extra software found: $($trial.Count) (listed below, remove by hand if not wanted)\" } else { 'Trial software: none found' })", "wu": "try { Start-Process 'ms-settings:windowsupdate-action'; $log += 'Windows Update opened and a check started (finish it in Settings)' } catch { $log += 'Could not open Windows Update' }", "upgrades_fn": "# Reads the table that 'winget upgrade' prints: Name, Id, Version, Available, Source.\nfunction Get-Upgrades {\n  $out = winget upgrade --accept-source-agreements --disable-interactivity 2>$null | Out-String\n  $rows = @()\n  foreach ($line in ($out -split \"`r?`n\")) {\n    $t = @($line.Trim() -split '\\s+')\n    if ($t.Count -ge 5 -and $t[-1] -in 'winget', 'msstore') {\n      $id = $t[-4]; $ver = $t[-3]; $nameEnd = $t.Count - 5\n      if ($id -in '<', '>' -and $t.Count -ge 6) { $ver = \"$id $ver\"; $id = $t[-5]; $nameEnd = $t.Count - 6 }\n      $rows += [pscustomobject]@{ Name = ($t[0..([Math]::Max(0, $nameEnd))] -join ' '); Id = $id; Version = $ver; Available = $t[-2] }\n    }\n  }\n  return $rows\n}", "report": "$lines += @('', 'JOBS DONE') + @($log | ForEach-Object { \"- $_\" })\nif ($upd.Count) { $lines += @('', ('{0,-30} {1,-16} {2,-16} {3}' -f 'App', 'Before', 'After', 'Result'), ('-' * 76)) + @($upd | ForEach-Object { '{0,-30} {1,-16} {2,-16} {3}' -f $_.Name, $_.Before, $_.After, $_.Result }) }\nif ($trial.Count) { $lines += @('', 'TRIAL OR EXTRA SOFTWARE (remove by hand if the customer does not want it)') + @($trial | ForEach-Object { \"- $_\" }) }\n$desk = [Environment]::GetFolderPath('Desktop')\n$report = Join-Path $desk \"Tune-up report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\ntry { Set-Content -LiteralPath $report -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $report -Leaf)\" -ForegroundColor Cyan }\ncatch { Write-Host 'Could not save the report.' -ForegroundColor Yellow }\nWrite-Host ''; $log | ForEach-Object { Write-Host \"  $_\" }\nif ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }"};
 function psReport(shop){
   return [
     "# Customer report: a plain text receipt on the Desktop.",
     "Write-Host ''; Write-Host 'Checking installed versions for the report...' -ForegroundColor DarkGray",
     "$now = Get-Date",
-    "$winName = try { (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption } catch { 'Windows' }",
-    `$lines = @(${psq(shop + " - App install report")}, ('=' * 60), "PC name : $env:COMPUTERNAME", "System  : $winName", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), 'Source  : internet (winget)', '', ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))`,
+    `$lines = ${psArr(shopHeader("App install report"))} + @(('=' * 60), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), 'Source  : internet (winget)', '', 'PC HEALTH') + @(Get-PcHealth) + @('', ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))`,
     "foreach ($r in $results) { $lines += ('{0,-30} {1,-16} {2}' -f $r.Name, (Get-AppVersion $r.Id), $r.Status) }",
     "$okCount = @($results | Where-Object { $_.Status -notlike 'Not installed*' }).Count",
     "$lines += @('', \"$okCount of $($results.Count) apps are installed.\")",
@@ -776,6 +828,7 @@ function script(){
       "}",
       "if ($failed.Count) { Write-Host \"Did not install: $($failed -join ', ')\" -ForegroundColor Yellow } else { Write-Host 'All done.' -ForegroundColor Green }",
       PS_VERSION_FN,
+      PS_HEALTH,
       psReport(shopName()),
       "if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }"
     ].join("\n");
@@ -798,7 +851,7 @@ function script(){
     "# Customer report: a plain text receipt on the Desktop.",
     'report="$HOME/Desktop/Install report $(scutil --get ComputerName 2>/dev/null || hostname) $(date +%Y-%m-%d\\ %H%M).txt"',
     "{",
-    `  echo ${shq(shopName() + " - App install report")}`,
+    ...shopHeader("App install report").map(l => "  echo " + shq(l)),
     "  echo '============================================================'",
     '  echo "Computer: $(scutil --get ComputerName 2>/dev/null || hostname)"',
     '  echo "System  : macOS $(sw_vers -productVersion)"',
@@ -833,6 +886,7 @@ function renderInstall(){
   document.getElementById("instSub").textContent = parts.length ? parts.join(", ") + "." : "Tick some apps first.";
   panel.innerHTML = "";
   document.getElementById("copyBtn").disabled = !list.length;
+  if (tab === "tune") { document.getElementById("instSub").textContent = "Update apps, clean up and check the health of a customer's PC."; renderTune(); return; }
   if (list.length) renderAuto(list, sys);
   if (web.length) {
     panel.append(el("p", {className:"note"}, `Download these yourself (no ${os === "win" ? "winget or Ninite" : "Homebrew"} package):`));
@@ -848,7 +902,7 @@ function renderInstall(){
 }
 
 /* ---------- offline USB pack (Windows) ---------- */
-const INSTALL_PS1 = "# Install-from-USB.ps1\n# Installs the apps saved in the \"Installers\" folder next to this file.\n# No internet needed. Made by App Installer.\n#   Double-click Install-from-USB.cmd, or run:  powershell -ExecutionPolicy Bypass -File Install-from-USB.ps1\n#   -All      install everything without asking\n#   -DryRun   only show what would be installed\n#   -NoPause  do not wait for Enter at the end\n#   -Shop     name printed at the top of the customer report\n# After installing it saves a report (apps, versions, date, PC name) on the Desktop\n# and in the Reports folder on the stick.\nparam([switch]$All, [switch]$DryRun, [switch]$NoPause, [string]$Shop = 'App Installer')\n\n$ErrorActionPreference = 'Continue'\n$root = Join-Path $PSScriptRoot 'Installers'\n\nfunction Stop-Here($code) {\n  if (-not $NoPause) { Read-Host 'Press Enter to close' | Out-Null }\n  exit $code\n}\n\n# Installers need administrator rights: ask once, then run again as administrator.\nif (-not $DryRun) {\n  $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()\n  if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {\n    $argsList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"`\"$PSCommandPath`\"\")\n    if ($All) { $argsList += '-All' }\n    if ($NoPause) { $argsList += '-NoPause' }\n    $argsList += @('-Shop', \"`\"$Shop`\"\")\n    try { Start-Process powershell.exe -Verb RunAs -ArgumentList $argsList | Out-Null }\n    catch { Write-Host 'Administrator rights are needed to install apps.' -ForegroundColor Yellow; Stop-Here 1 }\n    exit 0\n  }\n}\n\nif (-not (Test-Path -LiteralPath $root)) {\n  Write-Host \"No 'Installers' folder next to this script. Run Make-Offline-USB.ps1 first on a PC with internet.\" -ForegroundColor Yellow\n  Stop-Here 1\n}\n\n# Read the few fields we need from the .yaml file that winget saved next to each installer.\nfunction Read-Manifest([string]$path) {\n  $t = Get-Content -LiteralPath $path -Raw\n  $get = {\n    param($key)\n    if ($t -match \"(?m)^[ \\t]*-?[ \\t]*$key[ \\t]*:[ \\t]*(.+?)[ \\t]*$\") {\n      $v = $matches[1].Trim()\n      if ($v.Length -ge 2 -and (($v[0] -eq \"'\" -and $v[-1] -eq \"'\") -or ($v[0] -eq '\"' -and $v[-1] -eq '\"'))) { $v = $v.Substring(1, $v.Length - 2) }\n      return $v\n    }\n    return $null\n  }\n  [pscustomobject]@{\n    Name    = (& $get 'PackageName')\n    Version = (& $get 'PackageVersion')\n    Type    = \"$(& $get 'InstallerType')\".ToLower()\n    Silent  = (& $get 'Silent')\n    Custom  = (& $get 'Custom')\n  }\n}\n\n# Same silent switches winget uses when an app's file does not list its own.\n$defaultSwitches = @{\n  msi      = '/quiet /norestart'\n  wix      = '/quiet /norestart'\n  burn     = '/quiet /norestart'\n  nullsoft = '/S'\n  inno     = '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART'\n}\n\nfunction Install-One($yaml) {\n  $m = Read-Manifest $yaml.FullName\n  $stem = [IO.Path]::GetFileNameWithoutExtension($yaml.Name)\n  $file = @(Get-ChildItem -LiteralPath $yaml.DirectoryName -File |\n    Where-Object { $_.Extension -ne '.yaml' -and [IO.Path]::GetFileNameWithoutExtension($_.Name) -eq $stem })[0]\n  if (-not $file) { return 'installer file is missing' }\n\n  $sw = if ($m.Silent) { $m.Silent } else { $defaultSwitches[$m.Type] }\n  if ($m.Custom) { $sw = (\"$sw \" + $m.Custom).Trim() }\n\n  if ($m.Type -notin 'msi', 'wix', 'msix', 'appx', 'exe', 'burn', 'nullsoft', 'inno') { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  if ($m.Type -in 'exe', 'burn', 'nullsoft', 'inno' -and -not $sw) { return 'no silent setting known, run it by hand' }\n  if ($DryRun) { return \"would run [$($m.Type)] $($file.Name) $sw\".Trim() }\n  Unblock-File -LiteralPath $file.FullName -ErrorAction SilentlyContinue\n\n  $p = $null\n  switch ($m.Type) {\n    { $_ -in 'msi', 'wix' } {\n      $p = Start-Process msiexec.exe -ArgumentList \"/i `\"$($file.FullName)`\" $sw\" -Wait -PassThru\n    }\n    { $_ -in 'msix', 'appx' } {\n      try { Add-AppxPackage -Path $file.FullName -ErrorAction Stop; return 'ok' }\n      catch { return \"error: $($_.Exception.Message)\" }\n    }\n    { $_ -in 'exe', 'burn', 'nullsoft', 'inno' } {\n      if (-not $sw) { return 'no silent setting known, run it by hand' }\n      $p = Start-Process -FilePath $file.FullName -ArgumentList $sw -Wait -PassThru\n    }\n    default { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  }\n  if ($p.ExitCode -in 0, 3010, 1641) { return 'ok' }\n  return \"exit code $($p.ExitCode)\"\n}\n\n$apps = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)\nif (-not $apps.Count) { Write-Host 'The Installers folder is empty.' -ForegroundColor Yellow; Stop-Here 1 }\n\nWrite-Host ''\nWrite-Host \"Apps on this USB stick ($($apps.Count)):\" -ForegroundColor Cyan\nfor ($i = 0; $i -lt $apps.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $apps[$i].Name) }\nWrite-Host ''\n\n$answer = ''\nif (-not $All) { $answer = Read-Host 'Press Enter to install all of them, or type numbers to pick some (for example 1,3,5)' }\nif ([string]::IsNullOrWhiteSpace($answer)) { $pick = $apps }\nelse {\n  $pick = @($answer -split '[,\\s]+' | Where-Object { $_ -match '^\\d+$' } |\n    ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $apps.Count } |\n    Select-Object -Unique | ForEach-Object { $apps[$_ - 1] })\n  if (-not $pick.Count) { Write-Host 'No valid numbers, nothing to install.' -ForegroundColor Yellow; Stop-Here 1 }\n}\n\n$done = @{}\n$results = @()\nforeach ($app in $pick) {\n  Write-Host ''\n  Write-Host \"== $($app.Name)\" -ForegroundColor Cyan\n  # Helper packages (for example VC++ runtimes) first, each only once.\n  $depDir = Join-Path $app.FullName 'Dependencies'\n  $deps = @()\n  if (Test-Path -LiteralPath $depDir) { $deps = @(Get-ChildItem -LiteralPath $depDir -Filter *.yaml -File -Recurse) }\n  foreach ($d in $deps) {\n    if ($done.ContainsKey($d.Name)) { continue }\n    $done[$d.Name] = $true\n    $r = Install-One $d\n    Write-Host \"   needed first: $($d.BaseName) -> $r\"\n  }\n  $mains = @(Get-ChildItem -LiteralPath $app.FullName -Filter *.yaml -File)\n  if (-not $mains.Count) { $results += [pscustomobject]@{ App = $app.Name; Version = ''; Result = 'nothing downloaded for this app' }; continue }\n  foreach ($y in $mains) {\n    Write-Host \"   installing $($y.BaseName)...\"\n    $r = Install-One $y\n    Write-Host \"   -> $r\"\n    $results += [pscustomobject]@{ App = $app.Name; Version = \"$((Read-Manifest $y.FullName).Version)\"; Result = $r }\n  }\n}\n\nWrite-Host ''\n$results | Format-Table -AutoSize | Out-String | Write-Host\n$bad = @($results | Where-Object { $_.Result -ne 'ok' -and $_.Result -notlike 'would run*' })\nif ($bad.Count) { Write-Host \"$($bad.Count) app(s) need a look (see the list above).\" -ForegroundColor Yellow }\nelse { Write-Host 'All done.' -ForegroundColor Green }\n\n# Customer report: a plain text receipt on the Desktop and on the stick.\nif (-not $DryRun -and $results.Count) {\n  $now = Get-Date\n  $winName = try { (Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption } catch { 'Windows' }\n  $okCount = @($results | Where-Object { $_.Result -eq 'ok' }).Count\n  $lines = @(\"$Shop - App install report\", ('=' * 60),\n    \"PC name : $env:COMPUTERNAME\", \"System  : $winName\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), \"Source  : offline USB stick\", '',\n    ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))\n  foreach ($x in $results) {\n    $res = if ($x.Result -eq 'ok') { 'Installed' } else { \"Not installed: $($x.Result)\" }\n    $lines += ('{0,-30} {1,-16} {2}' -f $x.App, $x.Version, $res)\n  }\n  $lines += @('', \"$okCount of $($results.Count) installed.\")\n  $name = \"Install report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\n  $saved = @()\n  $desk = [Environment]::GetFolderPath('Desktop')\n  if ($desk) { try { $f = Join-Path $desk $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {} }\n  try { $rd = Join-Path $PSScriptRoot 'Reports'; New-Item -ItemType Directory -Force -Path $rd -ErrorAction Stop | Out-Null; $f = Join-Path $rd $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {}\n  if ($saved.Count) { Write-Host ''; Write-Host 'Report saved:' -ForegroundColor Cyan; $saved | ForEach-Object { Write-Host \"  $_\" } }\n  else { Write-Host 'Could not save the report.' -ForegroundColor Yellow }\n}\nStop-Here ([int]($bad.Count -gt 0))\n";
+const INSTALL_PS1 = "# Install-from-USB.ps1\n# Installs the apps saved in the \"Installers\" folder next to this file.\n# No internet needed. Made by App Installer.\n#   Double-click Install-from-USB.cmd, or run:  powershell -ExecutionPolicy Bypass -File Install-from-USB.ps1\n#   -All      install everything without asking\n#   -DryRun   only show what would be installed\n#   -NoPause  do not wait for Enter at the end\n#   -Shop     name printed at the top of the customer report (or put it in shop.txt)\n# After installing it saves a report (shop details, PC health, apps and versions) on\n# the Desktop and in the Reports folder on the stick. The report header comes from\n# shop.txt next to this file: shop name on the first line, then phone, address, website.\nparam([switch]$All, [switch]$DryRun, [switch]$NoPause, [string]$Shop = 'App Installer')\n\n$ErrorActionPreference = 'Continue'\n$root = Join-Path $PSScriptRoot 'Installers'\n\nfunction Stop-Here($code) {\n  if (-not $NoPause) { Read-Host 'Press Enter to close' | Out-Null }\n  exit $code\n}\n\n# Installers need administrator rights: ask once, then run again as administrator.\nif (-not $DryRun) {\n  $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()\n  if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {\n    $argsList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"`\"$PSCommandPath`\"\")\n    if ($All) { $argsList += '-All' }\n    if ($NoPause) { $argsList += '-NoPause' }\n    $argsList += @('-Shop', \"`\"$Shop`\"\")\n    try { Start-Process powershell.exe -Verb RunAs -ArgumentList $argsList | Out-Null }\n    catch { Write-Host 'Administrator rights are needed to install apps.' -ForegroundColor Yellow; Stop-Here 1 }\n    exit 0\n  }\n}\n\nif (-not (Test-Path -LiteralPath $root)) {\n  Write-Host \"No 'Installers' folder next to this script. Run Make-Offline-USB.ps1 first on a PC with internet.\" -ForegroundColor Yellow\n  Stop-Here 1\n}\n\n# Read the few fields we need from the .yaml file that winget saved next to each installer.\nfunction Read-Manifest([string]$path) {\n  $t = Get-Content -LiteralPath $path -Raw\n  $get = {\n    param($key)\n    if ($t -match \"(?m)^[ \\t]*-?[ \\t]*$key[ \\t]*:[ \\t]*(.+?)[ \\t]*$\") {\n      $v = $matches[1].Trim()\n      if ($v.Length -ge 2 -and (($v[0] -eq \"'\" -and $v[-1] -eq \"'\") -or ($v[0] -eq '\"' -and $v[-1] -eq '\"'))) { $v = $v.Substring(1, $v.Length - 2) }\n      return $v\n    }\n    return $null\n  }\n  [pscustomobject]@{\n    Name    = (& $get 'PackageName')\n    Version = (& $get 'PackageVersion')\n    Type    = \"$(& $get 'InstallerType')\".ToLower()\n    Silent  = (& $get 'Silent')\n    Custom  = (& $get 'Custom')\n  }\n}\n\n# PC health for the report. Each check is separate so one failure does not stop the rest.\nfunction Get-PcHealth {\n  $L = @()\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $L += (\"Model    : $($cs.Manufacturer) $($cs.Model)\").TrimEnd(); $L += ('RAM      : {0:N0} GB' -f ($cs.TotalPhysicalMemory / 1GB)) } catch {}\n  try { $L += \"Serial   : $((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\" } catch {}\n  try { $L += \"CPU      : $(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Name.Trim())\" } catch {}\n  try {\n    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop\n    $rv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction SilentlyContinue\n    $L += \"Windows  : $($os.Caption) $($rv.DisplayVersion) (build $($os.BuildNumber))\"\n  } catch {}\n  try {\n    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'\" -ErrorAction Stop)[0]\n    $L += 'Activated: ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'NO - needs a look' })\n  } catch {}\n  try { foreach ($d in @(Get-PhysicalDisk -ErrorAction Stop)) { $L += ('Disk     : {0} ({1}, {2:N0} GB) health {3}' -f $d.FriendlyName, $d.MediaType, ($d.Size / 1GB), $d.HealthStatus) } } catch {}\n  try { foreach ($v in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction Stop)) { if ($v.Size) { $L += ('Drive {0}: {1:N0} GB free of {2:N0} GB' -f $v.DeviceID.TrimEnd(':'), ($v.FreeSpace / 1GB), ($v.Size / 1GB)) } } } catch {}\n  try {\n    $full = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop)[0].FullChargedCapacity\n    $des = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStaticData -ErrorAction Stop)[0].DesignedCapacity\n    if ($full -and $des) { $L += ('Battery  : {0:N0}% of its original capacity' -f (100 * $full / $des)) }\n  } catch {}\n  if (-not $L.Count) { $L += '(health details not available on this PC)' }\n  return $L\n}\n\n# Same silent switches winget uses when an app's file does not list its own.\n$defaultSwitches = @{\n  msi      = '/quiet /norestart'\n  wix      = '/quiet /norestart'\n  burn     = '/quiet /norestart'\n  nullsoft = '/S'\n  inno     = '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART'\n}\n\nfunction Install-One($yaml) {\n  $m = Read-Manifest $yaml.FullName\n  $stem = [IO.Path]::GetFileNameWithoutExtension($yaml.Name)\n  $file = @(Get-ChildItem -LiteralPath $yaml.DirectoryName -File |\n    Where-Object { $_.Extension -ne '.yaml' -and [IO.Path]::GetFileNameWithoutExtension($_.Name) -eq $stem })[0]\n  if (-not $file) { return 'installer file is missing' }\n\n  $sw = if ($m.Silent) { $m.Silent } else { $defaultSwitches[$m.Type] }\n  if ($m.Custom) { $sw = (\"$sw \" + $m.Custom).Trim() }\n\n  if ($m.Type -notin 'msi', 'wix', 'msix', 'appx', 'exe', 'burn', 'nullsoft', 'inno') { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  if ($m.Type -in 'exe', 'burn', 'nullsoft', 'inno' -and -not $sw) { return 'no silent setting known, run it by hand' }\n  if ($DryRun) { return \"would run [$($m.Type)] $($file.Name) $sw\".Trim() }\n  Unblock-File -LiteralPath $file.FullName -ErrorAction SilentlyContinue\n\n  $p = $null\n  switch ($m.Type) {\n    { $_ -in 'msi', 'wix' } {\n      $p = Start-Process msiexec.exe -ArgumentList \"/i `\"$($file.FullName)`\" $sw\" -Wait -PassThru\n    }\n    { $_ -in 'msix', 'appx' } {\n      try { Add-AppxPackage -Path $file.FullName -ErrorAction Stop; return 'ok' }\n      catch { return \"error: $($_.Exception.Message)\" }\n    }\n    { $_ -in 'exe', 'burn', 'nullsoft', 'inno' } {\n      if (-not $sw) { return 'no silent setting known, run it by hand' }\n      $p = Start-Process -FilePath $file.FullName -ArgumentList $sw -Wait -PassThru\n    }\n    default { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  }\n  if ($p.ExitCode -in 0, 3010, 1641) { return 'ok' }\n  return \"exit code $($p.ExitCode)\"\n}\n\n$apps = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)\nif (-not $apps.Count) { Write-Host 'The Installers folder is empty.' -ForegroundColor Yellow; Stop-Here 1 }\n\nWrite-Host ''\nWrite-Host \"Apps on this USB stick ($($apps.Count)):\" -ForegroundColor Cyan\nfor ($i = 0; $i -lt $apps.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $apps[$i].Name) }\nWrite-Host ''\n\n$answer = ''\nif (-not $All) { $answer = Read-Host 'Press Enter to install all of them, or type numbers to pick some (for example 1,3,5)' }\nif ([string]::IsNullOrWhiteSpace($answer)) { $pick = $apps }\nelse {\n  $pick = @($answer -split '[,\\s]+' | Where-Object { $_ -match '^\\d+$' } |\n    ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $apps.Count } |\n    Select-Object -Unique | ForEach-Object { $apps[$_ - 1] })\n  if (-not $pick.Count) { Write-Host 'No valid numbers, nothing to install.' -ForegroundColor Yellow; Stop-Here 1 }\n}\n\n$done = @{}\n$results = @()\nforeach ($app in $pick) {\n  Write-Host ''\n  Write-Host \"== $($app.Name)\" -ForegroundColor Cyan\n  # Helper packages (for example VC++ runtimes) first, each only once.\n  $depDir = Join-Path $app.FullName 'Dependencies'\n  $deps = @()\n  if (Test-Path -LiteralPath $depDir) { $deps = @(Get-ChildItem -LiteralPath $depDir -Filter *.yaml -File -Recurse) }\n  foreach ($d in $deps) {\n    if ($done.ContainsKey($d.Name)) { continue }\n    $done[$d.Name] = $true\n    $r = Install-One $d\n    Write-Host \"   needed first: $($d.BaseName) -> $r\"\n  }\n  $mains = @(Get-ChildItem -LiteralPath $app.FullName -Filter *.yaml -File)\n  if (-not $mains.Count) { $results += [pscustomobject]@{ App = $app.Name; Version = ''; Result = 'nothing downloaded for this app' }; continue }\n  foreach ($y in $mains) {\n    Write-Host \"   installing $($y.BaseName)...\"\n    $r = Install-One $y\n    Write-Host \"   -> $r\"\n    $results += [pscustomobject]@{ App = $app.Name; Version = \"$((Read-Manifest $y.FullName).Version)\"; Result = $r }\n  }\n}\n\nWrite-Host ''\n$results | Format-Table -AutoSize | Out-String | Write-Host\n$bad = @($results | Where-Object { $_.Result -ne 'ok' -and $_.Result -notlike 'would run*' })\nif ($bad.Count) { Write-Host \"$($bad.Count) app(s) need a look (see the list above).\" -ForegroundColor Yellow }\nelse { Write-Host 'All done.' -ForegroundColor Green }\n\n# Customer report: a plain text receipt on the Desktop and on the stick.\nif (-not $DryRun -and $results.Count) {\n  $now = Get-Date\n  $okCount = @($results | Where-Object { $_.Result -eq 'ok' }).Count\n  $shopLines = @($Shop)\n  $shopFile = Join-Path $PSScriptRoot 'shop.txt'\n  if (Test-Path -LiteralPath $shopFile) { $t = @(Get-Content -LiteralPath $shopFile -ErrorAction SilentlyContinue | Where-Object { $_.Trim() }); if ($t.Count) { $shopLines = $t } }\n  $lines = @(\"$($shopLines[0]) - App install report\") + @($shopLines | Select-Object -Skip 1) + @(('=' * 60),\n    \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), \"Source  : offline USB stick\", '', 'PC HEALTH') + @(Get-PcHealth) + @('',\n    ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))\n  foreach ($x in $results) {\n    $res = if ($x.Result -eq 'ok') { 'Installed' } else { \"Not installed: $($x.Result)\" }\n    $lines += ('{0,-30} {1,-16} {2}' -f $x.App, $x.Version, $res)\n  }\n  $lines += @('', \"$okCount of $($results.Count) installed.\")\n  $name = \"Install report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\n  $saved = @()\n  $desk = [Environment]::GetFolderPath('Desktop')\n  if ($desk) { try { $f = Join-Path $desk $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {} }\n  try { $rd = Join-Path $PSScriptRoot 'Reports'; New-Item -ItemType Directory -Force -Path $rd -ErrorAction Stop | Out-Null; $f = Join-Path $rd $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {}\n  if ($saved.Count) { Write-Host ''; Write-Host 'Report saved:' -ForegroundColor Cyan; $saved | ForEach-Object { Write-Host \"  $_\" } }\n  else { Write-Host 'Could not save the report.' -ForegroundColor Yellow }\n}\nStop-Here ([int]($bad.Count -gt 0))\n";
 const isStoreId = a => /^(XP|9N|9P)[0-9A-Z]{8,}$/.test((a.win || "").split(" ")[0]);
 const usbReady = a => !!a.win && !isStoreId(a);
 const psq = t => "'" + String(t).replace(/'/g, "''") + "'";
@@ -900,7 +954,9 @@ function usbScript(list){
     INSTALL_PS1.replace(/\n$/, ""),
     "'@",
     "Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.ps1') -Value $installScript -Encoding UTF8",
-    `Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.cmd') -Encoding ASCII -Value @('@echo off', 'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-from-USB.ps1" -Shop "${shopName().replace(/'/g, "''")}" %*')`,
+    "Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.cmd') -Encoding ASCII -Value @('@echo off', 'powershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0Install-from-USB.ps1\" %*')",
+    "# Shop details for the top of the customer report (edit this file to change them).",
+    `Set-Content -LiteralPath (Join-Path $usb 'shop.txt') -Encoding UTF8 -Value ${psArr((i => [i.name, i.phone && "Phone   : " + i.phone, i.address && "Address : " + i.address, i.web && "Web     : " + i.web].filter(Boolean))(shopInfo()))}`,
     "$bytes = [double](Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum",
     "$size = if ($bytes -ge 1GB) { '{0:N1} GB' -f ($bytes / 1GB) } else { '{0:N0} MB' -f ($bytes / 1MB) }",
     "Write-Host ''",
@@ -939,10 +995,67 @@ function renderUsb(list){
 }
 
 function shopField(){
-  const f = el("label", {className:"shopname"}, "Shop name on the report ");
-  const i = el("input", {value: shopName(), maxLength: 40, autocomplete: "off"});
-  i.onchange = () => { try { localStorage.setItem(SHOP_KEY, i.value); } catch(e) {} renderInstall(); toast("Shop name saved"); };
-  f.append(i); return f;
+  const f = el("p", {className:"shopname"}, "Report header: " + shopHeader("…").join(" · ").replace(" - …", "") + " ");
+  const b = el("button", {type:"button", className:"btn sm"}, "Edit shop details");
+  b.onclick = () => openShopForm();
+  f.append(b); return f;
+}
+/* ---------- update & tune-up ---------- */
+const TUNE_KEY = "app-installer-tune";
+const TUNE_OPTS = [
+  ["restore", true, "Create a restore point first", "So you can undo everything from System Restore."],
+  ["update", true, "Update all installed apps", "Uses winget. The report lists each app's old and new version."],
+  ["junk", true, "Remove junk apps", "Candy Crush and other King games, Disney+, TikTok, Facebook, Instagram, X/Twitter, Amazon, Prime Video, Tips, Feedback Hub, Microsoft News."],
+  ["trial", true, "List trial software in the report", "McAfee, Norton, WildTangent and other trials. Listed only, not removed."],
+  ["ext", true, "Show file extensions", "So customers can see .pdf, .exe and spot fake files."],
+  ["power", false, "High performance power plan", "Best for desktop PCs. Uses more battery on laptops."],
+  ["wu", true, "Check for Windows updates", "Opens Windows Update and starts a check at the end."]
+];
+function tuneOpts(){
+  let v = {}; try { v = JSON.parse(localStorage.getItem(TUNE_KEY)) || {}; } catch(e) {}
+  const o = {}; TUNE_OPTS.forEach(([k, d]) => o[k] = typeof v[k] === "boolean" ? v[k] : d); return o;
+}
+function tuneScript(){
+  const o = tuneOpts(), T = TUNE_PS;
+  return [
+    T.head.replace("$health = @(Get-PcHealth)", "").trimEnd(),
+    PS_HEALTH, o.update ? T.upgrades_fn : "",
+    "$health = @(Get-PcHealth)",
+    o.restore && T.restore, o.junk && T.junk, o.ext && T.ext, o.power && T.power, o.update && T.update, o.trial && T.trial, o.wu && T.wu,
+    "# Report",
+    "$now = Get-Date",
+    `$lines = ${psArr(shopHeader("Update & tune-up report"))} + @(('=' * 76), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '', 'PC HEALTH') + $health`,
+    T.report
+  ].filter(Boolean).join("\n");
+}
+function renderTune(){
+  if (os !== "win") {
+    panel.append(el("p", {className:"note"}, "Update & tune-up is for Windows PCs. On a Mac, this updates everything installed with Homebrew:"));
+    const cmd = "brew update && brew upgrade && brew upgrade --cask --greedy";
+    panel.append(el("pre", {}, cmd));
+    const row = el("div", {className:"row"}); const c = el("button", {className:"btn primary", type:"button"}, "Copy command"); c.onclick = () => copy(cmd); row.append(c); panel.append(row);
+    return;
+  }
+  panel.append(el("p", {className:"note"}, "For repair jobs and old PCs: no apps need to be ticked. Tick the jobs below, then run Tune-Up.cmd on the customer's PC. It saves a report with the PC's health and everything it did."));
+  const ul = el("ul", {className:"tunelist"}), o = tuneOpts();
+  TUNE_OPTS.forEach(([k, , label, help]) => {
+    const li = el("li"), lab = el("label"), cb = el("input", {type:"checkbox", checked: o[k]});
+    cb.onchange = () => { const n = tuneOpts(); n[k] = cb.checked; try { localStorage.setItem(TUNE_KEY, JSON.stringify(n)); } catch(e) {} renderInstall(); };
+    const txt = el("span", {}, label); txt.append(el("small", {}, help));
+    lab.append(cb, txt); li.append(lab); ul.append(li);
+  });
+  panel.append(ul);
+  panel.append(el("p", {className:"note"}, "Always included: a PC health check (model, serial number, CPU, RAM, Windows version and activation, disk health and free space, battery wear)."));
+  const body = () => asCmd(tuneScript(), true);
+  panel.append(el("pre", {}, body()));
+  const row = el("div", {className:"row"});
+  const d = el("button", {className:"btn primary", type:"button"}, "Download Tune-Up.cmd"); d.onclick = () => download("Tune-Up.cmd", body());
+  const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
+  EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row);
+  panel.append(el("p", {className:"note"}, EMBEDDED
+    ? "Paste the script into Notepad and save it as Tune-Up.cmd (Save as type: All files). Double-click it on the customer's PC and click Yes."
+    : "Double-click Tune-Up.cmd on the customer's PC and click Yes. If Windows shows “Windows protected your PC”, click More info → Run anyway. Tip: install apps first, then run the tune-up so they are updated too."));
+  panel.append(shopField());
 }
 function renderAuto(list, sys){
   const niniteOnly = os === "win" ? list.filter(a => !a.win) : [];
@@ -1124,7 +1237,38 @@ function applySharedLink(){
   setTimeout(() => toast(`Opened a shared list of ${ids.length} apps`), 300);
 }
 
-build(); applySharedLink(); renderPacks(); refresh();
+/* ---------- shop details + QR card ---------- */
+const shopForm = document.getElementById("shopForm");
+function renderShop(){
+  const i = shopInfo(), line = document.getElementById("shopLine");
+  line.textContent = ""; line.append("By "); line.append(el("b", {}, i.name));
+  [i.phone, i.address, i.web].filter(Boolean).forEach(x => line.append(" · " + x));
+  document.getElementById("pcName").textContent = i.name;
+  document.getElementById("pcContact").textContent = [i.phone, i.address].filter(Boolean).join(" · ");
+}
+function openShopForm(){
+  const i = shopInfo();
+  document.getElementById("shName").value = i.name; document.getElementById("shPhone").value = i.phone;
+  document.getElementById("shAddr").value = i.address; document.getElementById("shWeb").value = i.web;
+  shopForm.hidden = false; document.getElementById("shopBtn").setAttribute("aria-expanded", "true");
+  shopForm.scrollIntoView({block:"nearest"}); document.getElementById("shName").focus();
+}
+function closeShopForm(){ shopForm.hidden = true; document.getElementById("shopBtn").setAttribute("aria-expanded", "false"); }
+document.getElementById("shopBtn").onclick = () => shopForm.hidden ? openShopForm() : closeShopForm();
+document.getElementById("shopClose").onclick = closeShopForm;
+shopForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const v = {name: cleanField(document.getElementById("shName").value, 40), phone: cleanField(document.getElementById("shPhone").value, 40),
+             address: cleanField(document.getElementById("shAddr").value, 80), web: cleanField(document.getElementById("shWeb").value, 80)};
+  try { localStorage.setItem(SHOPINFO_KEY, JSON.stringify(v)); } catch(err) { toast("This browser can't save shop details"); return; }
+  renderShop(); renderInstall(); closeShopForm(); toast("Shop details saved");
+});
+document.getElementById("printQrBtn").onclick = () => {
+  renderShop();
+  try { window.print(); } catch(e) { toast("Printing is blocked here. Open the page from its website to print."); }
+};
+
+build(); applySharedLink(); renderPacks(); renderShop(); refresh();
 window.addEventListener("hashchange", () => { if (/[#&]apps=/.test(location.hash)) { applySharedLink(); refresh(); } });
 </script>
 </body>
