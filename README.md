@@ -4,6 +4,8 @@ A free page for setting up Windows and Mac computers. Tick the apps you want, ch
 
 **Open it:** https://sanlong-15.github.io/app-installer/
 
+**Download the USB Kit (ZIP):** https://github.com/Sanlong-15/app-installer/releases/latest/download/App-Installer-USB-Kit.zip
+
 - 973 apps in 29 categories, each with its logo, all inside one HTML file.
 - Ticks are saved in your browser.
 - **App packs**: one click ticks a ready set (Basic PC, Office, Student, Gamer, Repair shop, Developer). Save your own packs, or copy a share link that opens with the same apps ticked.
