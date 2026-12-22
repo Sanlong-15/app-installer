@@ -4,7 +4,7 @@ A free page for setting up Windows and Mac computers. Tick the apps you want, ch
 
 **Open it:** https://sanlong-15.github.io/app-installer/
 
-- 267 apps in 24 categories, each with its logo, all inside one HTML file.
+- 448 apps in 28 categories, each with its logo, all inside one HTML file.
 - Ticks are saved in your browser.
 - **App packs**: one click ticks a ready set (Basic PC, Office, Student, Gamer, Developer). Save your own packs, or copy a share link that opens with the same apps ticked.
 - **Double-click installer** (Windows): download `Install-Apps.cmd`, double-click it on the customer's PC and click Yes.

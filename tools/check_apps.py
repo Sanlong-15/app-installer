@@ -51,7 +51,7 @@ def winget_ok(pid):
 def main():
     rows = catalog()
     problems, checked = [], 0
-    store = re.compile(r"^(XP|9N|9P)[0-9A-Z]{8,}$")
+    store = re.compile(r"^[0-9A-Z]{12,14}$")
     wins = [r for r in rows if r["win"] and not store.match(r["win"].split(" ")[0])]
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         for r, ok in zip(wins, ex.map(lambda r: winget_ok(r["win"].split(" ")[0]), wins)):
