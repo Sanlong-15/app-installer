@@ -8,7 +8,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create
 exit /b
 #>
 # Fresh-Setup.cmd - App Installer
-$Opt = @{ ads = $true; search = $true; taskbar = $true; left = $false; explorer = $true; power = $true; time = $true; privacy = $true; edge = $true }
+$Opt = @{ ads = $true; search = $true; taskbar = $true; left = $false; explorer = $true; power = $true; time = $true; khmer = $true; privacy = $true; edge = $true }
 function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
 # Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).
 function Get-JobPc {
@@ -64,7 +64,7 @@ if ($Opt.search) {
   $log += $(if ($ok) { 'Search: small search icon on the taskbar, no Bing web results in Start' } else { 'Search settings could not all be changed' })
 }
 if ($Opt.taskbar) {
-  $done = @(); $hand = 
+  $done = @(); $hand = ''
   if (Set-Reg $adv 'ShowTaskViewButton' 0) { $done += 'Task view' }
   if ($win11) {
     if (Set-Reg $adv 'TaskbarMn' 0) { $done += 'Chat' }
@@ -98,6 +98,22 @@ if ($Opt.time) {
     $tz = ''; try { $tz = (Get-TimeZone).DisplayName } catch {}
     $log += "Time: set time zone automatically and synced the clock (now: $tz)"
   } else { $log += 'Time zone: skipped (needs administrator rights)' }
+}
+if ($Opt.khmer) {
+  # Adds the Khmer (NIDA) keyboard after the keyboards that are already there. The display language stays the same.
+  try {
+    $nida = '0453:00010453'
+    $ll = Get-WinUserLanguageList -ErrorAction Stop
+    $km = @($ll | Where-Object { $_.LanguageTag -match '^km(-|$)' })[0]
+    if ($km -and $km.InputMethodTips -contains $nida) { $log += 'Khmer keyboard: already on (Windows key + Space switches)' }
+    else {
+      if (-not $km) { $ll.Add('km-KH'); $km = $ll[$ll.Count - 1]; $km.InputMethodTips.Clear() }
+      $km.InputMethodTips.Add($nida)
+      Set-WinUserLanguageList -LanguageList $ll -Force -ErrorAction Stop
+      $now2 = @(Get-WinUserLanguageList -ErrorAction Stop | ForEach-Object { $_ } | Where-Object { $_.InputMethodTips -contains $nida })
+      $log += $(if ($now2.Count) { 'Khmer keyboard (NIDA) added. Windows key + Space switches between keyboards' } else { 'Khmer keyboard could not be added: add it by hand in Settings > Time & language > Language' })
+    }
+  } catch { $log += 'Khmer keyboard could not be added: add it by hand in Settings > Time & language > Language' }
 }
 if ($Opt.privacy) {
   $ok = Set-Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Privacy' 'TailoredExperiencesWithDiagnosticDataEnabled' 0

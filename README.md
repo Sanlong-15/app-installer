@@ -13,7 +13,7 @@ A free page for setting up Windows and Mac computers. Tick the apps you want, ch
 - **Driver helper**: the tune-up installs the PC brand's official driver tool (Dell, Lenovo, HP, MSI, or Intel's) and lists devices with driver problems.
 - **Job log**: every job run from the USB stick adds a line to `jobs.csv` (date, PC, model, serial, what was done); open it in Excel or in the page's Job log.
 - **Speed & disk test**: start-up time, disk and CPU speed and start-up programs, saved on the stick so the next test shows before and after.
-- **Fresh Windows setup**: turns off ads and suggestions, tidies search and the taskbar, sets power, time zone and privacy after a reinstall.
+- **Fresh Windows setup**: turns off ads and suggestions, tidies search and the taskbar, sets power, time zone and privacy, and adds the Khmer keyboard after a reinstall.
 - **Customer receipt**: load the job's report files (or a job log line) and print a numbered receipt with your shop details.
 - **Monthly app name check**: a GitHub Action checks every winget ID and Homebrew name on the 1st of each month and writes `app-check.json`; the page warns if any app was renamed.
 - **USB toolkit** (Windows): one `Start.cmd` on your stick with a menu for every job: install a pack, offline install, tune-up, backup, restore, remove unwanted programs and a PC health report.

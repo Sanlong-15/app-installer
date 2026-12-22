@@ -103,7 +103,8 @@ AFTER A WINDOWS REINSTALL: FRESH WINDOWS SETUP
 ----------------------------------------------
 Sign in as the customer and run Fresh-Setup.cmd (or menu job 8). It turns
 off ads and suggestions, simplifies search and the taskbar, shows file
-extensions, sets power/sleep, time zone and privacy, and quiets Edge.
+extensions, sets power/sleep, time zone and privacy, quiets Edge, and adds
+the Khmer (NIDA) keyboard. Windows key + Space switches keyboards.
 Choose the options in the page's "Fresh Windows setup" tab.
 Suggested order: Fresh setup, install apps, then Restore.cmd.
 
