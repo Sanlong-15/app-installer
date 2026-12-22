@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monthly app name check: are all winget IDs and Homebrew names in index.html still valid?
 Writes app-check.json, which the page reads to warn about renamed or removed apps."""
-import json, os, re, sys, urllib.request, urllib.error, datetime, concurrent.futures
+import json, os, re, sys, io, sqlite3, tempfile, zipfile, urllib.request, urllib.error, datetime, concurrent.futures
 
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,13 +48,33 @@ def winget_ok(pid):
         cur += "/" + hit
     return True
 
+def winget_index():
+    """All winget IDs (lower case) from winget's own package index: one download instead of ~800 GitHub requests.
+    Returns None if the index can't be read, then the GitHub check is used."""
+    try:
+        with urllib.request.urlopen("https://cdn.winget.microsoft.com/cache/source.msix", timeout=90) as r: data = r.read()
+        db = zipfile.ZipFile(io.BytesIO(data)).read("Public/index.db")
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "index.db"); open(f, "wb").write(db)
+            con = sqlite3.connect(f)
+            ids = {x[0].lower() for x in con.execute("select id from ids")}
+            con.close()
+        return ids if len(ids) > 5000 else None
+    except Exception as e:
+        print("winget index not readable, using GitHub instead:", e)
+        return None
+
 def main():
     rows = catalog()
     problems, checked = [], 0
     store = re.compile(r"^[0-9A-Z]{12,14}$")
     wins = [r for r in rows if r["win"] and not store.match(r["win"].split(" ")[0])]
+    ids = winget_index()
+    def ok_id(r):
+        pid = r["win"].split(" ")[0]
+        return pid.lower() in ids if ids else winget_ok(pid)
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
-        for r, ok in zip(wins, ex.map(lambda r: winget_ok(r["win"].split(" ")[0]), wins)):
+        for r, ok in zip(wins, ex.map(ok_id, wins)):
             checked += 1
             if not ok: problems.append({"name": r["name"], "kind": "Windows (winget)", "id": r["win"], "note": "not found in winget any more (renamed or removed)"})
     _, casks = get("https://formulae.brew.sh/api/cask.json")
