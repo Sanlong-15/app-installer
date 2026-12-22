@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Monthly app name check: are all winget IDs and Homebrew names in index.html still valid?
 Writes app-check.json, which the page reads to warn about renamed or removed apps."""
-import json, os, re, sys, io, sqlite3, tempfile, zipfile, urllib.request, urllib.error, datetime, concurrent.futures
+import gzip, json, os, re, sys, io, sqlite3, tempfile, zipfile, urllib.request, urllib.error, datetime, concurrent.futures
 
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def get(url, auth=False):
-    req = urllib.request.Request(url, headers={"User-Agent": "app-installer-check", "Accept": "application/vnd.github+json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "app-installer-check", "Accept": "application/vnd.github+json", "Accept-Encoding": "gzip"})
     if auth and TOKEN: req.add_header("Authorization", "Bearer " + TOKEN)
     for _ in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r: return r.status, json.load(r)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+                return r.status, json.loads(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)
         except urllib.error.HTTPError as e:
             if e.code == 404: return 404, None
             last = e
@@ -81,6 +83,9 @@ def main():
     _, forms = get("https://formulae.brew.sh/api/formula.json")
     names = {c["token"] for c in casks} | {f["name"] for f in forms}
     for f in forms: names |= set(f.get("aliases") or [])  # e.g. "python" -> python@3.x
+    # Homebrew keeps listing an app after it switches it off, so look at the disable date too
+    today = datetime.date.today().isoformat()
+    off = {n: x for l, k in ((casks, "token"), (forms, "name")) for x in l if x.get("disabled") or (x.get("disable_date") or "9999") <= today for n in [x[k]]}
     renamed = {}
     for c in casks:
         for o in c.get("old_tokens") or []: renamed[o] = c["token"]
@@ -95,6 +100,8 @@ def main():
             p = {"name": r["name"], "kind": "Mac (Homebrew)", "id": b, "note": "not found in Homebrew any more"}
             if b in renamed: p["note"] = "renamed"; p["new"] = renamed[b]
             problems.append(p)
+        elif b in off:
+            problems.append({"name": r["name"], "kind": "Mac (Homebrew)", "id": b, "note": "switched off by Homebrew, it will not install"})
     out = {"checked": datetime.date.today().isoformat(), "count": checked, "problems": problems}
     open(os.path.join(ROOT, "app-check.json"), "w").write(json.dumps(out, indent=1) + "\n")
     print(f"checked {checked}, problems {len(problems)}")
