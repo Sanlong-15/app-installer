@@ -53,7 +53,7 @@ function ConvertFrom-ProductId([byte[]]$id) {
 function Get-WindowsKeyFromRegistry {
   try { return ConvertFrom-ProductId (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction Stop).DigitalProductId } catch { return '' }
 }
-function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
+function Get-ShopHeader([string]$t) { @('QF Technology - ' + $t) }
 # Backup - App Installer. Run Backup.cmd FROM YOUR USB STICK OR EXTERNAL DRIVE before reinstalling Windows.
 # Copies each user's files (and optionally browser bookmarks, Wi-Fi passwords and product keys)
 # into Backups\<PC name> <date> on that drive. Restore.cmd puts them back after the reinstall.

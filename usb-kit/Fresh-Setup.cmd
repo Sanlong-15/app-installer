@@ -9,7 +9,7 @@ exit /b
 #>
 # Fresh-Setup.cmd - App Installer
 $Opt = @{ ads = $true; search = $true; taskbar = $true; left = $false; explorer = $true; power = $true; time = $true; khmer = $true; privacy = $true; edge = $true }
-function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
+function Get-ShopHeader([string]$t) { @('QF Technology - ' + $t) }
 # Fresh Windows setup - App Installer. Run it right after installing Windows, signed in as the customer.
 # Changes this user's settings (and a few PC settings when it has administrator rights).
 $ErrorActionPreference = 'Continue'

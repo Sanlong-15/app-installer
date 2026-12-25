@@ -303,7 +303,7 @@ Stop-Here ([int]($bad.Count -gt 0))
 Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.ps1') -Value $installScript -Encoding UTF8
 Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.cmd') -Encoding ASCII -Value @('@echo off', 'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Install-from-USB.ps1" %*')
 # Shop details for the top of the customer report (edit this file to change them).
-if (-not (Test-Path -LiteralPath (Join-Path $usb 'shop.txt'))) { Set-Content -LiteralPath (Join-Path $usb 'shop.txt') -Encoding UTF8 -Value @('QF Fix Computer') }
+if (-not (Test-Path -LiteralPath (Join-Path $usb 'shop.txt'))) { Set-Content -LiteralPath (Join-Path $usb 'shop.txt') -Encoding UTF8 -Value @('QF Technology') }
 $bytes = [double](Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
 $size = if ($bytes -ge 1GB) { '{0:N1} GB' -f ($bytes / 1GB) } else { '{0:N0} MB' -f ($bytes / 1MB) }
 Write-Host ''

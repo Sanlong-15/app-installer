@@ -24,7 +24,7 @@ function Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer) {
   return $LASTEXITCODE
 }
 function Stop-Here($code) { if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }; exit $code }
-function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
+function Get-ShopHeader([string]$t) { @('QF Technology - ' + $t) }
 # Restore - App Installer. After reinstalling Windows: sign in AS THE CUSTOMER, then double-click
 # Restore.cmd on the USB stick or external drive that has the Backups folder.
 # Puts the files back into this user's folders (newer files already on the PC are kept),
