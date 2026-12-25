@@ -184,7 +184,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
       <span class="row" style="margin:0;gap:8px"><button type="button" class="btn sm" id="shopBtn" aria-expanded="false">Shop details</button><button type="button" class="btn look" id="lookBtn" aria-pressed="false">Dark mode</button></span>
     </div>
     <h1>Set up your computer</h1>
-    <p class="lede">Tick the apps you want, choose Windows or Mac, then install them all at once with one command or Ninite. Your ticks stay saved in this browser.</p>
+    <p class="lede">Choose Windows or Mac, tick the apps you want, then install them all at once with one file or command. Your ticks stay saved in this browser.</p>
     <p class="shopline" id="shopLine"></p>
     <ol class="steps" id="steps">
       <li data-s="1"><b>1</b>Pick apps</li>
@@ -206,7 +206,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
   </form>
 
   <div class="stats">
-    <div class="stat"><b id="stApps">0</b><span>apps</span></div>
+    <div class="stat"><b id="stApps">0</b><span id="stAppsLbl">apps</span></div>
     <div class="stat"><b id="stCats">0</b><span>categories</span></div>
     <div class="stat"><b id="stLogos">0</b><span>with logos</span></div>
     <div class="stat"><b id="stTicked">0</b><span>ticked</span></div>
@@ -236,7 +236,7 @@ pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:1
     <button type="button" class="btn sm" id="packCancel">Cancel</button>
   </form>
 
-  <p class="legend"><span class="mini">Ab</span><span>A letter badge means no logo was found yet. A dashed box means a generic icon, because the app has no official logo. Logos come from Simple Icons, Devicon, Wikipedia, GitHub, Chocolatey, UniGetUI and App Fair icons, and each app's own website, and are built into this page so they show offline; they belong to their owners. Apps marked “From website” are installed from their own site, and “Windows only” or “Mac only” apps are skipped on the other system.</span></p>
+  <p class="legend"><span class="mini">Ab</span><span>A letter badge means no logo was found yet. A dashed box means a generic icon, because the app has no official logo. Logos come from Simple Icons, Devicon, Wikipedia, GitHub, Chocolatey, UniGetUI and App Fair icons, and each app's own website, and are built into this page so they show offline; they belong to their owners. The list shows only the apps that install by themselves on the system you choose.</span></p>
 
   <main id="cats"></main>
 
@@ -328,10 +328,10 @@ const CATALOG = {
   ["Maxthon","Maxthon.Maxthon","","","","maxthon.com"],
   ["Yandex Browser","Yandex.Browser","yandex","","","browser.yandex.com"],
   ["Floorp","Ablaze.Floorp","floorp","","","floorp.app"],
-  ["Pale Moon","MoonchildProductions.PaleMoon","","","","palemoon.org"],
+  ["Pale Moon","MoonchildProductions.PaleMoon","pale-moon","","","palemoon.org"],
   ["SeaMonkey","Mozilla.SeaMonkey","","","","www.seamonkey-project.org"],
   ["Mullvad Browser","MullvadVPN.MullvadBrowser","mullvad-browser","","","mullvad.net"],
-  ["Ungoogled Chromium","eloston.ungoogled-chromium","","","","github.com/ungoogled-software/ungoogled-chromium"],
+  ["Ungoogled Chromium","eloston.ungoogled-chromium","ungoogled-chromium","","","github.com/ungoogled-software/ungoogled-chromium"],
   ["Firefox ESR","Mozilla.Firefox.ESR","firefox@esr","","","mozilla.org"],
   ["Orion","","orion","","","kagi.com"],
   ["SigmaOS","","sigmaos","","","sigmaos.com"]
@@ -347,7 +347,7 @@ const CATALOG = {
   ["Viber","Rakuten.Viber","viber","","si:viber","viber.com"],
   ["Element","Element.Element","element","","si:element","element.io"],
   ["Pidgin","Pidgin.Pidgin","","pidgin","","pidgin.im"],
-  ["Trillian","CeruleanStudios.Trillian","","trillian","","trillian.im"],
+  ["Trillian","CeruleanStudios.Trillian","mas:412056820","trillian","","trillian.im"],
   ["Webex","Cisco.Webex","webex","","","webex.com"],
   ["Jitsi Meet","Jitsi.Meet","jitsi-meet","","","jitsi.org"],
   ["Rocket.Chat","RocketChat.RocketChat","rocket-chat","","","rocket.chat"],
@@ -359,27 +359,27 @@ const CATALOG = {
   ["Rambox","Rambox.Rambox","rambox","","","rambox.app"],
   ["Vesktop","Vencord.Vesktop","vesktop","","","github.com/Vencord/Vesktop"],
   ["AyuGram","RadolynLabs.AyuGramDesktop","","","","github.com/AyuGram/AyuGramDesktop"],
-  ["Wire","wire.wire","","","","wire.com"],
+  ["Wire","wire.wire","mas:931134707","","","wire.com"],
   ["Threema","Threema.Threema","threema","","","threema.ch"],
   ["Zulip","Zulip.Zulip","zulip","","","zulip.com"],
-  ["GoTo Meeting","GoTo.GoToMeeting","","","","goto.com"],
-  ["RingCentral","","ringcentral","","","ringcentral.com"],
+  ["GoTo Meeting","GoTo.GoToMeeting","gotomeeting","","","goto.com"],
+  ["RingCentral","choco:ringcentral","ringcentral","","","ringcentral.com"],
   ["Gather","Gather.Gather","gather","","","gather.town"]
  ],
  "Khmer & Asian Apps":[
-  ["Keyman (Khmer typing)","","keyman","","","keyman.com"],
-  ["LINE","XPFCC4CD725961","","","","line.me"],
+  ["Keyman (Khmer typing)","choco:keyman","keyman","","","keyman.com"],
+  ["LINE","XPFCC4CD725961","mas:539883307","","","line.me"],
   ["WeChat","Tencent.WeChat.Universal","wechat","","","wechat.com"],
   ["Zalo","VNGCorp.Zalo","zalo","","","zalo.me"],
   ["QQ","Tencent.QQ.NT","","","","qq.com"],
-  ["KakaoTalk","Kakao.KakaoTalk","","","","kakaocorp.com"],
+  ["KakaoTalk","Kakao.KakaoTalk","mas:869223134","","","kakaocorp.com"],
   ["Lark","ByteDance.Lark","lark","","","larksuite.com"],
   ["DingTalk","Alibaba.DingTalk.Overseas","dingtalk","","","dingtalk.com"],
   ["Tencent Meeting","Tencent.TencentMeeting","tencent-meeting","","","meeting.tencent.com"],
-  ["VooV Meeting","Tencent.VooVMeeting","","","","voovmeeting.com"],
+  ["VooV Meeting","Tencent.VooVMeeting","voov-meeting","","","voovmeeting.com"],
   ["Sogou Pinyin","Sogou.SogouInput","sogouinput","","","pinyin.sogou.com"],
   ["WPS Office","Kingsoft.WPSOffice","wpsoffice","","","wps.com"],
-  ["Coc Coc","CocCoc.CocCoc","","","","coccoc.com"],
+  ["Coc Coc","CocCoc.CocCoc","dl:coccoc","","","coccoc.com"],
   ["Feishu","ByteDance.Feishu","feishu","","","feishu.cn"],
   ["WeCom","Tencent.WeCom","wechatwork","","","work.weixin.qq.com"],
   ["Bilibili","Bilibili.Bilibili","bilibili","","","bilibili.com"],
@@ -413,7 +413,7 @@ const CATALOG = {
   ["GOM Player","GOMLab.GOMPlayer","","","","gomlab.com"],
   ["Jellyfin Media Player","Jellyfin.JellyfinMediaPlayer","jellyfin-media-player","","","jellyfin.org"],
   ["Jellyfin Server","Jellyfin.Server","jellyfin","","","jellyfin.org"],
-  ["Emby","9NBLGGH4T70L","","","","emby.media"],
+  ["Emby","9NBLGGH4T70L","emby","","","emby.media"],
   ["Screenbox","Starpine.Screenbox","","","","github.com/huynhsontung/Screenbox"],
   ["FreeTube","FreeTube.FreeTube","","","","freetubeapp.io"],
   ["MakeMKV","GuinpinSoft.MakeMKV","","","","makemkv.com"],
@@ -428,14 +428,14 @@ const CATALOG = {
  "Music & Audio":[
   ["Spotify","Spotify.Spotify","spotify","spotify","si:spotify","spotify.com"],
   ["Audacity","Audacity.Audacity","audacity","audacity","si:audacity","audacityteam.org"],
-  ["foobar2000","PeterPawlowski.foobar2000","","foobar","","foobar2000.org"],
+  ["foobar2000","PeterPawlowski.foobar2000","foobar2000","foobar","","foobar2000.org"],
   ["MusicBee","9P4CLT2RJ1RS","","musicbee","","getmusicbee.com"],
   ["AIMP","AIMP.AIMP","","aimp","","aimp.ru"],
   ["iTunes","Apple.iTunes","","itunes","si:itunes","apple.com/itunes"],
   ["LMMS","LMMS.LMMS","","","","lmms.io"],
   ["Tidal","TIDALMusicAS.TIDAL","tidal","","si:tidal","tidal.com"],
   ["Winamp","Winamp.Winamp","","winamp","","winamp.com"],
-  ["MediaMonkey","","","mediamonkey","","mediamonkey.com"],
+  ["MediaMonkey","VentisMedia.MediaMonkey.2024","","mediamonkey","","mediamonkey.com"],
   ["REAPER","Cockos.REAPER","reaper","","","reaper.fm"],
   ["Mp3tag","FlorianHeidenreich.Mp3tag","mp3tag","","","mp3tag.de"],
   ["Voicemeeter","VB-Audio.Voicemeeter","","","","vb-audio.com"],
@@ -477,7 +477,7 @@ const CATALOG = {
   ["Movavi Video Editor","Movavi.MovaviVideoEditor","","","","movavi.com"],
   ["VSDC Video Editor","VSDC.Editor","","","","videosoftdev.com"],
   ["Olive Video Editor","OliveTeam.OliveVideoEditor","","","","olivevideoeditor.org"],
-  ["Lightshot","Skillbrains.Lightshot","","","","prntscr.com"],
+  ["Lightshot","Skillbrains.Lightshot","mas:526298438","","","prntscr.com"],
   ["Flameshot","Flameshot.Flameshot","","","","flameshot.org"],
   ["PicPick","NGWIN.PicPick","","","","picpick.app"],
   ["Loom","Loom.Loom","loom","","","loom.com"],
@@ -521,8 +521,8 @@ const CATALOG = {
   ["Adobe DNG Converter","Adobe.DNGConverter","adobe-dng-converter","","","adobe.com"],
   ["Topaz Photo AI","TopazLabs.TopazPhotoAI","","","","topazlabs.com"],
   ["Caesium Image Compressor","SaeraSoft.CaesiumImageCompressor","","","","saerasoft.com"],
-  ["FontForge","FontForge.FontForge","","","","fontforge.org"],
-  ["Silhouette Studio","","silhouette-studio","","","silhouetteamerica.com"]
+  ["FontForge","FontForge.FontForge","f:fontforge","","","fontforge.org"],
+  ["Silhouette Studio","Silhouette.SilhouetteStudio","silhouette-studio","","","silhouetteamerica.com"]
  ],
  "Documents & Office":[
   ["LibreOffice","TheDocumentFoundation.LibreOffice","libreoffice","libreoffice","si:libreoffice","libreoffice.org"],
@@ -534,7 +534,7 @@ const CATALOG = {
   ["Zotero","DigitalScholar.Zotero","zotero","","si:zotero","zotero.org"],
   ["CutePDF Writer","AcroSoftware.CutePDFWriter","","cutepdf","","cutepdf.com"],
   ["PDF24 Creator","geeksoftwareGmbH.PDF24Creator","","pdf24creator","","tools.pdf24.org"],
-  ["Ghostscript","","f:ghostscript","ghostscript","","ghostscript.com"],
+  ["Ghostscript","choco:ghostscript.app","f:ghostscript","ghostscript","","ghostscript.com"],
   ["OpenOffice","Apache.OpenOffice","","openoffice","si:apacheopenoffice","openoffice.org"],
   ["draw.io","JGraph.Draw","drawio","drawio","si:diagramsdotnet","drawio.com"],
   ["MiKTeX","MiKTeX.MiKTeX","miktex-console","miktex","","miktex.org"],
@@ -546,14 +546,14 @@ const CATALOG = {
   ["Mendeley","Elsevier.MendeleyReferenceManager","mendeley-reference-manager","","","mendeley.com"],
   ["Scribus","Scribus.Scribus","scribus","","","www.scribus.net"],
   ["PDF-XChange Editor","TrackerSoftware.PDF-XChangeEditor","","","","pdf-xchange.com"],
-  ["Nitro PDF","NitroSoftware.NitroPro","","","","gonitro.com"],
+  ["Nitro PDF","NitroSoftware.NitroPro","nitro-pdf-pro","","","gonitro.com"],
   ["PDFelement","Wondershare.PDFelement.12","pdfelement","","","wondershare.com"],
   ["PDF Arranger","PDFArranger.PDFArranger","","","","github.com/pdfarranger/pdfarranger"],
   ["PDFCreator","Avanquestpdfforge.PDFCreator-Free","","","","pdfforge.org"],
   ["Bullzip PDF Printer","Bullzip.PDFPrinter","","","","bullzip.com"],
   ["UPDF","Superace.UPDF","updf","","","updf.com"],
   ["Xournal++","Xournal++.Xournal++","","","","xournalpp.github.io"],
-  ["FreeOffice","SoftMaker.FreeOffice.2024","","","","freeoffice.com"],
+  ["FreeOffice","SoftMaker.FreeOffice.2024","softmaker-freeoffice","","","freeoffice.com"],
   ["Office Deployment Tool","Microsoft.OfficeDeploymentTool","","","","microsoft.com"],
   ["Power BI Desktop","Microsoft.PowerBI","","","","powerbi.microsoft.com"],
   ["Tableau Public","Tableau.Public","tableau-public","","","public.tableau.com"],
@@ -565,14 +565,14 @@ const CATALOG = {
   ["HomeBank","HomeBank.HomeBank","","","","gethomebank.org"],
   ["Kindle","Amazon.Kindle","","","","amazon.com"],
   ["Kobo","Rakuten.Kobo","kobo","","","kobo.com"],
-  ["Adobe Digital Editions","","adobe-digital-editions","","","adobe.com"],
+  ["Adobe Digital Editions","choco:adobedigitaleditions","adobe-digital-editions","","","adobe.com"],
   ["Sigil","Sigil-Ebook.Sigil","sigil","","","sigil-ebook.com"],
   ["Koodo Reader","AppByTroye.KoodoReader","","","","koodoreader.com"],
   ["Tesseract OCR","UB-Mannheim.TesseractOCR","f:tesseract","","","tesseract-ocr.github.io"],
-  ["LanguageTool","","languagetool-desktop","","","languagetool.org"]
+  ["LanguageTool","Learneo.LanguageTool","languagetool-desktop","","","languagetool.org"]
  ],
  "Education":[
-  ["GeoGebra","GeoGebra.Classic","","","","geogebra.org"],
+  ["GeoGebra","GeoGebra.Classic","mas:1182481622","","","geogebra.org"],
   ["Scratch","MITMediaLab.Scratch.3","scratch","","","scratch.mit.edu"],
   ["MuseScore","Musescore.Musescore","musescore","","","musescore.org"],
   ["Stellarium","Stellarium.Stellarium","stellarium","","","stellarium.org"],
@@ -593,14 +593,14 @@ const CATALOG = {
   ["Avogadro","Avogadro.Avogadro.2","avogadro","","","avogadro.cc"],
   ["Algodoo","Algoryx.Algodoo","","","","algodoo.com"],
   ["Logisim-evolution","logisim-evolution.logisim-evolution","","","","github.com/logisim-evolution/logisim-evolution"],
-  ["GNS3","","gns3","","","gns3.com"],
+  ["GNS3","choco:gns3","gns3","","","gns3.com"],
   ["Praat","UniversityOfAmsterdam.praat","praat","","","praat.org"],
   ["Veyon","VeyonSolutions.Veyon","","","","veyon.io"],
   ["Greenfoot","GreenfootTeam.Greenfoot","greenfoot","","","greenfoot.org"],
   ["BlueJ","BlueJTeam.BlueJ","bluej","","","bluej.org"],
   ["Processing","ProcessingFoundation.Processing","processing","","","processing.org"],
   ["OpenBoard","OpenEducationFoundation.OpenBoard","openboard","","","openboard.ch"],
-  ["PyMOL","Schrodinger.PyMOL","","","","pymol.org"],
+  ["PyMOL","Schrodinger.PyMOL","f:pymol","","","pymol.org"],
   ["Zettlr","Zettlr.Zettlr","zettlr","","","zettlr.com"],
   ["Duolingo","9WZDNCRCV5XN","","","","duolingo.com"]
  ],
@@ -612,16 +612,16 @@ const CATALOG = {
   ["Evernote","Evernote.Evernote","evernote","evernote","si:evernote","evernote.com"],
   ["Todoist","Doist.Todoist","todoist-app","","si:todoist","todoist.com"],
   ["Anki","Anki.Anki","anki","","si:anki","apps.ankiweb.net"],
-  ["Raycast","","raycast","","si:raycast","raycast.com"],
+  ["Raycast","9PFXXSHC64H3","raycast","","si:raycast","raycast.com"],
   ["Flow Launcher","Flow-Launcher.Flow-Launcher","","","","flowlauncher.com"],
   ["Google Earth Pro","Google.EarthPro","google-earth-pro","googleearth","si:googleearth","google.com/earth"],
-  ["Grammarly","","grammarly-desktop","grammarly","si:grammarly","grammarly.com"],
-  ["Launchy","","","launchy","","launchy.net"],
+  ["Grammarly","Grammarly.Grammarly","grammarly-desktop","grammarly","si:grammarly","grammarly.com"],
+  ["Launchy","CodeJelly.Launchy","","launchy","","launchy.net"],
   ["ClickUp","ClickUp.ClickUp","clickup","","","clickup.com"],
   ["TickTick","Appest.TickTick","ticktick","","","ticktick.com"],
   ["Miro","Miro.Miro","miro","","","miro.com"],
   ["XMind","Xmind.Xmind","xmind","","","xmind.app"],
-  ["Microsoft To Do","9NBLGGH5R558","","","","todo.microsoft.com"],
+  ["Microsoft To Do","9NBLGGH5R558","mas:1274495053","","","todo.microsoft.com"],
   ["AppFlowy","AppFlowy.AppFlowy","appflowy","","","appflowy.com"],
   ["Anytype","AnyAssociation.Anytype","anytype","","","anytype.io"],
   ["Simplenote","Automattic.Simplenote","simplenote","","","simplenote.com"],
@@ -630,7 +630,7 @@ const CATALOG = {
   ["Microsoft OneNote","XPFFZHVGQWWLHB","microsoft-onenote","","","onenote.com"],
   ["Asana","Asana.Asana","asana","","","asana.com"],
   ["Linear","LinearOrbit.Linear","linear","","","linear.app"],
-  ["Super Productivity","JohannesMillan.superProductivity","","","","super-productivity.com"],
+  ["Super Productivity","JohannesMillan.superProductivity","super-productivity","","","super-productivity.com"],
   ["Toggl Track","Toggl.TogglTrack","","","","toggl.com"],
   ["Clockify","Clockify.Clockify","clockify","","","clockify.me"],
   ["Notion Calendar","Notion.NotionCalendar","notion-calendar","","","notion.com"],
@@ -645,12 +645,12 @@ const CATALOG = {
   ["KeePassXC","KeePassXCTeam.KeePassXC","keepassxc","keepassxc","si:keepassxc","keepassxc.org"],
   ["KeePass","DominikReichl.KeePass","","keepass2","si:keepass","keepass.info"],
   ["Malwarebytes","Malwarebytes.Malwarebytes","malwarebytes","malwarebytes","si:malwarebytes","malwarebytes.com"],
-  ["Avast Free Antivirus","XPDNZJFNCR1B07","","avast","si:avast","avast.com"],
+  ["Avast Free Antivirus","XPDNZJFNCR1B07","avast-security","avast","si:avast","avast.com"],
   ["VeraCrypt","IDRIX.VeraCrypt","veracrypt","","si:veracrypt","veracrypt.fr"],
-  ["AVG Free Antivirus","","","avg","si:avg","avg.com"],
-  ["Avira Free Antivirus","","","avira","si:avira","avira.com"],
-  ["Spybot 2","","","spybot2","","safer-networking.org"],
-  ["SUPERAntiSpyware","","","super","","superantispyware.com"],
+  ["AVG Free Antivirus","XP8BX2DWV7TF50","avg-antivirus","avg","si:avg","avg.com"],
+  ["Avira Free Antivirus","XPFD23M0L795KD","","avira","si:avira","avira.com"],
+  ["Spybot 2","choco:spybot","","spybot2","","safer-networking.org"],
+  ["SUPERAntiSpyware","SUPERAntiSpyware.SUPERAntiSpyware","","super","","superantispyware.com"],
   ["Bitdefender Free","Bitdefender.Bitdefender","","","","bitdefender.com"],
   ["ESET NOD32 Antivirus","ESET.Nod32","","","","eset.com"],
   ["ClamAV","Cisco.ClamAV","f:clamav","","","clamav.net"],
@@ -670,17 +670,17 @@ const CATALOG = {
   ["Proton VPN","Proton.ProtonVPN","protonvpn","","si:protonvpn","protonvpn.com"],
   ["NordVPN","NordSecurity.NordVPN","nordvpn","","si:nordvpn","nordvpn.com"],
   ["Mullvad VPN","MullvadVPN.MullvadVPN","mullvad-vpn","","si:mullvad","mullvad.net"],
-  ["WireGuard","WireGuard.WireGuard","","wireguard","si:wireguard","wireguard.com"],
+  ["WireGuard","WireGuard.WireGuard","mas:1451685025","wireguard","si:wireguard","wireguard.com"],
   ["Tailscale","Tailscale.Tailscale","tailscale-app","tailscale","si:tailscale","tailscale.com"],
   ["Wireshark","WiresharkFoundation.Wireshark","wireshark-app","wireshark","si:wireshark","wireshark.org"],
   ["Nmap","Insecure.Nmap","f:nmap","","","nmap.org"],
   ["PuTTY","PuTTY.PuTTY","","putty","-","putty.org"],
   ["TeamViewer","TeamViewer.TeamViewer","teamviewer","teamviewer15","si:teamviewer","teamviewer.com"],
   ["AnyDesk","AnyDesk.AnyDesk","anydesk","anydesk","si:anydesk","anydesk.com"],
-  ["RustDesk","","rustdesk","rustdesk","si:rustdesk","rustdesk.com"],
+  ["RustDesk","choco:rustdesk.install","rustdesk","rustdesk","si:rustdesk","rustdesk.com"],
   ["Parsec","Parsec.Parsec","parsec","","si:parsec","parsec.app"],
   ["Chrome Remote Desktop","Google.ChromeRemoteDesktopHost","chrome-remote-desktop-host","","","remotedesktop.google.com"],
-  ["Windows App","","windows-app","windowsapp","","learn.microsoft.com/windows-app"],
+  ["Windows App","9N1F85V9T8BN","windows-app","windowsapp","","learn.microsoft.com/windows-app"],
   ["TightVNC","GlavSoft.TightVNC","","tightvnc","","tightvnc.com"],
   ["UltraVNC","uvncbvba.UltraVNC","","ultravnc","","uvnc.com"],
   ["ZeroTier One","ZeroTier.ZeroTierOne","zerotier-one","zerotierone","si:zerotier","zerotier.com"],
@@ -694,14 +694,14 @@ const CATALOG = {
   ["Windscribe","Windscribe.Windscribe","windscribe","","","windscribe.com"],
   ["OpenVPN Connect","OpenVPNTechnologies.OpenVPNConnect","openvpn-connect","","","openvpn.net"],
   ["Radmin VPN","Famatech.RadminVPN","","","","radmin-vpn.com"],
-  ["Hamachi","LogMeIn.Hamachi","","","","vpn.net"],
-  ["RealVNC Viewer","RealVNC.VNCViewer","","","","realvnc.com"],
+  ["Hamachi","LogMeIn.Hamachi","logmein-hamachi","","","vpn.net"],
+  ["RealVNC Viewer","RealVNC.VNCViewer","realvnc-connect-viewer","","","realvnc.com"],
   ["Splashtop Personal","Splashtop.SplashtopPersonal","splashtop-personal","","","splashtop.com"],
-  ["Supremo","Nanosystems.Supremo","","","","supremocontrol.com"],
+  ["Supremo","Nanosystems.Supremo","supremo","","","supremocontrol.com"],
   ["HopToDesk","HopToDesk.HopToDesk","hoptodesk","","","hoptodesk.com"],
   ["mRemoteNG","mRemoteNG.mRemoteNG","","","","mremoteng.org"],
   ["Remote Desktop Manager","Devolutions.RemoteDesktopManager","remote-desktop-manager","","","devolutions.net"],
-  ["NetBird","Netbird.Netbird","","","","netbird.io"],
+  ["NetBird","Netbird.Netbird","netbird-app","","","netbird.io"],
   ["NetLimiter","LocktimeSoftware.NetLimiter","","","","netlimiter.com"],
   ["iPerf3","ar51an.iPerf3","f:iperf3","","","iperf.fr"],
   ["WirelessMon","PassMark.WirelessMon","","","","passmark.com"],
@@ -716,13 +716,13 @@ const CATALOG = {
   ["Nextcloud","Nextcloud.NextcloudDesktop","nextcloud","","si:nextcloud","nextcloud.com"],
   ["LocalSend","LocalSend.LocalSend","localsend","","","localsend.org"],
   ["Syncthing","Syncthing.Syncthing","syncthing-app","","si:syncthing","syncthing.net"],
-  ["SugarSync","","","sugarsync","","sugarsync.com"],
+  ["SugarSync","IPVanish.SugarSync","","sugarsync","","sugarsync.com"],
   ["Box Drive","Box.Box","box-drive","","","box.com"],
   ["pCloud Drive","pCloudAG.pCloudDrive","","","","pcloud.com"],
   ["iCloud","9PKTQ5699M62","","","","icloud.com"],
   ["Synology Drive Client","Synology.DriveClient","synology-drive","","","synology.com"],
-  ["QNAP Qsync","QNAP.Qsync","","","","qnap.com"],
-  ["Resilio Sync","","resilio-sync","","","resilio.com"],
+  ["QNAP Qsync","QNAP.Qsync","qsync-client","","","qnap.com"],
+  ["Resilio Sync","choco:resilio-sync-home","resilio-sync","","","resilio.com"],
   ["Proton Drive","Proton.ProtonDrive","proton-drive","","","proton.me"],
   ["Filen","FilenCloud.FilenSync","filen","","","filen.io"],
   ["ownCloud","ownCloud.ownCloudDesktop","owncloud","","","owncloud.com"],
@@ -737,7 +737,7 @@ const CATALOG = {
   ["Keka","","keka","","","keka.io"],
   ["The Unarchiver","","the-unarchiver","","","theunarchiver.com"],
   ["Everything","voidtools.Everything","","everything","","voidtools.com"],
-  ["FileZilla","","","filezilla","si:filezilla","filezilla-project.org"],
+  ["FileZilla","choco:filezilla","","filezilla","si:filezilla","filezilla-project.org"],
   ["WinSCP","WinSCP.WinSCP","","winscp","","winscp.net"],
   ["qBittorrent","qBittorrent.qBittorrent","","qbittorrent","si:qbittorrent","qbittorrent.org"],
   ["Internet Download Manager","Tonec.InternetDownloadManager","","","","internetdownloadmanager.com"],
@@ -775,13 +775,13 @@ const CATALOG = {
   ["AltTab","","alt-tab","","","alt-tab-macos.netlify.app"],
   ["Maccy","","maccy","","","maccy.app"],
   ["NVDA Screen Reader","NVAccess.NVDA","","nvda","","nvaccess.org"],
-  ["CCleaner","Piriform.CCleaner","","ccleaner","si:ccleaner","ccleaner.com"],
+  ["CCleaner","Piriform.CCleaner","ccleaner","ccleaner","si:ccleaner","ccleaner.com"],
   ["Glary Utilities","Glarysoft.GlaryUtilities","","glary","","glarysoft.com"],
   ["WizTree","AntibodySoftware.WizTree","","wiztree","","diskanalyzer.com"],
   ["TeraCopy","CodeSector.TeraCopy","","teracopy","","codesector.com"],
   ["Open-Shell","Open-Shell.Open-Shell-Menu","","openshell","","github.com/Open-Shell/Open-Shell-Menu"],
   ["ImgBurn","LIGHTNINGUK.ImgBurn","","imgburn","","imgburn.com"],
-  ["CDBurnerXP","","","cdburnerxp","","cdburnerxp.se"],
+  ["CDBurnerXP","choco:cdburnerxp","","cdburnerxp","","cdburnerxp.se"],
   ["Rainmeter","Rainmeter.Rainmeter","","","","rainmeter.net"],
   ["Lively Wallpaper","rocksdanister.LivelyWallpaper","","","","rocksdanister.github.io"],
   ["TranslucentTB","CharlesMilette.TranslucentTB","","","","github.com/TranslucentTB/TranslucentTB"],
@@ -830,7 +830,7 @@ const CATALOG = {
   ["macFUSE","","macfuse","","","macfuse.github.io"],
   ["Carbon Copy Cloner","","carbon-copy-cloner","","","bombich.com"],
   ["SuperDuper!","","superduper","","","shirt-pocket.com"],
-  ["Transmission","","transmission","","","transmissionbt.com"],
+  ["Transmission","Transmission.Transmission","transmission","","","transmissionbt.com"],
   ["Cyberduck","Iterate.Cyberduck","cyberduck","","","cyberduck.io"],
   ["ForkLift","","forklift","","","binarynights.com"],
   ["Commander One","","commander-one","","","eltima.com"],
@@ -869,8 +869,8 @@ const CATALOG = {
   ["OverSight","","oversight","","","objective-see.org"],
   ["ReiKey","","reikey","","","objective-see.org"],
   ["PDF Expert","","pdf-expert","","","pdfexpert.com"],
-  ["Craft","","craft","","","craft.do"],
-  ["Fantastical","","fantastical","","","flexibits.com"],
+  ["Craft","LukiLabs.Craft","craft","","","craft.do"],
+  ["Fantastical","9P0KN9S5RP86","fantastical","","","flexibits.com"],
   ["OmniFocus","","omnifocus","","","omnigroup.com"],
   ["MeetingBar","","meetingbar","","","github.com/leits/MeetingBar"],
   ["Tiles (windows)","","tiles","","","sempliva.com/tiles"],
@@ -1039,7 +1039,7 @@ const CATALOG = {
   ["Elgato Stream Deck","Elgato.StreamDeck","elgato-stream-deck","","","elgato.com"],
   ["iMazing","DigiDNA.iMazing","imazing","","","imazing.com"],
   ["Twinkle Tray","xanderfrangos.twinkletray","","","","twinkletray.com"],
-  ["VueScan","","vuescan","","","hamrick.com"],
+  ["VueScan","choco:vuescan","vuescan","","","hamrick.com"],
   ["Garmin Express","Garmin.Express","garmin-express","","","garmin.com"],
   ["Karabiner-Elements","","karabiner-elements","","","karabiner-elements.pqrs.org"],
   ["OpenTabletDriver","OpenTabletDriver.OpenTabletDriver","","","","opentabletdriver.net"],
@@ -1060,7 +1060,7 @@ const CATALOG = {
   ["PyCharm Community","JetBrains.PyCharm.Community","pycharm","","si:pycharm","jetbrains.com/pycharm"],
   ["Android Studio","Google.AndroidStudio","android-studio","","si:androidstudio","developer.android.com/studio"],
   ["WinMerge","WinMerge.WinMerge","","winmerge","","winmerge.org"],
-  ["Eclipse IDE","","eclipse-java","eclipse","si:eclipseide","eclipseide.org"],
+  ["Eclipse IDE","choco:eclipse","eclipse-java","eclipse","si:eclipseide","eclipseide.org"],
   ["Arduino IDE 2","ArduinoSA.IDE.stable","arduino-ide","arduinoide2","si:arduino","arduino.cc"],
   ["JetBrains Toolbox","JetBrains.Toolbox","jetbrains-toolbox","","","jetbrains.com"],
   ["Visual Studio Community","Microsoft.VisualStudio.2022.Community","","","","visualstudio.microsoft.com"],
@@ -1068,7 +1068,7 @@ const CATALOG = {
   ["Dev-C++","Embarcadero.Dev-C++","","","","embarcadero.com"],
   ["NetBeans","Apache.NetBeans","netbeans","","","netbeans.apache.org"],
   ["VSCodium","VSCodium.VSCodium","vscodium","","","vscodium.com"],
-  ["Kate","KDE.Kate","","","","kate-editor.org"],
+  ["Kate","KDE.Kate","kate","","","kate-editor.org"],
   ["Geany","Geany.Geany","geany","","","geany.org"],
   ["Vim","vim.vim","macvim-app","","","www.vim.org"],
   ["GNU Emacs","GNU.Emacs","emacs-app","","","gnu.org"],
@@ -1120,9 +1120,9 @@ const CATALOG = {
   ["Alacritty","Alacritty.Alacritty","","","","alacritty.org"],
   ["Rancher Desktop","SUSE.RancherDesktop","rancher","","","rancherdesktop.io"],
   ["Vagrant","Hashicorp.Vagrant","vagrant","","","vagrantup.com"],
-  ["Terraform","Hashicorp.Terraform","","","","terraform.io"],
+  ["Terraform","Hashicorp.Terraform","f:hashicorp/tap/terraform","","","terraform.io"],
   ["AWS CLI","Amazon.AWSCLI","f:awscli","","","aws.amazon.com"],
-  ["Azure CLI","Microsoft.AzureCLI","","","","azure.microsoft.com"],
+  ["Azure CLI","Microsoft.AzureCLI","azure-cli","","","azure.microsoft.com"],
   ["Google Cloud CLI","Google.CloudSDK","gcloud-cli","","","cloud.google.com"],
   ["Fiddler Classic","Telerik.Fiddler.Classic","","","","telerik.com"],
   ["Charles Proxy","XK72.Charles","charles","","","charlesproxy.com"],
@@ -1135,8 +1135,8 @@ const CATALOG = {
   ["GameMaker Studio 2","YoYoGames.GameMaker.Studio.2","gamemaker","","","gamemaker.io"],
   ["GDevelop","GDevelop.GDevelop","gdevelop","","","gdevelop.io"],
   ["Tiled Map Editor","Tiled.Tiled","tiled","","","mapeditor.org"],
-  ["Flutter SDK","","flutter","","","flutter.dev"],
-  ["Zeplin","","zeplin","","","zeplin.io"]
+  ["Flutter SDK","choco:flutter","flutter","","","flutter.dev"],
+  ["Zeplin","choco:zeplin","zeplin","","","zeplin.io"]
  ],
  "Databases & APIs":[
   ["Postman","Postman.Postman","postman","","si:postman","postman.com"],
@@ -1156,7 +1156,7 @@ const CATALOG = {
   ["MariaDB Server","MariaDB.Server","f:mariadb","","","mariadb.org"],
   ["SQL Server Management Studio","Microsoft.SQLServerManagementStudio","","","","microsoft.com"],
   ["SQL Server 2022 Express","Microsoft.SQLServer.2022.Express","","","","microsoft.com"],
-  ["SQLiteStudio","PawelSalawa.SQLiteStudio","","","","github.com/pawelsalawa/sqlitestudio"],
+  ["SQLiteStudio","PawelSalawa.SQLiteStudio","letos","","","github.com/pawelsalawa/sqlitestudio"],
   ["Beekeeper Studio","beekeeper-studio.beekeeper-studio","beekeeper-studio","","","beekeeperstudio.io"],
   ["Redis Insight","RedisInsight.RedisInsight","redis-insight","","","redis.io"],
   ["Hoppscotch","hoppscotch.Hoppscotch","hoppscotch","","","hoppscotch.com"]
@@ -1165,7 +1165,7 @@ const CATALOG = {
   ["Python 3","Python.Python.3.13","f:python","pythonx3","si:python","python.org"],
   ["Node.js LTS","OpenJS.NodeJS.LTS","f:node","node.js24","si:nodedotjs","nodejs.org"],
   ["Java (Temurin 21)","EclipseAdoptium.Temurin.21.JDK","temurin@21","","dv:java","adoptium.net"],
-  [".NET SDK 8","Microsoft.DotNet.SDK.8","dotnet-sdk","","si:dotnet","dotnet.microsoft.com"],
+  [".NET SDK 8","Microsoft.DotNet.SDK.8","dotnet-sdk@8","","si:dotnet","dotnet.microsoft.com"],
   ["Go","GoLang.Go","f:go","","si:go","go.dev"],
   ["Rust (rustup)","Rustlang.Rustup","f:rustup","","si:rust","rust-lang.org"],
   ["Python 3 (32-bit)","Python.Python.3.13 --architecture x86","","python3","si:python","python.org"],
@@ -1174,7 +1174,7 @@ const CATALOG = {
   ["Node.js 22","OpenJS.NodeJS.22","f:node@22","node.js22","si:nodedotjs","nodejs.org"],
   ["Node.js 26","OpenJS.NodeJS","f:node","node.js26","si:nodedotjs","nodejs.org"],
   ["R","RProject.R","r-app","r","si:r","r-project.org"],
-  ["Bun","Oven-sh.Bun","","","","bun.sh"],
+  ["Bun","Oven-sh.Bun","f:bun","","","bun.sh"],
   ["Deno","DenoLand.Deno","f:deno","","","deno.com"],
   ["PHP 8.4","PHP.PHP.8.4","f:php","","","php.net"],
   ["FFmpeg","Gyan.FFmpeg","f:ffmpeg","","","ffmpeg.org"]
@@ -1189,16 +1189,16 @@ const CATALOG = {
   ["Google Gemini","Google.GeminiDesktop","google-gemini","","","gemini.google.com"],
   ["OpenAI Codex","OpenAI.Codex","codex","","","openai.com"],
   ["Google Antigravity","Google.Antigravity","antigravity","","","antigravity.google"],
-  ["Open WebUI","OpenWebUI.OpenWebUI","","","","openwebui.com"],
+  ["Open WebUI","OpenWebUI.OpenWebUI","open-webui","","","openwebui.com"],
   ["GPT4All","nomic.gpt4all","gpt4all","","","nomic.ai"],
-  ["ComfyUI","Comfy.ComfyUI-Desktop","","","","comfy.org"],
-  ["Pinokio","pinokiocomputer.pinokio","","","","pinokio.co"],
+  ["ComfyUI","Comfy.ComfyUI-Desktop","comfy","","","comfy.org"],
+  ["Pinokio","pinokiocomputer.pinokio","dl:pinokio","","","pinokio.co"],
   ["Cherry Studio","kangfenmao.CherryStudio","cherry-studio","","","github.com/CherryHQ/cherry-studio"],
   ["Chatbox","Bin-Huang.Chatbox","chatbox","","","chatboxai.app"],
   ["Comet (Perplexity)","XPFFVLPJRVQTKM","comet","","","perplexity.ai"],
   ["Dia","","thebrowsercompany-dia","","","diabrowser.com"],
   ["Microsoft Copilot","9NHT9RB2F4HD","","","","copilot.microsoft.com"],
-  ["Superwhisper","","superwhisper","","","superwhisper.com"],
+  ["Superwhisper","SuperUltra.superwhisper","superwhisper","","","superwhisper.com"],
   ["Wispr Flow","WisprFlow.WisprFlow","wispr-flow","","","wisprflow.ai"],
   ["Buzz (speech to text)","ChidiWilliams.Buzz","buzz","","","github.com/chidiwilliams/buzz"],
   ["OpenCode","Anomaly.OpenCode.Desktop","opencode-desktop","","","opencode.ai"]
@@ -1254,7 +1254,7 @@ const CATALOG = {
   ["SuperTuxKart","SuperTuxKart.SuperTuxKart","supertuxkart","","","supertuxkart.net"],
   ["0 A.D.","WildfireGames.0AD","0-ad","","","play0ad.com"],
   ["Luanti (Minetest)","LuantiTeam.Luanti","luanti","","","luanti.org"],
-  ["Battle for Wesnoth","Wesnoth.BattleForWesnoth","","","","wesnoth.org"],
+  ["Battle for Wesnoth","Wesnoth.BattleForWesnoth","the-battle-for-wesnoth","","","wesnoth.org"],
   ["TeamSpeak","TeamSpeakSystems.TeamSpeakClient","teamspeak-client","","","teamspeak.com"],
   ["Mumble","Mumble.Mumble.Client","","","","mumble.info"]
  ],
@@ -1276,14 +1276,14 @@ const CATALOG = {
   ["Chitubox","","chitubox","","","chitubox.com"],
   ["LightBurn","LightBurnSoftware.LightBurn","lightburn","","","lightburnsoftware.com"],
   ["DWG TrueView 2027","Autodesk.DWGTrueView.2027","","","","autodesk.com"],
-  ["QCAD","","qcad","","","qcad.org"],
+  ["QCAD","choco:qcad","qcad","","","qcad.org"],
   ["Sweet Home 3D","eTeks.SweetHome3D","sweet-home3d","","","sweethome3d.com"],
   ["Rhino 8","","rhino-app","","","rhino3d.com"],
   ["ZBrush 2026","Maxon.ZBrush.2026","","","","maxon.net"],
   ["LeoCAD","LeonardoZide.LeoCAD","","","","leocad.org"]
  ],
  ".NET Runtimes":[
-  [".NET Framework 4.8.1","","",".net4.8.1","si:dotnet","dotnet.microsoft.com"],
+  [".NET Framework 4.8.1","Microsoft.DotNet.Framework.Runtime","",".net4.8.1","si:dotnet","dotnet.microsoft.com"],
   [".NET Desktop Runtime 8 x64","Microsoft.DotNet.DesktopRuntime.8 --architecture x64","",".netx8","si:dotnet","dotnet.microsoft.com"],
   [".NET Desktop Runtime 8 ARM64","Microsoft.DotNet.DesktopRuntime.8 --architecture arm64","",".neta8","si:dotnet","dotnet.microsoft.com"],
   [".NET Desktop Runtime 8 x86","Microsoft.DotNet.DesktopRuntime.8 --architecture x86","",".net8","si:dotnet","dotnet.microsoft.com"],
@@ -1302,16 +1302,16 @@ const CATALOG = {
   ["ASP.NET Core Runtime 10 x64","Microsoft.DotNet.AspNetCore.10 --architecture x64","","aspnetx10","si:dotnet","dotnet.microsoft.com"],
   ["ASP.NET Core Runtime 10 ARM64","Microsoft.DotNet.AspNetCore.10 --architecture arm64","","aspneta10","si:dotnet","dotnet.microsoft.com"],
   ["ASP.NET Core Runtime 10 x86","Microsoft.DotNet.AspNetCore.10 --architecture x86","","aspnet10","si:dotnet","dotnet.microsoft.com"],
-  ["VSTO Runtime","","","vstoruntime","","learn.microsoft.com/visualstudio/vsto"],
+  ["VSTO Runtime","Microsoft.VSTOR","","vstoruntime","","learn.microsoft.com/visualstudio/vsto"],
   ["Edge WebView2","Microsoft.EdgeWebView2Runtime","","edgewebview2","","developer.microsoft.com/microsoft-edge/webview2"]
  ],
  "Java":[
-  ["Temurin JRE 8 x64","EclipseAdoptium.Temurin.8.JRE --architecture x64","","adoptjavax8","si:eclipseadoptium","adoptium.net"],
+  ["Temurin JRE 8 x64","EclipseAdoptium.Temurin.8.JRE --architecture x64","dl:jre8","adoptjavax8","si:eclipseadoptium","adoptium.net"],
   ["Temurin JRE 8 x86","EclipseAdoptium.Temurin.8.JRE --architecture x86","","adoptjava8","si:eclipseadoptium","adoptium.net"],
-  ["Temurin JRE 11 x64","EclipseAdoptium.Temurin.11.JRE","","adoptjavax11","si:eclipseadoptium","adoptium.net"],
-  ["Temurin JRE 17 x64","EclipseAdoptium.Temurin.17.JRE","","adoptjavax17","si:eclipseadoptium","adoptium.net"],
-  ["Temurin JRE 21 x64","EclipseAdoptium.Temurin.21.JRE","","adoptjavax21","si:eclipseadoptium","adoptium.net"],
-  ["Temurin JRE 25 x64","EclipseAdoptium.Temurin.25.JRE","","adoptjavax25","si:eclipseadoptium","adoptium.net"],
+  ["Temurin JRE 11 x64","EclipseAdoptium.Temurin.11.JRE","dl:jre11","adoptjavax11","si:eclipseadoptium","adoptium.net"],
+  ["Temurin JRE 17 x64","EclipseAdoptium.Temurin.17.JRE","dl:jre17","adoptjavax17","si:eclipseadoptium","adoptium.net"],
+  ["Temurin JRE 21 x64","EclipseAdoptium.Temurin.21.JRE","dl:jre21","adoptjavax21","si:eclipseadoptium","adoptium.net"],
+  ["Temurin JRE 25 x64","EclipseAdoptium.Temurin.25.JRE","dl:jre25","adoptjavax25","si:eclipseadoptium","adoptium.net"],
   ["Temurin JDK 8 x64","EclipseAdoptium.Temurin.8.JDK --architecture x64","temurin@8","adoptjdkx8","si:eclipseadoptium","adoptium.net"],
   ["Temurin JDK 8 x86","EclipseAdoptium.Temurin.8.JDK --architecture x86","","adoptjdk8","si:eclipseadoptium","adoptium.net"],
   ["Temurin JDK 11 x64","EclipseAdoptium.Temurin.11.JDK","temurin@11","adoptjdkx11","si:eclipseadoptium","adoptium.net"],
@@ -1371,14 +1371,17 @@ const logoOK = new Set();
 const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 if (EMBEDDED) { const t = document.querySelector('#tabs [data-tab="script"]'); if (t) t.textContent = "Script"; }
 
-const avail = a => os === "win" ? !!(a.win || a.ninite) : !!a.brew;
-/* Apps the command/script can install (on Windows, Ninite-only apps are left to the Ninite tab). */
-const pkgReady = a => os === "win" ? !!a.win : !!a.brew;
+/* An app is shown only on a system where it installs by itself. Where it comes from:
+   Windows: winget id, Microsoft Store id, or "choco:<id>" (Chocolatey).
+   Mac: Homebrew cask, "f:<formula>", "mas:<id>" (Mac App Store) or "dl:<key>" (maker's download, see MAC_DL). */
+const avail = a => os === "win" ? !!a.win : !!a.brew;
+const isChoco = a => /^choco:/.test(a.win || "");
+const isMas = a => /^mas:/.test(a.brew || "");
+const isDl = a => /^dl:/.test(a.brew || "");
+/* Mac installers from the maker's own page. The script installs them only if macOS accepts Apple's approval of them. */
+const MAC_DL = {"jre8":{"src":"gh:adoptium/temurin8-binaries","arm":"jre_x64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre11":{"src":"gh:adoptium/temurin11-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre17":{"src":"gh:adoptium/temurin17-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre21":{"src":"gh:adoptium/temurin21-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre25":{"src":"gh:adoptium/temurin25-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"pinokio":{"src":"gh:pinokiocomputer/pinokio","arm":"Pinokio-[0-9.]+-arm64\\.dmg$","x64":"Pinokio-[0-9.]+\\.dmg$"},"coccoc":{"src":"https://files2.coccoc.com/browser/mac/coccoc.dmg"}};
 const selected = () => APPS.filter(a => ticked.has(a.id));
 const selectedAvail = () => selected().filter(avail);
-/* Apps the command can't install here, but that do have a version for this system: get them from the app's website. */
-const OTHER_VERSION = {mac: new Set(["arc", "cemu", "xournal", "freeoffice", "texstudio", "lyx", "marktext", "koodo-reader", "logisim-evolution", "pymol", "super-productivity", "toggl-track", "copyq", "youtube-music-desktop", "muse-hub", "hydrogen-drum-machine", "smplayer", "emby", "freetube", "makemkv", "olive-video-editor", "flameshot", "lightshot", "nomacs", "penpot", "synfig-studio", "opentoonz", "topaz-photo-ai", "caesium-image-compressor", "fontforge", "wargaming-game-center", "atlauncher", "duckstation", "melonds", "steam-link", "battle-for-wesnoth", "mumble", "zbrush-2026", "leocad", "kate", "lazarus", "alacritty", "terraform", "azure-cli", "sqlitestudio", "open-webui", "comfyui", "pinokio", "dashlane", "angry-ip-scanner", "hamachi", "realvnc-viewer", "supremo", "netbird", "pcloud-drive", "qnap-qsync", "double-commander", "deluge", "ab-download-manager", "dupeguru", "seamonkey", "pale-moon", "ungoogled-chromium", "coc-coc", "ayugram", "wire", "goto-meeting", "betterbird", "iqiyi", "deskflow", "input-leap", "algodoo", "nitro-pdf", "opentabletdriver", "hp-smart", "qq", "geogebra", "digikam", "avidemux", "openrgb", "openscad", "librecad", "xampp", "line", "corsair-icue", "samsung-smart-switch", "bun", "microsoft-to-do", "speedtest-by-ookla", "brother-iprint-scan", "voov-meeting", "kakaotalk", "trillian", "foobar2000", "lmms", "greenshot", "darktable", "openoffice", "avast-free-antivirus", "avg-free-antivirus", "avira-free-antivirus", "wireguard", "sugarsync", "peazip", "filezilla", "qbittorrent", "ccleaner", "python-2-7", "asp-net-core-runtime-8-x64", "asp-net-core-runtime-8-arm64", "asp-net-core-runtime-9-x64", "asp-net-core-runtime-9-arm64", "asp-net-core-runtime-10-x64", "asp-net-core-runtime-10-arm64", "temurin-jre-8-x64", "temurin-jre-11-x64", "temurin-jre-17-x64", "temurin-jre-21-x64", "temurin-jre-25-x64", "corretto-jre-8-x64"]), win: new Set(["freefilesync", "macs-fan-control", "vuescan", "adobe-digital-editions", "languagetool", "gns3", "silhouette-studio", "snes9x", "chitubox", "qcad", "rhino-8", "flutter-sdk", "zeplin", "superwhisper", "resilio-sync", "ringcentral", "transmission", "craft", "fantastical", "keyman-khmer-typing", "raycast"])};
-const webOnly = a => !avail(a) && OTHER_VERSION[os].has(a.id);
 const siteUrl = a => "https://" + a.domain;
 
 /* ---------- icons ---------- */
@@ -1470,16 +1473,15 @@ function refresh(){
       c.cb.checked = on;
       c.lab.classList.toggle("on", on);
       c.lab.classList.toggle("na", !ok);
-      const sysName = os === "win" ? "Windows" : "Mac";
-      c.lab.title = ok ? "" : webOnly(a) ? `No ${sysName} package; you get a link to its website` : `No ${sysName} version; it is skipped on ${sysName}`;
-      c.tag.textContent = !ok ? (webOnly(a) ? "From website" : os === "win" ? "Mac only" : "Windows only") : (os === "win" && !a.win ? "Ninite only" : os === "mac" && a.id === "7-zip" ? "Terminal only" : "");
-      const vis = (!q || a.name.toLowerCase().includes(q)) && (!only || on);
+      c.lab.title = os === "mac" && isMas(a) ? "Installs from the Mac App Store: the customer must be signed in there" : "";
+      c.tag.textContent = os === "mac" ? (a.id === "7-zip" ? "Terminal only" : isMas(a) ? "App Store sign-in" : "") : "";
+      const vis = ok && (!q || a.name.toLowerCase().includes(q)) && (!only || on);
       c.lab.hidden = !vis;
       if (vis) n++;
-      tot++;
+      if (ok) tot++;
     });
     sec.hidden = n === 0;
-    sec.querySelector("small").textContent = `${APPS.filter(a=>a.cat===sec.dataset.cat && ticked.has(a.id)).length}/${tot}`;
+    sec.querySelector("small").textContent = `${APPS.filter(a=>a.cat===sec.dataset.cat && avail(a) && ticked.has(a.id)).length}/${tot}`;
     shown += n;
   });
   document.getElementById("empty").hidden = shown > 0;
@@ -1489,13 +1491,15 @@ function refresh(){
 }
 
 function updateStats(){
-  document.getElementById("stApps").textContent = APPS.length;
-  document.getElementById("stCats").textContent = Object.keys(CATALOG).length;
-  document.getElementById("stLogos").textContent = logoOK.size;
-  document.getElementById("stTicked").textContent = ticked.size;
-  document.getElementById("barCount").textContent = ticked.size;
+  const here = APPS.filter(avail), on = here.filter(a => ticked.has(a.id)).length;
+  document.getElementById("stApps").textContent = here.length;
+  document.getElementById("stAppsLbl").textContent = os === "win" ? "apps for Windows" : "apps for Mac";
+  document.getElementById("stCats").textContent = new Set(here.map(a => a.cat)).size;
+  document.getElementById("stLogos").textContent = here.filter(a => logoOK.has(a.id)).length;
+  document.getElementById("stTicked").textContent = on;
+  document.getElementById("barCount").textContent = on;
   const steps = document.querySelectorAll("#steps li");
-  const s1 = ticked.size > 0, s2 = osChosen;
+  const s1 = on > 0, s2 = osChosen;
   steps[0].className = s1 ? "done" : "on";
   steps[1].className = s2 ? "done" : (s1 ? "on" : "");
   steps[2].className = s1 && s2 ? "on" : "";
@@ -1507,21 +1511,27 @@ function once(list, key){
   const seen = new Set();
   return list.filter(a => !seen.has(a[key]) && seen.add(a[key]));
 }
+const CHOCO_SETUP = "Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; Invoke-Expression ((New-Object Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))";
 function wingetCmd(list){
-  return once(list, "win").map(a => `winget install -e --id ${a.win} --accept-source-agreements --accept-package-agreements`).join("\n");
+  const l = once(list, "win"), ch = l.filter(isChoco);
+  const out = l.filter(a => !isChoco(a)).map(a => `winget install -e --id ${a.win} --accept-source-agreements --accept-package-agreements`);
+  if (ch.length) out.push(`if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { ${CHOCO_SETUP} }`,
+    `& "$env:ProgramData\\chocolatey\\bin\\choco.exe" install ${ch.map(a => a.win.slice(6)).join(" ")} -y --no-progress`);
+  return out.join("\n");
 }
 function brewParts(all){
   const list = once(all, "brew");
-  const casks = list.filter(a => !a.brew.startsWith("f:")).map(a => a.brew);
+  const casks = list.filter(a => !/^(f|mas|dl):/.test(a.brew)).map(a => a.brew);
   const formulae = list.filter(a => a.brew.startsWith("f:")).map(a => a.brew.slice(2));
-  return {casks, formulae};
+  return {casks, formulae, mas: list.filter(isMas), dl: list.filter(isDl)};
 }
 function brewCmd(list){
-  const {casks, formulae} = brewParts(list);
+  const {casks, formulae, mas} = brewParts(list);
   const out = [];
   if (formulae.length) out.push("brew install " + formulae.join(" "));
   if (casks.length) out.push("brew install --cask " + casks.join(" "));
-  return out.join(" && ");
+  if (mas.length) out.push("brew install mas && mas get " + mas.map(a => a.brew.slice(4)).join(" "));
+  return out.join("\n");
 }
 /* ---------- shop name on the customer report ---------- */
 const SHOP_KEY = "app-installer-shop", SHOPINFO_KEY = "app-installer-shopinfo";
@@ -1557,8 +1567,31 @@ function asCmd(ps, admin){
   ].filter(Boolean).join("\n");
 }
 /* PowerShell: find the installed version of a winget package (best effort). */
+/* Chocolatey: approved packages for the few apps winget and the Store don't have. Installed on first use. */
+const PS_CHOCO = [
+  "$choco = Join-Path $env:ProgramData 'chocolatey\\bin\\choco.exe'",
+  "function Get-ChocoVersion([string]$id) {",
+  "  $n = Join-Path $env:ProgramData \"chocolatey\\lib\\$id\\$id.nuspec\"",
+  "  if ((Test-Path -LiteralPath $n) -and (Get-Content -LiteralPath $n -Raw) -match '<version>([^<]+)</version>') { return $matches[1] }",
+  "  return ''",
+  "}",
+  "function Install-ChocoApp([string]$id) {",
+  "  if (-not (Test-Path -LiteralPath $choco)) {",
+  "    Write-Host 'Setting up Chocolatey (needed for this app)...' -ForegroundColor DarkGray",
+  "    try { & { " + CHOCO_SETUP + " } | Out-Host } catch { Write-Host $_.Exception.Message -ForegroundColor Yellow }",
+  "    if (-not (Test-Path -LiteralPath $choco)) { Write-Host 'Chocolatey could not be set up. Run this file as administrator, with internet.' -ForegroundColor Yellow; return 'no Chocolatey' }",
+  "  }",
+  "  if (Get-ChocoVersion $id) { return -1978335189 }  # already installed",
+  "  & $choco install $id -y --no-progress | Out-Host",
+  "  if ($LASTEXITCODE -in 0, 1641, 3010) { return 0 }  # 1641/3010 = installed, wants a restart",
+  "  return $LASTEXITCODE",
+  "}"
+].join("\n");
 const PS_VERSION_FN = [
   "function Get-AppVersion([string]$id) {",
+  "  if ($id -like 'choco:*') {",
+  "    return (Get-ChocoVersion $id.Substring(6))",
+  "  }",
   "  $out = winget list -e --id $id --accept-source-agreements --disable-interactivity 2>$null | Out-String",
   "  $ell = [string][char]0x2026",
   "  foreach ($line in ($out -split \"`r?`n\")) {",
@@ -1586,7 +1619,7 @@ function psReport(shop){
     "# Customer report: a plain text receipt on the Desktop.",
     "Write-Host ''; Write-Host 'Checking installed versions for the report...' -ForegroundColor DarkGray",
     "$now = Get-Date",
-    `$lines = ${psArr(shopHeader("App install report"))} + @(('=' * 60), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), 'Source  : internet (winget)', '', 'PC HEALTH') + @(Get-PcHealth) + @('', ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))`,
+    `$lines = ${psArr(shopHeader("App install report"))} + @(('=' * 60), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), 'Source  : internet', '', 'PC HEALTH') + @(Get-PcHealth) + @('', ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))`,
     "foreach ($r in $results) { $lines += ('{0,-30} {1,-16} {2}' -f $r.Name, (Get-AppVersion $r.Id), $r.Status) }",
     "$okCount = @($results | Where-Object { $_.Status -notlike 'Not installed*' }).Count",
     "$lines += @('', \"$okCount of $($results.Count) apps are installed.\")",
@@ -1598,17 +1631,17 @@ function psReport(shop){
 }
 
 function command(){
-  const list = selectedAvail().filter(pkgReady);
+  const list = selectedAvail();
   if (!list.length) return "";
   return os === "win" ? wingetCmd(list) : brewCmd(list);
 }
 const BREW_INSTALL = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"';
 function script(listArg){
-  const list = listArg || selectedAvail().filter(pkgReady);
+  const list = listArg || selectedAvail();
   if (os === "win") {
     return [
       "# App Installer - Windows. Double-click Install-Apps.cmd, or paste this into PowerShell.",
-      "# Installs each app with winget, then saves a report on the Desktop.",
+      "# Installs each app (winget, Microsoft Store or Chocolatey), then saves a report on the Desktop.",
       "# Generated " + new Date().toISOString().slice(0,10),
       "if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {",
       "  Write-Host 'winget is missing. Install \"App Installer\" from the Microsoft Store, then run this again.' -ForegroundColor Yellow",
@@ -1619,12 +1652,15 @@ function script(listArg){
       once(list, "win").map(a => { const [id, ...extra] = a.win.split(" ");
         return `  @{ Name = '${a.name.replace(/'/g,"''")}'; Id = '${id}'; Extra = @(${extra.map(x => `'${x}'`).join(", ")}) }`; }).join(",\n"),
       ")",
+      ...(list.some(isChoco) ? [PS_CHOCO] : []),
       "$failed = @(); $results = @()",
       "foreach ($a in $apps) {",
       "  Write-Host \"Installing $($a.Name)...\" -ForegroundColor Cyan",
       "  $extra = $a.Extra",
-      "  winget install -e --id $a.Id @extra --accept-source-agreements --accept-package-agreements",
-      "  $code = $LASTEXITCODE",
+      ...(list.some(isChoco) ? ["  if ($a.Id -like 'choco:*') { $code = Install-ChocoApp $a.Id.Substring(6) } else {"] : ["  if ($true) {"]),
+      "    winget install -e --id $a.Id @extra --accept-source-agreements --accept-package-agreements | Out-Host",
+      "    $code = $LASTEXITCODE",
+      "  }",
       "  # -1978335189 / -1978335135 = already installed, nothing to do",
       "  if ($code -eq 0) { $st = 'Installed' } elseif ($code -eq -1978335189 -or $code -eq -1978335135) { $st = 'Already installed' } else { $st = \"Not installed (code $code)\"; $failed += $a.Name }",
       "  $results += [pscustomobject]@{ Name = $a.Name; Id = $a.Id; Status = $st }",
@@ -1638,7 +1674,7 @@ function script(listArg){
       "if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }"
     ].join("\n");
   }
-  const {casks, formulae} = brewParts(list);
+  const {casks, formulae, mas, dl} = brewParts(list);
   return [
     "#!/bin/bash",
     "# App Installer - Mac (run in Terminal: bash install-apps.sh)",
@@ -1649,9 +1685,11 @@ function script(listArg){
     "  " + BREW_INSTALL,
     "  if [ -x /opt/homebrew/bin/brew ]; then eval \"$(/opt/homebrew/bin/brew shellenv)\"; else eval \"$(/usr/local/bin/brew shellenv)\"; fi",
     "fi",
-    "failed=()",
+    "failed=(); extra=()",
     `for f in ${formulae.join(" ")}; do echo "Installing $f..."; brew install "$f" || failed+=("$f"); done`,
     `for c in ${casks.join(" ")}; do echo "Installing $c..."; brew install --cask "$c" || failed+=("$c"); done`,
+    ...(mas.length ? [SH_MAS, ...mas.map(a => `get_mas ${a.brew.slice(4)} ${shq(a.name)}`)] : []),
+    ...(dl.length ? [SH_DL, ...dl.map(a => { const d = MAC_DL[a.brew.slice(3)]; return `get_dl ${shq(a.name)} ${shq(d.src)} ${shq(d.arm || "")} ${shq(d.x64 || d.arm || "")}`; })] : []),
     'if [ ${#failed[@]} -gt 0 ]; then echo "Did not install: ${failed[*]}"; else echo "All done."; fi',
     "# Customer report: a plain text receipt on the Desktop.",
     'report="$HOME/Desktop/Install report $(scutil --get ComputerName 2>/dev/null || hostname) $(date +%Y-%m-%d\\ %H%M).txt"',
@@ -1666,9 +1704,50 @@ function script(listArg){
     "  echo '------------------------------------------------------------'",
     `  for f in ${formulae.join(" ")}; do v=$(brew list --versions "$f" 2>/dev/null | awk '{print $NF}'); if [ -n "$v" ]; then r=Installed; else r='Not installed'; fi; printf '%-30s %-16s %s\\n' "$f" "$v" "$r"; done`,
     `  for c in ${casks.join(" ")}; do v=$(brew list --cask --versions "$c" 2>/dev/null | awk '{print $NF}'); if [ -n "$v" ]; then r=Installed; else r='Not installed'; fi; printf '%-30s %-16s %s\\n' "$c" "$v" "$r"; done`,
+    ...(mas.length || dl.length ? ['  for x in "${extra[@]}"; do printf \'%-30s %-16s %s\\n\' "${x%%|*}" "" "${x#*|}"; done'] : []),
     '} > "$report" && echo "Report saved on the Desktop: $(basename "$report")"'
   ].join("\n");
 }
+/* Mac App Store apps, through the mas tool. Needs the customer signed in to the App Store. */
+const SH_MAS = String.raw`
+command -v mas >/dev/null 2>&1 || brew install mas
+get_mas() {  # id, name
+  echo "Installing $2 from the App Store..."
+  if mas list 2>/dev/null | grep -qE "^ *$1 "; then extra+=("$2|Already installed")
+  elif mas get "$1"; then extra+=("$2|Installed")
+  else echo "$2 did not install. Open the App Store, sign in, then run this again."; failed+=("$2"); extra+=("$2|Not installed (App Store sign-in?)"); fi
+}`;
+/* Installers from the maker's own page. macOS checks each one first; anything Apple has not approved is refused. */
+const SH_DL = String.raw`
+get_dl() {  # name, source (gh:owner/repo or https://...), file pattern on Apple silicon, on Intel
+  local name="$1" src="$2" pat="$4" url="" t f app="" r="Installed" mnt=""
+  [ "$(uname -m)" = arm64 ] && pat="$3"
+  echo "Installing $name..."
+  case "$src" in
+    gh:*) url="$(curl -fsSL "https://api.github.com/repos/${"$"}{src#gh:}/releases/latest" | sed -nE 's/.*"browser_download_url": *"([^"]+)".*/\1/p' | grep -E "$pat" | head -1)" ;;
+    *) url="$src" ;;
+  esac
+  t="$(mktemp -d)"; f="$t/$(basename "${"$"}{url:-none}")"
+  if [ -z "$url" ] || ! curl -fL --progress-bar -o "$f" "$url"; then r="Not installed (download failed)"
+  else
+    case "$f" in
+      *.dmg) mnt="$t/mnt"; mkdir "$mnt"; if hdiutil attach -nobrowse -readonly -quiet -mountpoint "$mnt" "$f" </dev/null; then app="$(find "$mnt" -maxdepth 2 \( -name '*.app' -o -name '*.pkg' \) -prune -print | head -1)"; fi ;;
+      *.zip) ditto -x -k "$f" "$t/x" && app="$(find "$t/x" -maxdepth 3 -name '*.app' -prune -print | head -1)" ;;
+      *.pkg) app="$f" ;;
+    esac
+    if [ -z "$app" ]; then r="Not installed (no app in the download)"
+    elif [ "${"$"}{app##*.}" = pkg ]; then
+      if ! spctl --assess --type install "$app" 2>/dev/null; then r="Not installed (not approved by Apple)"
+      elif ! sudo installer -pkg "$app" -target / >/dev/null; then r="Not installed (installer failed)"; fi
+    elif [ -e "/Applications/$(basename "$app")" ]; then r="Already installed"
+    elif ! spctl --assess --type execute "$app" 2>/dev/null; then r="Not installed (not approved by Apple)"
+    elif ! ditto "$app" "/Applications/$(basename "$app")"; then r="Not installed (could not copy)"; fi
+    [ -n "$mnt" ] && hdiutil detach "$mnt" -quiet 2>/dev/null
+  fi
+  rm -rf "$t"
+  case "$r" in Not*) echo "$name: $r"; failed+=("$name") ;; esac
+  extra+=("$name|$r")
+}`;
 function shq(t){ return "'" + String(t).replace(/'/g, "'\\''") + "'"; }
 function niniteUrl(){
   const list = selectedAvail().filter(a => a.ninite);
@@ -1680,39 +1759,26 @@ function el(tag, props = {}, text){ const e = document.createElement(tag); Objec
 function renderInstall(){
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
   const list = selectedAvail();
-  const web = selected().filter(webOnly);
-  const skipped = selected().filter(a => !avail(a) && !webOnly(a));
+  const other = selected().filter(a => !avail(a));
   const sys = os === "win" ? "Windows" : "Mac";
   const plural = n => `${n} app${n > 1 ? "s" : ""}`;
   const parts = [];
   if (list.length) parts.push(`${plural(list.length)} ready for ${sys}`);
-  if (web.length) parts.push(`${web.length} from the website`);
-  if (skipped.length) parts.push(`${skipped.length} skipped`);
   document.getElementById("instSub").textContent = parts.length ? parts.join(", ") + "." : "Tick some apps first.";
   panel.innerHTML = "";
-  document.getElementById("copyBtn").disabled = !list.length;
+  document.getElementById("copyBtn").disabled = !command();
   if (tab === "tune") { document.getElementById("instSub").textContent = "Update apps, clean up and check the health of a customer's PC."; renderTune(); return; }
   if (tab === "fresh") { document.getElementById("instSub").textContent = "Set up a newly installed Windows the way customers like it, in one click."; renderFresh(); return; }
   if (tab === "toolkit") { document.getElementById("instSub").textContent = "Every job in one Start.cmd with a menu, for your USB stick."; renderToolkit(); return; }
   if (tab === "backup") { document.getElementById("instSub").textContent = "Save a customer's files, bookmarks, Wi-Fi and keys before reinstalling Windows, then put them back."; renderBackup(); return; }
   if (list.length) renderAuto(list, sys);
-  if (web.length) {
-    panel.append(el("p", {className:"note"}, `Download these yourself (no ${os === "win" ? "winget or Ninite" : "Homebrew"} package):`));
-    const ul = el("ul", {className:"weblist"});
-    web.forEach(a => {
-      const li = el("li"); li.append(el("span", {}, a.name + " → "));
-      li.append(el("a", {href: siteUrl(a), target:"_blank", rel:"noopener"}, a.domain));
-      ul.append(li);
-    });
-    panel.append(ul);
-  }
-  if (skipped.length) panel.append(el("p", {className:"note warn"}, `No ${sys} version (skipped): ` + skipped.map(a=>a.name).join(", ")));
+  if (other.length) panel.append(el("p", {className:"note"}, `Also ticked, but only for ${os === "win" ? "Mac" : "Windows"}: ` + other.map(a=>a.name).join(", ")));
 }
 
 /* ---------- offline USB pack (Windows) ---------- */
 const INSTALL_PS1 = "# Install-from-USB.ps1\n# Installs the apps saved in the \"Installers\" folder next to this file.\n# No internet needed. Made by App Installer.\n#   Double-click Install-from-USB.cmd, or run:  powershell -ExecutionPolicy Bypass -File Install-from-USB.ps1\n#   -All      install everything without asking\n#   -DryRun   only show what would be installed\n#   -NoPause  do not wait for Enter at the end\n#   -Shop     name printed at the top of the customer report (or put it in shop.txt)\n# After installing it saves a report (shop details, PC health, apps and versions) on\n# the Desktop and in the Reports folder on the stick. The report header comes from\n# shop.txt next to this file: shop name on the first line, then phone, address, website.\nparam([switch]$All, [switch]$DryRun, [switch]$NoPause, [string]$Shop = 'App Installer')\n\n$ErrorActionPreference = 'Continue'\n$root = Join-Path $PSScriptRoot 'Installers'\n\nfunction Stop-Here($code) {\n  if (-not $NoPause) { Read-Host 'Press Enter to close' | Out-Null }\n  exit $code\n}\n\n# Installers need administrator rights: ask once, then run again as administrator.\nif (-not $DryRun) {\n  $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()\n  if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {\n    $argsList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"`\"$PSCommandPath`\"\")\n    if ($All) { $argsList += '-All' }\n    if ($NoPause) { $argsList += '-NoPause' }\n    $argsList += @('-Shop', \"`\"$Shop`\"\")\n    try { Start-Process powershell.exe -Verb RunAs -ArgumentList $argsList | Out-Null }\n    catch { Write-Host 'Administrator rights are needed to install apps.' -ForegroundColor Yellow; Stop-Here 1 }\n    exit 0\n  }\n}\n\nif (-not (Test-Path -LiteralPath $root)) {\n  Write-Host \"No 'Installers' folder next to this script. Run Make-Offline-USB.ps1 first on a PC with internet.\" -ForegroundColor Yellow\n  Stop-Here 1\n}\n\n# Read the few fields we need from the .yaml file that winget saved next to each installer.\nfunction Read-Manifest([string]$path) {\n  $t = Get-Content -LiteralPath $path -Raw\n  $get = {\n    param($key)\n    if ($t -match \"(?m)^[ \\t]*-?[ \\t]*$key[ \\t]*:[ \\t]*(.+?)[ \\t]*$\") {\n      $v = $matches[1].Trim()\n      if ($v.Length -ge 2 -and (($v[0] -eq \"'\" -and $v[-1] -eq \"'\") -or ($v[0] -eq '\"' -and $v[-1] -eq '\"'))) { $v = $v.Substring(1, $v.Length - 2) }\n      return $v\n    }\n    return $null\n  }\n  [pscustomobject]@{\n    Name    = (& $get 'PackageName')\n    Version = (& $get 'PackageVersion')\n    Type    = \"$(& $get 'InstallerType')\".ToLower()\n    Silent  = (& $get 'Silent')\n    Custom  = (& $get 'Custom')\n  }\n}\n\n# PC health for the report. Each check is separate so one failure does not stop the rest.\nfunction Get-PcHealth {\n  $L = @()\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $L += (\"Model    : $($cs.Manufacturer) $($cs.Model)\").TrimEnd(); $L += ('RAM      : {0:N0} GB' -f ($cs.TotalPhysicalMemory / 1GB)) } catch {}\n  try { $L += \"Serial   : $((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\" } catch {}\n  try { $L += \"CPU      : $(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Name.Trim())\" } catch {}\n  try {\n    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop\n    $rv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction SilentlyContinue\n    $L += \"Windows  : $($os.Caption) $($rv.DisplayVersion) (build $($os.BuildNumber))\"\n  } catch {}\n  try {\n    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'\" -ErrorAction Stop)[0]\n    $L += 'Activated: ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'NO - needs a look' })\n  } catch {}\n  try { foreach ($d in @(Get-PhysicalDisk -ErrorAction Stop)) { $L += ('Disk     : {0} ({1}, {2:N0} GB) health {3}' -f $d.FriendlyName, $d.MediaType, ($d.Size / 1GB), $d.HealthStatus) } } catch {}\n  try { foreach ($v in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction Stop)) { if ($v.Size) { $L += ('Drive {0}: {1:N0} GB free of {2:N0} GB' -f $v.DeviceID.TrimEnd(':'), ($v.FreeSpace / 1GB), ($v.Size / 1GB)) } } } catch {}\n  try {\n    $full = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop)[0].FullChargedCapacity\n    $des = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStaticData -ErrorAction Stop)[0].DesignedCapacity\n    if ($full -and $des) { $L += ('Battery  : {0:N0}% of its original capacity' -f (100 * $full / $des)) }\n  } catch {}\n  if (-not $L.Count) { $L += '(health details not available on this PC)' }\n  return $L\n}\n\n# Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).\nfunction Get-JobPc {\n  $m = ''; $sn = ''; $w = ''\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $m = (\"$($cs.Manufacturer) $($cs.Model)\").Trim() } catch {}\n  try { $sn = \"$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\".Trim() } catch {}\n  try { $w = \"$((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption)\".Trim() } catch {}\n  [pscustomobject]@{ Model = $m; Serial = $sn; Windows = $w }\n}\nfunction Add-JobLog([string]$dir, [string]$job, [string]$details, [string]$result) {\n  if (-not $dir) { return }\n  $dir = $dir.TrimEnd('\\')\n  if ($env:SystemDrive -and $dir -like \"$($env:SystemDrive)*\") { Write-Host 'Job log skipped: run this file from your USB stick to keep a job log (jobs.csv).' -ForegroundColor DarkGray; return }\n  try {\n    $pc = Get-JobPc\n    $row = [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); PC = $env:COMPUTERNAME; Model = $pc.Model; Serial = $pc.Serial; Windows = $pc.Windows; Job = $job; Details = $details; Result = $result }\n    $f = Join-Path $dir 'jobs.csv'\n    $row | Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop\n    Write-Host \"Added to the job log: $f\" -ForegroundColor DarkGray\n  } catch { Write-Host \"Could not add to the job log: $($_.Exception.Message)\" -ForegroundColor Yellow }\n}\n\n# Same silent switches winget uses when an app's file does not list its own.\n$defaultSwitches = @{\n  msi      = '/quiet /norestart'\n  wix      = '/quiet /norestart'\n  burn     = '/quiet /norestart'\n  nullsoft = '/S'\n  inno     = '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART'\n}\n\nfunction Install-One($yaml) {\n  $m = Read-Manifest $yaml.FullName\n  $stem = [IO.Path]::GetFileNameWithoutExtension($yaml.Name)\n  $file = @(Get-ChildItem -LiteralPath $yaml.DirectoryName -File |\n    Where-Object { $_.Extension -ne '.yaml' -and [IO.Path]::GetFileNameWithoutExtension($_.Name) -eq $stem })[0]\n  if (-not $file) { return 'installer file is missing' }\n\n  $sw = if ($m.Silent) { $m.Silent } else { $defaultSwitches[$m.Type] }\n  if ($m.Custom) { $sw = (\"$sw \" + $m.Custom).Trim() }\n\n  if ($m.Type -notin 'msi', 'wix', 'msix', 'appx', 'exe', 'burn', 'nullsoft', 'inno') { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  if ($m.Type -in 'exe', 'burn', 'nullsoft', 'inno' -and -not $sw) { return 'no silent setting known, run it by hand' }\n  if ($DryRun) { return \"would run [$($m.Type)] $($file.Name) $sw\".Trim() }\n  Unblock-File -LiteralPath $file.FullName -ErrorAction SilentlyContinue\n\n  $p = $null\n  switch ($m.Type) {\n    { $_ -in 'msi', 'wix' } {\n      $p = Start-Process msiexec.exe -ArgumentList \"/i `\"$($file.FullName)`\" $sw\" -Wait -PassThru\n    }\n    { $_ -in 'msix', 'appx' } {\n      try { Add-AppxPackage -Path $file.FullName -ErrorAction Stop; return 'ok' }\n      catch { return \"error: $($_.Exception.Message)\" }\n    }\n    { $_ -in 'exe', 'burn', 'nullsoft', 'inno' } {\n      if (-not $sw) { return 'no silent setting known, run it by hand' }\n      $p = Start-Process -FilePath $file.FullName -ArgumentList $sw -Wait -PassThru\n    }\n    default { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  }\n  if ($p.ExitCode -in 0, 3010, 1641) { return 'ok' }\n  return \"exit code $($p.ExitCode)\"\n}\n\n$apps = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)\nif (-not $apps.Count) { Write-Host 'The Installers folder is empty.' -ForegroundColor Yellow; Stop-Here 1 }\n\nWrite-Host ''\nWrite-Host \"Apps on this USB stick ($($apps.Count)):\" -ForegroundColor Cyan\nfor ($i = 0; $i -lt $apps.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $apps[$i].Name) }\nWrite-Host ''\n\n$answer = ''\nif (-not $All) { $answer = Read-Host 'Press Enter to install all of them, or type numbers to pick some (for example 1,3,5)' }\nif ([string]::IsNullOrWhiteSpace($answer)) { $pick = $apps }\nelse {\n  $pick = @($answer -split '[,\\s]+' | Where-Object { $_ -match '^\\d+$' } |\n    ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $apps.Count } |\n    Select-Object -Unique | ForEach-Object { $apps[$_ - 1] })\n  if (-not $pick.Count) { Write-Host 'No valid numbers, nothing to install.' -ForegroundColor Yellow; Stop-Here 1 }\n}\n\n$done = @{}\n$results = @()\nforeach ($app in $pick) {\n  Write-Host ''\n  Write-Host \"== $($app.Name)\" -ForegroundColor Cyan\n  # Helper packages (for example VC++ runtimes) first, each only once.\n  $depDir = Join-Path $app.FullName 'Dependencies'\n  $deps = @()\n  if (Test-Path -LiteralPath $depDir) { $deps = @(Get-ChildItem -LiteralPath $depDir -Filter *.yaml -File -Recurse) }\n  foreach ($d in $deps) {\n    if ($done.ContainsKey($d.Name)) { continue }\n    $done[$d.Name] = $true\n    $r = Install-One $d\n    Write-Host \"   needed first: $($d.BaseName) -> $r\"\n  }\n  $mains = @(Get-ChildItem -LiteralPath $app.FullName -Filter *.yaml -File)\n  if (-not $mains.Count) { $results += [pscustomobject]@{ App = $app.Name; Version = ''; Result = 'nothing downloaded for this app' }; continue }\n  foreach ($y in $mains) {\n    Write-Host \"   installing $($y.BaseName)...\"\n    $r = Install-One $y\n    Write-Host \"   -> $r\"\n    $results += [pscustomobject]@{ App = $app.Name; Version = \"$((Read-Manifest $y.FullName).Version)\"; Result = $r }\n  }\n}\n\nWrite-Host ''\n$results | Format-Table -AutoSize | Out-String | Write-Host\n$bad = @($results | Where-Object { $_.Result -ne 'ok' -and $_.Result -notlike 'would run*' })\nif ($bad.Count) { Write-Host \"$($bad.Count) app(s) need a look (see the list above).\" -ForegroundColor Yellow }\nelse { Write-Host 'All done.' -ForegroundColor Green }\n\n# Customer report: a plain text receipt on the Desktop and on the stick.\nif (-not $DryRun -and $results.Count) {\n  $now = Get-Date\n  $okCount = @($results | Where-Object { $_.Result -eq 'ok' }).Count\n  $shopLines = @($Shop)\n  $shopFile = Join-Path $PSScriptRoot 'shop.txt'\n  if (Test-Path -LiteralPath $shopFile) { $t = @(Get-Content -LiteralPath $shopFile -ErrorAction SilentlyContinue | Where-Object { $_.Trim() }); if ($t.Count) { $shopLines = $t } }\n  $lines = @(\"$($shopLines[0]) - App install report\") + @($shopLines | Select-Object -Skip 1) + @(('=' * 60),\n    \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), \"Source  : offline USB stick\", '', 'PC HEALTH') + @(Get-PcHealth) + @('',\n    ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))\n  foreach ($x in $results) {\n    $res = if ($x.Result -eq 'ok') { 'Installed' } else { \"Not installed: $($x.Result)\" }\n    $lines += ('{0,-30} {1,-16} {2}' -f $x.App, $x.Version, $res)\n  }\n  $lines += @('', \"$okCount of $($results.Count) installed.\")\n  $name = \"Install report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\n  $saved = @()\n  $desk = [Environment]::GetFolderPath('Desktop')\n  if ($desk) { try { $f = Join-Path $desk $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {} }\n  try { $rd = Join-Path $PSScriptRoot 'Reports'; New-Item -ItemType Directory -Force -Path $rd -ErrorAction Stop | Out-Null; $f = Join-Path $rd $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {}\n  if ($saved.Count) { Write-Host ''; Write-Host 'Report saved:' -ForegroundColor Cyan; $saved | ForEach-Object { Write-Host \"  $_\" } }\n  else { Write-Host 'Could not save the report.' -ForegroundColor Yellow }\n  Add-JobLog $PSScriptRoot 'Install (USB)' (($results | ForEach-Object { $_.App }) -join ', ') \"$okCount of $($results.Count) installed\"\n}\nStop-Here ([int]($bad.Count -gt 0))\n";
 const isStoreId = a => /^[0-9A-Z]{12,14}$/.test((a.win || "").split(" ")[0]);
-const usbReady = a => !!a.win && !isStoreId(a);
+const usbReady = a => !!a.win && !isStoreId(a) && !isChoco(a);
 const psq = t => "'" + String(t).replace(/'/g, "''") + "'";
 function usbScript(list){
   const apps = once(list.filter(usbReady), "win");
@@ -1778,7 +1844,7 @@ function renderUsb(list){
     panel.append(el("p", {className:"note warn"}, "The offline USB pack is for Windows PCs. Switch to Windows to make one."));
     return;
   }
-  const apps = once(list.filter(usbReady), "win"), store = list.filter(isStoreId), nin = list.filter(a => !a.win);
+  const apps = once(list.filter(usbReady), "win"), store = list.filter(isStoreId), choco = list.filter(isChoco);
   panel.append(el("p", {className:"note"}, "Make a USB stick that installs these apps on a customer's PC with no internet:"));
   const ol = el("ol", {className:"usbsteps"});
   [`At your shop, on a Windows PC with internet: ${EMBEDDED ? "copy the script below into Notepad and save it on the USB stick as Make-Offline-USB.cmd (set “Save as type” to All files)" : "save Make-Offline-USB.cmd onto the USB stick"}.`,
@@ -1799,7 +1865,7 @@ function renderUsb(list){
   }
   if (apps.length) panel.append(shopField());
   if (store.length) panel.append(el("p", {className:"note warn"}, "Microsoft Store apps can't be saved for offline use (needs internet at the customer): " + store.map(a=>a.name).join(", ")));
-  if (nin.length) panel.append(el("p", {className:"note warn"}, "Only on Ninite, which needs internet (Ninite's offline version is paid): " + nin.map(a=>a.name).join(", ")));
+  if (choco.length) panel.append(el("p", {className:"note warn"}, "These need internet at the customer, so use Install-Apps.cmd for them: " + choco.map(a=>a.name).join(", ")));
 }
 
 function shopField(){
@@ -2009,7 +2075,7 @@ function toolkitPacks(){
   try {
     const mk = (title, ids) => { const list = ids.map(id => byId[id]).filter(a => a && a.win); return list.length ? {title: `${title} (${list.length} apps)`, body: script(list)} : null; };
     const out = [];
-    const now = selectedAvail().filter(pkgReady);
+    const now = selectedAvail();
     if (now.length) out.push({title: `Apps ticked on the page (${now.length} apps)`, body: script(now)});
     PACKS.forEach(p => out.push(mk(p.name, p.apps)));
     myPacks().forEach(p => out.push(mk(p.name, p.apps)));
@@ -2062,15 +2128,16 @@ function renderToolkit(){
   panel.append(shopField());
 }
 function renderAuto(list, sys){
-  const niniteOnly = os === "win" ? list.filter(a => !a.win) : [];
   if (tab === "usb") { renderUsb(list); return; }
-  if (tab !== "ninite" && niniteOnly.length) {
-    panel.append(el("p", {className:"note warn"}, "Only on Ninite, so use the Ninite tab for these: " + niniteOnly.map(a=>a.name).join(", ")));
-    if (niniteOnly.length === list.length) return;
+  const mas = os === "mac" ? list.filter(isMas) : [], dl = os === "mac" ? list.filter(isDl) : [];
+  if (tab !== "ninite" && mas.length) panel.append(el("p", {className:"note warn"}, "From the Mac App Store, so sign in to the App Store on this Mac first: " + mas.map(a=>a.name).join(", ")));
+  if (tab === "cmd" && dl.length) {
+    panel.append(el("p", {className:"note warn"}, "Use the Download script tab for these: " + dl.map(a=>a.name).join(", ")));
+    if (dl.length === list.length) return;
   }
   if (tab === "cmd") {
     panel.append(el("p", {className:"note"}, os === "win"
-      ? "Open PowerShell (right-click Start → Terminal) and paste this. It uses winget, which comes with Windows 10 and 11."
+      ? "Open PowerShell as administrator (right-click Start → Terminal (Admin)) and paste this. It uses winget, which comes with Windows 10 and 11, and Chocolatey for a few apps."
       : "Open Terminal and paste this. It needs Homebrew; if you don't have it, use the script tab, which installs it first."));
     panel.append(el("pre", {}, command()));
     const row = el("div", {className:"row"});
@@ -2179,8 +2246,8 @@ const PACK_KEY = "app-installer-packs";
 function myPacks(){ try { const v = JSON.parse(localStorage.getItem(PACK_KEY)); return Array.isArray(v) ? v.filter(p => p && typeof p.name === "string" && Array.isArray(p.apps)) : []; } catch(e){ return []; } }
 function saveMyPacks(list){ try { localStorage.setItem(PACK_KEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
 function togglePack(pk){
-  const ids = pk.apps.filter(id => byId[id]);
-  if (!ids.length) return;
+  const ids = pk.apps.filter(id => byId[id] && avail(byId[id]));
+  if (!ids.length) { toast(`Nothing in ${pk.name} installs on ${os === "win" ? "Windows" : "Mac"}`); return; }
   const all = ids.every(id => ticked.has(id));
   ids.forEach(id => all ? ticked.delete(id) : ticked.add(id));
   refresh(); renderPacks();
@@ -2190,7 +2257,8 @@ function renderPacks(){
   const box = document.getElementById("packBtns"); box.innerHTML = "";
   const mine = myPacks();
   [...PACKS.map(p => ({...p, mine:false})), ...mine.map((p, i) => ({...p, mine:true, i}))].forEach(pk => {
-    const ids = pk.apps.filter(id => byId[id]);
+    const ids = pk.apps.filter(id => byId[id] && avail(byId[id]));
+    if (!ids.length && !pk.mine) return;  // nothing in this pack installs on this system
     const wrap = el("span", {className: "pack" + (pk.mine ? " mine" : "") + (ids.length && ids.every(id => ticked.has(id)) ? " full" : "")});
     const b = el("button", {type:"button", title: ids.map(id => byId[id].name).join(", ")}, `${pk.name} (${ids.length})`);
     b.onclick = () => togglePack(pk);
@@ -2231,7 +2299,7 @@ async function loadAppCheck(){
   const run = el("a", {href: "https://github.com/Sanlong-15/app-installer/actions/workflows/app-check.yml", target: "_blank", rel: "noopener"}, "check again");
   box.textContent = "";
   if (!r.problems || !r.problems.length) {
-    box.append(`✓ App names checked ${r.checked}: all ${r.count} winget and Homebrew names are still valid. (Checked automatically every month · `, run, ")");
+    box.append(`✓ App names checked ${r.checked}: all ${r.count} app names are still valid. (Checked automatically every month · `, run, ")");
   } else {
     box.classList.add("warn");
     box.append(`⚠ App name check ${r.checked}: ${r.problems.length} app name(s) changed, so they may fail to install: ` +

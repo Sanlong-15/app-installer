@@ -52,8 +52,9 @@ f. A report is saved on the customer's Desktop and in the "Reports" folder on
 
 GOOD TO KNOW
 ------------
-- Microsoft Store apps (WhatsApp, MusicBee, Avast) and Ninite-only apps cannot be
-  saved for offline use. The page lists them in the Offline USB tab.
+- Microsoft Store apps (WhatsApp, Raycast) and a few others (FileZilla, RustDesk,
+  RingCentral) cannot be saved for offline use. The Offline USB tab lists them:
+  install those with Install-Apps.cmd while the customer's PC has internet.
 - A few apps come as a .zip or have no silent setup. The list at the end says
   "run it by hand": open that app's folder under Installers and run the file.
 - Installers go out of date. Refresh the stick every month or two (-Refresh).

@@ -6,7 +6,8 @@ A free page for setting up Windows and Mac computers. Tick the apps you want, ch
 
 **Download the USB Kit (ZIP):** https://github.com/Sanlong-15/app-installer/releases/latest/download/App-Installer-USB-Kit.zip
 
-- 973 apps in 29 categories, each with its logo, all inside one HTML file.
+- 973 apps (856 for Windows, 590 for Mac), each with its logo, all inside one HTML file.
+- **Every app shown installs by itself**: through winget, the Microsoft Store or Chocolatey on Windows, and Homebrew, the Mac App Store or the maker's Apple-approved installer on Mac.
 - Ticks are saved in your browser.
 - **App packs**: one click ticks a ready set (Basic PC, Office, Student, Gamer, Repair shop, Developer). Save your own packs, or copy a share link that opens with the same apps ticked.
 - **Double-click installer** (Windows): download `Install-Apps.cmd`, double-click it on the customer's PC and click Yes.
