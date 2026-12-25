@@ -9,7 +9,7 @@ A free page for setting up Windows and Mac computers. Choose Windows or Mac, pic
 - 973 apps (856 for Windows, 590 for Mac), each with its logo, all inside one HTML file.
 - **Every app shown installs by itself**: through winget, the Microsoft Store or Chocolatey on Windows, and Homebrew, the Mac App Store or the maker's Apple-approved installer on Mac.
 - Your picks are saved in your browser.
-- **App packs**: one click picks a ready set (Basic PC, Office, Student, Gamer, Repair shop, Developer). Save your own packs, or copy a share link that opens with the same apps picked.
+- **App packs**: one click picks a ready set (Basic PC, Office, Student, Gamer, Repair shop, Developer).
 - **Double-click installer** (Windows): download `Install-Apps.cmd`, double-click it on the customer's PC and click Yes.
 - **Customer report**: after installing, the script saves a report (shop details, PC name, date, PC health, apps, versions, results) on the Desktop.
 - **Update & tune-up** (Windows): `Tune-Up.cmd` creates a restore point, updates all apps, removes junk apps, lists trial software, tweaks settings and saves a tune-up report with the PC's health.

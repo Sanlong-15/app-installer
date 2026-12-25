@@ -7,7 +7,7 @@ QUICKEST WAY: double-click Start.cmd on the stick. It shows a menu with every
 job: 1 Install apps (pick a pack), 2 Install from this USB (offline),
 3 Update & tune-up, 4 Backup, 5 Restore, 6 Remove unwanted programs,
 7 PC health + speed test, 8 Fresh Windows setup. Click Yes when Windows asks for administrator rights.
-Your own packs and tune-up/backup choices are built into Start.cmd when you
+Your tune-up and backup choices are built into Start.cmd when you
 download it from the page ("USB toolkit" under Repair jobs): download a new one after you
 change them or your shop details.
 
