@@ -8,14 +8,14 @@ job: 1 Install apps (pick a pack), 2 Install from this USB (offline),
 3 Update & tune-up, 4 Backup, 5 Restore, 6 Remove unwanted programs,
 7 PC health + speed test, 8 Fresh Windows setup. Click Yes when Windows asks for administrator rights.
 Your own packs and tune-up/backup choices are built into Start.cmd when you
-download it from "USB toolkit" at the top of the page: download a new one after you
+download it from the page's "USB toolkit" tab: download a new one after you
 change them or your shop details.
 
 
 1) AT YOUR SHOP (Windows PC WITH internet)
 ------------------------------------------
 a. Open "App Installer.html" from the stick.
-b. Click Windows, pick the apps you want, click Install, then "Offline USB".
+b. Click Windows, tick the apps you want, then open the "Offline USB" tab.
 c. The first time, click "Shop details" at the top of the page and fill in your
    shop name, phone and address (they are printed on every customer report).
    Then click "Download Make-Offline-USB.cmd" and save it ON THE USB STICK
@@ -66,7 +66,7 @@ GOOD TO KNOW
 BEFORE A WINDOWS REINSTALL: BACKUP & RESTORE (no internet needed)
 -----------------------------------------------------------------
 Backup.cmd and Restore.cmd are in this folder (or download them from the
-page: click "Backup" at the top to choose which folders to include).
+page's "Backup & restore" tab to choose which folders to include).
 Use a stick or external drive big enough for the customer's files.
 a. Before reinstalling: double-click Backup.cmd ON THE DRIVE and click Yes.
    It lists every user's Desktop, Documents, Pictures, Videos, Music,
@@ -102,13 +102,13 @@ Sign in as the customer and run Fresh-Setup.cmd (or menu job 8). It turns
 off ads and suggestions, simplifies search and the taskbar, shows file
 extensions, sets power/sleep, time zone and privacy, quiets Edge, and adds
 the Khmer (NIDA) keyboard. Windows key + Space switches keyboards.
-Choose the options on the page: click "Fresh Windows" at the top.
+Choose the options in the page's "Fresh Windows setup" tab.
 Suggested order: Fresh setup, install apps, then Restore.cmd.
 
 
 REPAIR JOBS: UPDATE & TUNE-UP (needs internet)
 ----------------------------------------------
-On the page, click "Tune-up" at the top (you don't need to pick any apps), tick
+On the page, open the "Update & tune-up" tab (no apps need to be ticked), tick
 the jobs you want and download Tune-Up.cmd ONTO YOUR USB STICK. On the
 customer's PC, double-click it from the stick and click Yes. It can create a
 restore point, update all apps, install the PC brand's official driver tool

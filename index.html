@@ -7,173 +7,71 @@
 <script>try{if(localStorage.getItem("app-installer-look")==="dark")document.documentElement.setAttribute("data-look","dark")}catch(e){}</script>
 <meta name="description" content="Free app installer for Windows and Mac">
 <style>
-/* White page, black type. The app logos bring the color; blue only marks what you picked. */
 :root{
   color-scheme:light;
-  --bg:#fff; --ink:#000; --muted:#6b6b6b; --fill:#f2f2f2; --line:#e4e4e4;
-  --pick:#0a62ff; --warn:#8a4b00; --veil:rgba(0,0,0,.28);
-  --side:176px; --gap:clamp(20px,4vw,56px);
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#15181d; --muted:#626b78; --line:#e2e5ea;
+  --accent:#2357d9; --accent-ink:#fff; --accent-soft:#e8eefc; --warn:#a35a00;
+  --tick:#1f9d55; --code-bg:#0f1218; --code-ink:#e6e9ef; --shadow:0 1px 2px rgba(0,0,0,.05);
 }
 :root[data-look="dark"]{
   color-scheme:dark;
-  --bg:#000; --ink:#fff; --muted:#9c9c9c; --fill:#1c1c1c; --line:#2e2e2e;
-  --pick:#4c8dff; --warn:#ffb35c; --veil:rgba(0,0,0,.6);
+  --bg:#0e1014; --panel:#171a20; --ink:#e9ecf1; --muted:#949cab; --line:#2a2f38;
+  --accent:#6f95ff; --accent-ink:#0b0d12; --accent-soft:#1d2640; --warn:#f0a64a;
+  --tick:#43c47a; --code-bg:#07080b; --code-ink:#e6e9ef; --shadow:none;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-/* The computer's own typeface, so the page looks at home on Windows and on Mac. */
-body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--pick);outline-offset:3px;border-radius:6px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gap) 170px}
-
-/* top line */
-.top{display:flex;align-items:center;gap:20px;padding:22px 0 0}
-.shopline{margin:0;flex:1;min-width:0}
-.shopline b{font-weight:600}
-.shopline span{color:var(--muted);margin-left:14px}
-.jobs{display:flex;gap:20px;margin-right:clamp(0px,3vw,40px)}
-.quiet{border:0;background:none;padding:6px 0;color:var(--muted)}
-.quiet:hover{color:var(--ink)}
-.quiet.armed{color:var(--warn)}
-
-/* search is the headline */
-.find{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:26px 0 18px;background:var(--bg)}
-.find input{flex:1;min-width:0;width:0;border:0;background:none;padding:0;font-size:clamp(23px,4.2vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.2;caret-color:var(--pick);-webkit-appearance:none;appearance:none}
-.find input:focus{outline:0}
-.find input::placeholder{color:var(--muted);opacity:.75}
-.find input::-webkit-search-cancel-button{display:none}
-.seg{display:flex;flex:none;gap:2px}
-.seg button{border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:99px}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-
-/* categories left, apps right */
-.cols{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--gap)}
-.side{position:sticky;top:98px;align-self:start;max-height:calc(100vh - 98px);overflow-y:auto;padding:6px 6px 120px 0;scrollbar-width:none}
-.side::-webkit-scrollbar{display:none}
-.side button{display:block;width:100%;border:0;background:none;padding:5px 0;text-align:left;color:var(--muted);line-height:1.35}
-.side button:hover{color:var(--ink)}
-.side button[aria-current="true"]{color:var(--ink);font-weight:600}
-.packs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 34px}
-.pack{display:inline-flex;border-radius:99px;background:var(--fill)}
-.pack button{border:0;background:none;padding:8px 16px;border-radius:99px}
-.pack button:hover{background:var(--line)}
-.pack.full{background:var(--pick);color:#fff}
-:root[data-look="dark"] .pack.full{color:#000}
-.pack.full button:hover{background:none}
-.pack .del{padding:8px 14px 8px 0}
-
-/* the home screen */
-section.cat{margin:0 0 52px;content-visibility:auto;contain-intrinsic-size:auto 600px}
-section.cat h2{display:flex;align-items:baseline;gap:16px;margin:0 0 20px;font-size:22px;font-weight:600;letter-spacing:-.015em}
-section.cat h2 .quiet{font-size:15px;font-weight:400;letter-spacing:0;padding:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:26px 8px}
-.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 4px;text-align:center;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
-.app input{position:absolute;opacity:0;pointer-events:none}
-.ico{position:relative;flex:none;width:64px;height:64px;border-radius:17px;display:grid;place-items:center;background:#fff;color:#000;transition:box-shadow .16s,background .16s}
-.ico img{width:48px;height:48px;object-fit:contain}
-.ico.letter,.ico.generic{background:var(--fill);color:var(--ink);font-weight:600}
-.app:hover .ico{background:#f2f2f2}
-.app.on .ico{box-shadow:0 0 0 2.5px var(--pick)}
-.box{position:absolute;z-index:1;top:-7px;left:calc(50% + 20px);width:23px;height:23px;border-radius:50%;background:var(--pick);border:2px solid var(--bg);display:grid;place-items:center;transform:scale(0);transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
-.box::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-.app.on .box{transform:scale(1)}
-.app:has(input:focus-visible) .ico{outline:2px solid var(--pick);outline-offset:4px}
-.tx{display:flex;flex-direction:column;max-width:100%}
-.nm{font-size:13px;line-height:1.3;overflow-wrap:break-word}
-.tag{font-size:12px;line-height:1.3;color:var(--muted)}
-.tag:empty{display:none}
-.empty{margin:30px 0;font-size:17px;max-width:60ch}
-.empty small{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
-.foot{margin-top:70px;color:var(--muted);font-size:13px;max-width:72ch}
-.foot p{margin:0 0 8px}
-a{color:inherit;text-underline-offset:3px}
-#appCheck.warn{color:var(--warn);font-size:15px;margin:0 0 26px}
-
-/* the dock: what you picked, next to one button */
-.dock{position:fixed;z-index:10;left:50%;bottom:22px;transform:translate(-50%,150%);visibility:hidden;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:10px;border-radius:26px;background:var(--fill);box-shadow:0 0 0 5px var(--bg);transition:transform .32s cubic-bezier(.2,.9,.3,1),visibility .32s}
-.dock.up{transform:translate(-50%,0);visibility:visible}
-.dockapps{display:flex;gap:6px;min-width:0}
-.dockapps button{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:13px;background:#fff;display:grid;place-items:center}
-.dockapps img{width:34px;height:34px;object-fit:contain;transition:opacity .12s}
-.dockapps button:hover img,.dockapps button:focus-visible img{opacity:.25}
-.dockapps button:hover,.dockapps button:focus-visible{background:#fff linear-gradient(#000,#000) center/16px 2px no-repeat}
-.dock .count{border:0;background:none;padding:10px 12px;white-space:nowrap;border-radius:14px}
-.dock .count:hover,.dock .count[aria-pressed="true"]{background:var(--line)}
-.go{border:0;background:var(--ink);color:var(--bg);font-weight:600;padding:12px 24px;border-radius:17px;white-space:nowrap}
-.go:hover{opacity:.82}
-
-/* panels */
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:var(--veil)}
-#install{margin:0 0 0 auto;width:min(600px,100vw);max-width:none;height:100dvh;max-height:none;padding:26px clamp(20px,4vw,40px) 40px;overflow-y:auto;overscroll-behavior:contain}
-#install[open]{animation:slide .26s cubic-bezier(.2,.9,.3,1)}
-@keyframes slide{from{transform:translateX(60px);opacity:0}}
-.dhead{display:flex;align-items:flex-start;gap:20px}
-.dhead h2{flex:1;margin:0;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
-.x{flex:none;width:40px;height:40px;margin:-4px -8px 0 0;border:0;border-radius:50%;background:none;display:grid;place-items:center}
-.x:hover{background:var(--fill)}
-#instSub{margin:8px 0 0;color:var(--muted);max-width:52ch}
-.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin:24px 0 0}
-.tabs button{border:0;background:none;padding:6px 0;color:var(--muted);border-bottom:2px solid transparent}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
-#panel{padding-top:8px}
-.note{margin:14px 0 0;max-width:62ch}
-.note.warn{color:var(--warn)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
-.btn{display:inline-block;border:0;border-radius:14px;background:var(--fill);color:var(--ink);padding:11px 18px;text-decoration:none}
-.btn:hover{background:var(--line)}
-.btn.primary{background:var(--ink);color:var(--bg);font-weight:600}
-.btn.primary:hover{opacity:.82}
-.btn.sm{padding:8px 14px}
-pre{margin:14px 0 0;padding:16px 18px;max-height:320px;overflow:auto;border-radius:14px;background:var(--fill);white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-details{margin:20px 0 0}
-summary{color:var(--muted);cursor:pointer;width:max-content}
-summary:hover{color:var(--ink)}
-.usbsteps{margin:14px 0 0;padding:0 0 0 20px;max-width:60ch}
-.usbsteps li{margin:0 0 8px;padding-left:4px}
-.tunelist{list-style:none;margin:20px 0 0;padding:0}
-.tunelist label{display:flex;gap:14px;align-items:flex-start;padding:9px 0;cursor:pointer}
-.tunelist small{display:block;font-size:13px;color:var(--muted);max-width:56ch}
-input[type=checkbox]{accent-color:var(--pick)}
-.tunelist input,.chk input{flex:none;width:18px;height:18px;margin:2px 0 0}
-.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
-.chk input{margin:0}
-.shopname{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:24px 0 0;color:var(--muted)}
-.keep{display:flex;flex-wrap:wrap;gap:4px 24px;margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
-.packform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
-.packform label{width:100%}
-.field,.packform input{border:0;border-radius:14px;background:var(--fill);padding:11px 16px;font-size:16px;min-width:0}
-.packform input{flex:1 1 200px}
-#shopDlg{margin:auto;width:min(440px,calc(100vw - 32px));border-radius:28px;padding:28px}
-#shopDlg label{display:block;margin:16px 0 0;color:var(--muted)}
-#shopDlg .field{display:block;width:100%;margin-top:5px;color:var(--ink)}
-.toast{position:fixed;z-index:30;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .18s;pointer-events:none;max-width:calc(100vw - 40px)}
-.toast.show{opacity:1}
-
-@media (max-width:760px){
-  .top{padding-top:14px;gap:16px}
-  .top{flex-wrap:wrap;row-gap:4px}
-  .shopline span{display:none}
-  .jobs{order:3;width:100%;margin:0;gap:15px;font-size:14px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-  .find{padding:16px 0 10px;gap:12px}
-  .seg button{padding:7px 12px}
-  .cols{display:block}
-  .side{position:sticky;top:60px;z-index:4;display:flex;gap:20px;overflow-x:auto;max-height:none;margin:0 calc(var(--gap)*-1) 14px;padding:8px var(--gap) 12px;background:var(--bg)}
-  .side button{width:auto;flex:none;white-space:nowrap}
-  .packs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--gap)*-1) 26px;padding:0 var(--gap);scrollbar-width:none}
-  .pack{flex:none}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:22px 4px}
-  .dock{bottom:12px}
-  #install{padding-top:20px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog{animation:none!important;transition:none!important}}
-
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 140px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.toprow .kicker{margin:0}
+.look{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px;min-height:36px}
+header .kicker{color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:680px;margin:0 0 22px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14px;color:var(--muted)}
+.steps li b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px}
+.steps li.on{color:var(--ink);border-color:var(--accent)}
+.steps li.on b{background:var(--accent);color:var(--accent-ink)}
+.steps li.done b{background:var(--tick);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+input[type=search]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;cursor:pointer;user-select:none}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:10px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:13px;min-height:34px}
+.packs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.packs-l{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
+.packbtns{display:contents}
+.pack{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden}
+.pack button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:6px 12px;min-height:34px;cursor:pointer}
+.pack button:hover{background:var(--accent-soft)}
+.pack.mine{border-style:dashed}
+.pack .del{padding:6px 10px 6px 4px;color:var(--muted)}
+.pack.full{border-color:var(--accent);background:var(--accent-soft)}
+.shopname{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.shopname input{font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:0 1 240px}
+.shopline{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.shopline b{color:var(--ink)}
+.shopform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.shopform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.shopform input{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.shopform .row{grid-column:1/-1;margin:0}
+.tunelist{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.tunelist label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
+.tunelist input{margin-top:3px;width:18px;height:18px;flex:none}
+.tunelist small{display:block;color:var(--muted);font-size:12.5px}
 .printcard{display:none}
 @media print{
   body > *:not(#printCard){display:none!important}
@@ -183,97 +81,155 @@ input[type=checkbox]{accent-color:var(--pick)}
   .printcard p{margin:0;font-size:11pt}
   .printcard .big{font-size:14pt;font-weight:700}
 }
+.packform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.packform label{font-size:13px;color:var(--muted);width:100%}
+.packform input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#clearBtn.armed{border-color:var(--warn);color:var(--warn)}
+.legend{color:var(--muted);font-size:13px;margin:0 0 18px;display:flex;gap:10px;align-items:flex-start}
+.legend .mini{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11px}
+section.cat{margin:0 0 26px}
+section.cat h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+section.cat h2 small{color:var(--muted);font-weight:400}
+section.cat h2 .all{margin-left:auto;font-size:13px;color:var(--accent);background:none;border:0;cursor:pointer;font:inherit;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.app{position:relative;display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;box-shadow:var(--shadow);min-width:0}
+.app:hover{border-color:var(--accent)}
+.app.on{border-color:var(--accent);background:var(--accent-soft)}
+.app.na .nm{color:var(--muted)}
+.app.na.on .nm{color:inherit}
+.usbsteps{margin:6px 0 0 20px;font-size:13px;line-height:1.6;color:var(--muted)}
+.usbsteps li{margin:2px 0}
+.weblist{margin:6px 0 0 18px;font-size:13px;line-height:1.7}
+.weblist a{color:var(--accent);overflow-wrap:anywhere}
+.app input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:18px;height:18px;border:1.5px solid var(--line);border-radius:5px;display:grid;place-items:center;background:var(--panel)}
+.app.on .box{background:var(--accent);border-color:var(--accent)}
+.app.on .box::after{content:"";width:9px;height:5px;border:2px solid var(--accent-ink);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.app:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.ico{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;overflow:hidden}
+.ico img{width:22px;height:22px;object-fit:contain}
+.ico.logo{background:#fff;border:1px solid var(--line)}
+.ico.letter{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px}
+.ico.generic{border:1.5px dashed var(--line);color:var(--muted)}
+.app .nm{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:14px;line-height:1.25;overflow-wrap:break-word}
+.app .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.app .tag{font-size:11px;line-height:1.3;color:var(--muted);white-space:nowrap}
+.app .tag:empty{display:none}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+#install{scroll-margin-top:70px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:30px;box-shadow:var(--shadow)}
+#install h2{margin:0 0 4px;font-size:20px}
+#install p{color:var(--muted);margin:0 0 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:10px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 10px;max-height:340px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.note.warn{color:var(--warn)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.bar .in{max-width:1180px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .count{font-size:15px}
+.bar .count b{font-variant-numeric:tabular-nums}
+.bar .sp{flex:1}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .app .tag{display:none}
+  .app{gap:8px}
+  .app .nm{display:block;font-size:13px}  /* phones: always the full name (x64/ARM64, "erases disks") */
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1 class="vh">App Installer for Windows and Mac</h1>
-  <header class="top">
+  <header>
+    <div class="toprow">
+      <p class="kicker">Free app installer for Windows and Mac</p>
+      <span class="row" style="margin:0;gap:8px"><button type="button" class="btn sm" id="shopBtn" aria-expanded="false">Shop details</button><button type="button" class="btn look" id="lookBtn" aria-pressed="false">Dark mode</button></span>
+    </div>
+    <h1>Set up your computer</h1>
+    <p class="lede">Choose Windows or Mac, tick the apps you want, then install them all at once with one file or command. Your ticks stay saved in this browser.</p>
     <p class="shopline" id="shopLine"></p>
-    <nav class="jobs" aria-label="Repair jobs">
-      <button type="button" class="quiet" data-job="tune">Tune-up</button>
-      <button type="button" class="quiet winonly" data-job="backup">Backup</button>
-      <button type="button" class="quiet winonly" data-job="fresh">Fresh Windows</button>
-      <button type="button" class="quiet winonly" data-job="toolkit">USB toolkit</button>
-    </nav>
-    <button type="button" class="quiet" id="shopBtn">Shop details</button>
-    <button type="button" class="quiet" id="lookBtn" aria-pressed="false">Dark</button>
+    <ol class="steps" id="steps">
+      <li data-s="1"><b>1</b>Pick apps</li>
+      <li data-s="2"><b>2</b>Choose system</li>
+      <li data-s="3"><b>3</b>Install</li>
+    </ol>
   </header>
+  <form id="shopForm" class="shopform" hidden>
+    <label>Shop name <input id="shName" maxlength="40" autocomplete="organization"></label>
+    <label>Phone <input id="shPhone" maxlength="40" autocomplete="off"></label>
+    <label>Address <input id="shAddr" maxlength="80" autocomplete="off"></label>
+    <label>Website or Facebook <input id="shWeb" maxlength="80" autocomplete="off"></label>
+    <div class="row">
+      <button type="submit" class="btn primary sm">Save</button>
+      <button type="button" class="btn sm" id="printQrBtn">Print QR counter card</button>
+      <button type="button" class="btn sm" id="shopClose">Close</button>
+      <span style="font-size:13px;color:var(--muted)">Shown at the top of this page and printed on every customer report. Saved in this browser.</span>
+    </div>
+  </form>
 
-  <div class="find">
-    <input type="search" id="q" aria-label="Search apps" autocomplete="off" spellcheck="false">
+  <div class="stats">
+    <div class="stat"><b id="stApps">0</b><span id="stAppsLbl">apps</span></div>
+    <div class="stat"><b id="stCats">0</b><span>categories</span></div>
+    <div class="stat"><b id="stLogos">0</b><span>with logos</span></div>
+    <div class="stat"><b id="stTicked">0</b><span>ticked</span></div>
+  </div>
+  <p id="appCheck" class="note" hidden></p>
+
+  <div class="toolbar">
     <div class="seg" role="group" aria-label="System">
       <button type="button" data-os="win" aria-pressed="false">Windows</button>
       <button type="button" data-os="mac" aria-pressed="false">Mac</button>
     </div>
+    <input type="search" id="q" placeholder="Search apps…" aria-label="Search apps">
+    <label class="chk"><input type="checkbox" id="onlyTicked"> Show only ticked</label>
+    <button type="button" class="btn" id="clearBtn">Clear all</button>
   </div>
 
-  <div class="cols">
-    <nav class="side" aria-label="Categories">
-      <div id="nav" style="display:contents"></div>
-    </nav>
-    <div>
-      <p id="appCheck" class="note" hidden></p>
-      <div class="packs" id="packBtns" aria-label="App packs"></div>
-      <main id="cats"></main>
-      <footer class="foot">
-        <p id="appCheckOk"></p>
-        <p>Logos belong to their owners.</p>
-      </footer>
-    </div>
-  </div>
-</div>
-
-<div class="dock" id="dock">
-  <div class="dockapps" id="dockApps"></div>
-  <button type="button" class="count" id="onlyBtn" aria-pressed="false" title="Show only the apps you picked"><span id="barCount">0</span></button>
-  <button type="button" class="go" id="goBtn">Install</button>
-</div>
-
-<dialog id="install" aria-labelledby="instH">
-  <div class="dhead">
-    <h2 id="instH">Install</h2>
-    <button type="button" class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
-  </div>
-  <p id="instSub"></p>
-  <div class="tabs" role="tablist" id="tabs">
-    <button type="button" role="tab" data-tab="script">Install file</button>
-    <button type="button" role="tab" data-tab="cmd">Command</button>
-    <button type="button" role="tab" data-tab="usb" class="winonly">Offline USB</button>
-    <button type="button" role="tab" data-tab="ninite" class="winonly">Ninite</button>
-  </div>
-  <div id="panel"></div>
-  <div class="keep" id="keep">
-    <button type="button" class="quiet" id="savePackBtn">Save as a pack</button>
-    <button type="button" class="quiet" id="shareBtn">Copy share link</button>
-    <button type="button" class="quiet" id="clearBtn">Unpick all</button>
+  <div class="packs" aria-label="App packs">
+    <span class="packs-l">Packs</span>
+    <span id="packBtns" class="packbtns"></span>
+    <button type="button" class="btn sm" id="savePackBtn">+ Save my pack</button>
+    <button type="button" class="btn sm" id="shareBtn">Copy share link</button>
   </div>
   <form id="packForm" class="packform" hidden>
-    <label for="packName">Name this pack</label>
-    <input id="packName" maxlength="30" placeholder="Shop basic PC" autocomplete="off">
-    <button type="submit" class="btn primary">Save pack</button>
-    <button type="button" class="btn" id="packCancel">Cancel</button>
+    <label for="packName">Name for the apps you ticked</label>
+    <input id="packName" maxlength="30" placeholder="For example: Shop basic PC" autocomplete="off">
+    <button type="submit" class="btn primary sm">Save pack</button>
+    <button type="button" class="btn sm" id="packCancel">Cancel</button>
   </form>
-</dialog>
 
-<dialog id="shopDlg" aria-labelledby="shopH">
-  <form id="shopForm" method="dialog">
-    <div class="dhead">
-      <h2 id="shopH">Shop details</h2>
-      <button type="button" class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
-    </div>
-    <p class="note" style="color:var(--muted)">Printed on every customer report. Saved in this browser.</p>
-    <label>Shop name <input class="field" id="shName" maxlength="40" autocomplete="organization"></label>
-    <label>Phone <input class="field" id="shPhone" maxlength="40" autocomplete="off" inputmode="tel"></label>
-    <label>Address <input class="field" id="shAddr" maxlength="80" autocomplete="off"></label>
-    <label>Website or Facebook <input class="field" id="shWeb" maxlength="80" autocomplete="off"></label>
-    <div class="row">
-      <button type="submit" class="btn primary">Save</button>
-      <button type="button" class="btn" id="printQrBtn">Print QR card</button>
-    </div>
-  </form>
-</dialog>
+  <p class="legend"><span class="mini">Ab</span><span>A letter badge means no logo was found yet. A dashed box means a generic icon, because the app has no official logo. Logos come from Simple Icons, Devicon, Wikipedia, GitHub, Chocolatey, UniGetUI and App Fair icons, and each app's own website, and are built into this page so they show offline; they belong to their owners. The list shows only the apps that install by themselves on the system you choose.</span></p>
 
+  <main id="cats"></main>
+
+  <section id="install" aria-labelledby="instH">
+    <h2 id="instH">Install</h2>
+    <p id="instSub">Tick some apps first.</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="cmd" aria-selected="true">One command</button>
+      <button role="tab" data-tab="ninite" aria-selected="false">Ninite</button>
+      <button role="tab" data-tab="script" aria-selected="false">Download script</button>
+      <button role="tab" data-tab="usb" aria-selected="false">Offline USB</button>
+      <button role="tab" data-tab="tune" aria-selected="false">Update &amp; tune-up</button>
+      <button role="tab" data-tab="backup" aria-selected="false">Backup &amp; restore</button>
+      <button role="tab" data-tab="fresh" aria-selected="false">Fresh Windows setup</button>
+      <button role="tab" data-tab="toolkit" aria-selected="false">USB toolkit</button>
+    </div>
+    <div id="panel"></div>
+  </section>
+
+</div>
+
+<div class="bar"><div class="in">
+  <span class="count"><b id="barCount">0</b> apps selected</span>
+  <span class="sp"></span>
+  <button type="button" class="btn" id="copyBtn">Copy command</button>
+  <button type="button" class="btn primary" id="goBtn">Go to install ↓</button>
+</div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="printcard" id="printCard" aria-hidden="true">
   <h2 id="pcName"></h2>
@@ -1341,13 +1297,12 @@ const saved = load();
 const ticked = new Set((Array.isArray(saved.ticked) ? saved.ticked : []).filter(id => typeof id === "string" && byId[id]));
 const savedOs = saved.os === "win" || saved.os === "mac" ? saved.os : null;
 let os = savedOs || (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "mac" : "win");
-const INSTALL_TABS = ["script", "cmd", "usb", "ninite"];
-let tab = INSTALL_TABS.includes(saved.tab) ? saved.tab : "script";
-let job = null;      // the repair job open in the panel, or null for installing apps
-let cat = "";        // category shown, "" = all
-let only = false;    // show only the picked apps
+let osChosen = !!savedOs;
+let tab = ["cmd", "ninite", "script", "usb", "tune", "backup", "fresh", "toolkit"].includes(saved.tab) ? saved.tab : "cmd";
+const logoOK = new Set();
 /* Inside a sandboxed viewer (an iframe), downloads are blocked, so the script tab offers Copy instead. */
 const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+if (EMBEDDED) { const t = document.querySelector('#tabs [data-tab="script"]'); if (t) t.textContent = "Script"; }
 
 /* An app is shown only on a system where it installs by itself. Where it comes from:
    Windows: winget id, Microsoft Store id, or "choco:<id>" (Chocolatey).
@@ -1374,10 +1329,10 @@ function makeIcon(a){
   const box = document.createElement("span");
   if (LOGOS[a.id]) {
     const img = new Image(); img.alt = ""; img.decoding = "async"; img.src = LOGOS[a.id];
-    box.className = "ico logo"; box.appendChild(img);
+    box.className = "ico logo"; box.appendChild(img); logoOK.add(a.id);
     return box;
   }
-  if (a.icon === "-") { box.className = "ico generic"; box.textContent = "▢"; return box; }
+  if (a.icon === "-") { box.className = "ico generic"; box.textContent = "▢"; logoOK.add(a.id); return box; }
   box.className = "ico letter";
   box.textContent = a.name.replace(/[^A-Za-z0-9]/g,"").slice(0,2) || "?";
   const srcs = iconSources(a);
@@ -1387,6 +1342,7 @@ function makeIcon(a){
   img.onload = () => {
     if (img.naturalWidth <= 1) return img.onerror();
     box.className = "ico"; box.textContent = ""; box.appendChild(img);
+    logoOK.add(a.id); updateStats();
   };
   img.onerror = () => { i++; if (i < srcs.length) img.src = srcs[i]; };
   if (srcs.length) img.src = srcs[0];
@@ -1394,82 +1350,92 @@ function makeIcon(a){
 }
 
 /* ---------- render catalog ---------- */
-const catsEl = document.getElementById("cats"), navEl = document.getElementById("nav");
-const cards = {}, secs = {}, navs = {};
-const here = c => APPS.filter(a => avail(a) && (!c || a.cat === c));
+const catsEl = document.getElementById("cats");
+const cards = {};
 function build(){
-  const go = c => { cat = c; only = false; document.getElementById("q").value = ""; refresh(); const y = document.querySelector(".cols").offsetTop - 90; if (scrollY > y) scrollTo(0, y); const side = document.querySelector(".side"); if (side.scrollWidth > side.clientWidth) side.scrollLeft = navs[c].offsetLeft - 24; };
-  ["", ...Object.keys(CATALOG)].forEach(c => { navs[c] = el("button", {type:"button", onclick: () => go(c)}, c || "All apps"); navEl.append(navs[c]); });
-  Object.keys(CATALOG).forEach(c => {
-    const sec = el("section", {className:"cat"}), h = el("h2"), grid = el("div", {className:"grid"});
-    const all = el("button", {type:"button", className:"quiet"});
-    all.onclick = () => {
-      const list = APPS.filter(a => a.cat === c && !cards[a.id].lab.hidden), every = list.every(a => ticked.has(a.id));
-      list.forEach(a => every ? ticked.delete(a.id) : ticked.add(a.id)); refresh();
+  catsEl.innerHTML = "";
+  Object.keys(CATALOG).forEach(cat => {
+    const sec = document.createElement("section");
+    sec.className = "cat"; sec.dataset.cat = cat;
+    const h = document.createElement("h2");
+    h.innerHTML = `<span></span><small></small>`;
+    h.firstChild.textContent = cat;
+    const allBtn = document.createElement("button");
+    allBtn.className = "all"; allBtn.type = "button"; allBtn.textContent = "Tick all";
+    allBtn.onclick = () => {
+      const list = APPS.filter(a => a.cat === cat && !cards[a.id].lab.hidden);
+      const every = list.every(a => ticked.has(a.id));
+      list.forEach(a => every ? ticked.delete(a.id) : ticked.add(a.id));
+      refresh();
     };
-    h.append(el("span", {}, c), all);
-    APPS.filter(a => a.cat === c).forEach(a => {
-      const lab = el("label", {className:"app"}), cb = el("input", {type:"checkbox"});
-      cb.addEventListener("change", () => { cb.checked ? ticked.add(a.id) : ticked.delete(a.id); refresh(); });
-      const tag = el("span", {className:"tag"}), tx = el("span", {className:"tx"});
-      tx.append(el("span", {className:"nm"}, a.name), tag);
-      lab.append(cb, el("span", {className:"box"}), makeIcon(a), tx); grid.append(lab);
+    h.appendChild(allBtn);
+    const grid = document.createElement("div"); grid.className = "grid";
+    APPS.filter(a => a.cat === cat).forEach(a => {
+      const lab = document.createElement("label");
+      lab.className = "app";
+      const cb = document.createElement("input"); cb.type = "checkbox";
+      cb.addEventListener("change", () => {
+        cb.checked ? ticked.add(a.id) : ticked.delete(a.id);
+        refresh();
+      });
+      const box = document.createElement("span"); box.className = "box";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = a.name;
+      const tag = document.createElement("span"); tag.className = "tag";
+      const tx = document.createElement("span"); tx.className = "tx"; tx.append(nm, tag);  // tag under the name, so names never break mid-word
+      lab.append(cb, box, makeIcon(a), tx);
+      grid.appendChild(lab);
       cards[a.id] = {lab, cb, tag};
     });
-    sec.append(h, grid); catsEl.append(sec); secs[c] = {sec, all};
+    sec.append(h, grid);
+    catsEl.appendChild(sec);
   });
-  catsEl.append(el("p", {className:"empty", id:"empty", hidden:true}));
+  const empty = document.createElement("p"); empty.className = "empty"; empty.id = "empty"; empty.hidden = true;
+  empty.textContent = "No apps match.";
+  catsEl.appendChild(empty);
 }
 
 function refresh(){
-  const typed = document.getElementById("q").value.trim(), q = typed.toLowerCase();
-  const picked = selectedAvail(); if (!picked.length) only = false;
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const only = document.getElementById("onlyTicked").checked;
   let shown = 0;
-  Object.keys(secs).forEach(c => {
-    let n = 0, on = 0;
-    APPS.filter(a => a.cat === c).forEach(a => {
-      const k = cards[a.id], is = ticked.has(a.id);
-      k.cb.checked = is; k.lab.classList.toggle("on", is);
-      k.tag.textContent = os === "mac" ? (a.id === "7-zip" ? "Terminal only" : isMas(a) ? "App Store sign-in" : "") : "";
-      /* searching or showing picks looks in every category */
-      const vis = avail(a) && (!q || a.name.toLowerCase().includes(q)) && (!only || is) && (q || only || !cat || cat === c);
-      k.lab.hidden = !vis; if (vis) { n++; if (is) on++; }
+  document.querySelectorAll("section.cat").forEach(sec => {
+    let n = 0, tot = 0;
+    APPS.filter(a => a.cat === sec.dataset.cat).forEach(a => {
+      const c = cards[a.id];
+      const on = ticked.has(a.id), ok = avail(a);
+      c.cb.checked = on;
+      c.lab.classList.toggle("on", on);
+      c.lab.classList.toggle("na", !ok);
+      c.lab.title = os === "mac" && isMas(a) ? "Installs from the Mac App Store: the customer must be signed in there" : "";
+      c.tag.textContent = os === "mac" ? (a.id === "7-zip" ? "Terminal only" : isMas(a) ? "App Store sign-in" : "") : "";
+      const vis = ok && (!q || a.name.toLowerCase().includes(q)) && (!only || on);
+      c.lab.hidden = !vis;
+      if (vis) n++;
+      if (ok) tot++;
     });
-    secs[c].sec.hidden = !n; secs[c].all.textContent = n && on === n ? "Unpick all" : "Pick all"; shown += n;
-    navs[c].hidden = !here(c).length;
+    sec.hidden = n === 0;
+    sec.querySelector("small").textContent = `${APPS.filter(a=>a.cat===sec.dataset.cat && avail(a) && ticked.has(a.id)).length}/${tot}`;
+    shown += n;
   });
-  Object.keys(navs).forEach(c => navs[c].setAttribute("aria-current", String(!q && !only && cat === c)));
-  const empty = document.getElementById("empty"); empty.hidden = shown > 0;
-  if (!shown) {
-    const sys = os === "win" ? "Windows" : "Mac", also = q ? APPS.filter(a => !avail(a) && a.name.toLowerCase().includes(q)).slice(0, 5) : [];
-    empty.textContent = `No app called “${typed}” for ${sys}.`;
-    empty.append(el("small", {}, also.length ? `Only for ${os === "win" ? "Mac" : "Windows"}: ${also.map(a => a.name).join(", ")}.` : "Check the spelling, or type only the first letters."));
-  }
-  const total = here().length;
-  document.getElementById("q").placeholder = `Search ${total} apps`;
+  document.getElementById("empty").hidden = shown > 0;
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
-  document.querySelectorAll(".winonly").forEach(b => b.hidden = os !== "win");
-  document.getElementById("packBtns").hidden = !!(q || only || cat);
-  renderDock(picked); renderPacks(); if (dlg.open) renderInstall(); save();
+  updateStats(); renderInstall(); save();
+  if (typeof renderPacks === "function" && document.getElementById("packBtns").childElementCount) renderPacks();
 }
 
-/* ---------- dock ---------- */
-const dock = document.getElementById("dock");
-function renderDock(picked){
-  const box = document.getElementById("dockApps"), n = picked.length;
-  dock.classList.toggle("up", n > 0);
-  document.getElementById("onlyBtn").setAttribute("aria-pressed", String(only));
-  if (!n) return;  // keep the last icons while the dock slides away
-  const fit = Math.max(2, Math.min(9, Math.floor((innerWidth - 250) / 56)));
-  const order = [...ticked].reverse().map(id => byId[id]).filter(avail).slice(0, fit);  // newest pick first
-  box.textContent = "";
-  order.forEach(a => {
-    const b = el("button", {type:"button", title:`Unpick ${a.name}`}); b.setAttribute("aria-label", `Unpick ${a.name}`);
-    if (LOGOS[a.id]) b.append(el("img", {src: LOGOS[a.id], alt: ""})); else b.textContent = a.name.slice(0, 1);
-    b.onclick = () => { ticked.delete(a.id); refresh(); };
-    box.append(b);
-  });
-  document.getElementById("barCount").textContent = `${n} app${n > 1 ? "s" : ""}`;
+function updateStats(){
+  const here = APPS.filter(avail), on = here.filter(a => ticked.has(a.id)).length;
+  document.getElementById("stApps").textContent = here.length;
+  document.getElementById("stAppsLbl").textContent = os === "win" ? "apps for Windows" : "apps for Mac";
+  document.getElementById("stCats").textContent = new Set(here.map(a => a.cat)).size;
+  document.getElementById("stLogos").textContent = here.filter(a => logoOK.has(a.id)).length;
+  document.getElementById("stTicked").textContent = on;
+  document.getElementById("barCount").textContent = on;
+  const steps = document.querySelectorAll("#steps li");
+  const s1 = on > 0, s2 = osChosen;
+  steps[0].className = s1 ? "done" : "on";
+  steps[1].className = s2 ? "done" : (s1 ? "on" : "");
+  steps[2].className = s1 && s2 ? "on" : "";
 }
 
 /* ---------- install output ---------- */
@@ -1718,32 +1684,25 @@ function niniteUrl(){
   return list.length ? "https://ninite.com/" + list.map(a => a.ninite).join("-") + "/ninite.exe" : "";
 }
 
-const panel = document.getElementById("panel"), dlg = document.getElementById("install");
+const panel = document.getElementById("panel");
 function el(tag, props = {}, text){ const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; }
-function codeBox(text, label = "Show the script"){ const d = el("details"); d.append(el("summary", {}, label), el("pre", {}, text)); return d; }
-const JOBS = {
-  tune: ["Update & tune-up", "Update apps, clean up and check the health of a customer's PC."],
-  backup: ["Backup & restore", "Save a customer's files, bookmarks, Wi-Fi and keys before you reinstall Windows, then put them back."],
-  fresh: ["Fresh Windows setup", "Set up a newly installed Windows the way customers like it."],
-  toolkit: ["USB toolkit", "Every job in one file with a menu, for your USB stick."]
-};
-function openPanel(which){ job = which; renderInstall(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 function renderInstall(){
-  const boxes = () => [...panel.querySelectorAll("input")], at = boxes().indexOf(document.activeElement);  // keep the keyboard where it was
-  const list = selectedAvail(), other = selected().filter(a => !avail(a)), sys = os === "win" ? "Windows" : "Mac";
-  if (os === "mac" && (tab === "usb" || tab === "ninite")) tab = "script";
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-  document.getElementById("tabs").hidden = document.getElementById("keep").hidden = !!job || !list.length;
-  if (job || !list.length) document.getElementById("packForm").hidden = true;
-  document.getElementById("instH").textContent = job ? JOBS[job][0] : list.length === 1 ? `Install ${list[0].name}` : `Install ${list.length} apps`;
-  document.getElementById("instSub").textContent = job ? JOBS[job][1] : list.length ? `For ${sys}: ` + list.slice(0, 12).map(a => a.name).join(", ") + (list.length > 12 ? ` and ${list.length - 12} more.` : ".") : "Pick some apps first.";
-  panel.textContent = "";
-  if (job) ({tune: renderTune, backup: renderBackup, fresh: renderFresh, toolkit: renderToolkit})[job]();
-  else {
-    if (list.length) renderAuto(list, sys);
-    if (other.length) panel.append(el("p", {className:"note"}, `Also picked, but only for ${os === "win" ? "Mac" : "Windows"}: ` + other.map(a => a.name).join(", ")));
-  }
-  if (at >= 0 && boxes()[at]) boxes()[at].focus();
+  const list = selectedAvail();
+  const other = selected().filter(a => !avail(a));
+  const sys = os === "win" ? "Windows" : "Mac";
+  const plural = n => `${n} app${n > 1 ? "s" : ""}`;
+  const parts = [];
+  if (list.length) parts.push(`${plural(list.length)} ready for ${sys}`);
+  document.getElementById("instSub").textContent = parts.length ? parts.join(", ") + "." : "Tick some apps first.";
+  panel.innerHTML = "";
+  document.getElementById("copyBtn").disabled = !command();
+  if (tab === "tune") { document.getElementById("instSub").textContent = "Update apps, clean up and check the health of a customer's PC."; renderTune(); return; }
+  if (tab === "fresh") { document.getElementById("instSub").textContent = "Set up a newly installed Windows the way customers like it, in one click."; renderFresh(); return; }
+  if (tab === "toolkit") { document.getElementById("instSub").textContent = "Every job in one Start.cmd with a menu, for your USB stick."; renderToolkit(); return; }
+  if (tab === "backup") { document.getElementById("instSub").textContent = "Save a customer's files, bookmarks, Wi-Fi and keys before reinstalling Windows, then put them back."; renderBackup(); return; }
+  if (list.length) renderAuto(list, sys);
+  if (other.length) panel.append(el("p", {className:"note"}, `Also ticked, but only for ${os === "win" ? "Mac" : "Windows"}: ` + other.map(a=>a.name).join(", ")));
 }
 
 /* ---------- offline USB pack (Windows) ---------- */
@@ -1823,16 +1782,16 @@ function renderUsb(list){
    "At the customer's PC: plug in the stick, double-click Install-from-USB.cmd, click Yes on the admin prompt, and press Enter to install everything (or type numbers to pick some). A report is saved on their Desktop and in the Reports folder on the stick."
   ].forEach(t => ol.append(el("li", {}, t)));
   panel.append(ol);
-  if (!apps.length) { panel.append(el("p", {className:"note warn"}, "None of your picked apps can be saved for offline use.")); }
+  if (!apps.length) { panel.append(el("p", {className:"note warn"}, "None of your ticked apps can be saved for offline use.")); }
   else {
     panel.append(el("p", {className:"note"}, `${apps.length} app${apps.length > 1 ? "s" : ""} will go on the stick. Most installers are 50–500 MB, so a 32 GB stick holds a typical set. Run the script again later to add apps; use -Refresh to get newer versions.`));
     const txt = asCmd(usbScript(list), false);
-    
+    panel.append(el("pre", {}, txt));
     const row = el("div", {className:"row"});
     const d = el("button", {className:"btn primary", type:"button"}, "Download Make-Offline-USB.cmd");
     d.onclick = () => download("Make-Offline-USB.cmd", asCmd(usbScript(list), false));
     const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(asCmd(usbScript(list), false));
-    EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row, codeBox(txt));
+    EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row);
   }
   if (apps.length) panel.append(shopField());
   if (store.length) panel.append(el("p", {className:"note warn"}, "Microsoft Store apps can't be saved for offline use (needs internet at the customer): " + store.map(a=>a.name).join(", ")));
@@ -1841,7 +1800,7 @@ function renderUsb(list){
 
 function shopField(){
   const f = el("p", {className:"shopname"}, "Report header: " + shopHeader("…").join(" · ").replace(" - …", "") + " ");
-  const b = el("button", {type:"button", className:"quiet"}, "Edit shop details");
+  const b = el("button", {type:"button", className:"btn sm"}, "Edit shop details");
   b.onclick = () => openShopForm();
   f.append(b); return f;
 }
@@ -1885,7 +1844,7 @@ function renderTune(){
     const row = el("div", {className:"row"}); const c = el("button", {className:"btn primary", type:"button"}, "Copy command"); c.onclick = () => copy(cmd); row.append(c); panel.append(row);
     return;
   }
-  panel.append(el("p", {className:"note"}, "For repair jobs and old PCs: you don't need to pick any apps. Tick the jobs below, then run Tune-Up.cmd on the customer's PC. It saves a report with the PC's health and everything it did."));
+  panel.append(el("p", {className:"note"}, "For repair jobs and old PCs: no apps need to be ticked. Tick the jobs below, then run Tune-Up.cmd on the customer's PC. It saves a report with the PC's health and everything it did."));
   const ul = el("ul", {className:"tunelist"}), o = tuneOpts();
   TUNE_OPTS.forEach(([k, , label, help]) => {
     const li = el("li"), lab = el("label"), cb = el("input", {type:"checkbox", checked: o[k]});
@@ -1896,11 +1855,11 @@ function renderTune(){
   panel.append(ul);
   panel.append(el("p", {className:"note"}, "Always included: a PC health check (model, serial number, CPU, RAM, Windows version and activation, disk health and free space, battery wear)."));
   const body = () => asCmd(tuneScript(), true);
-  
+  panel.append(el("pre", {}, body()));
   const row = el("div", {className:"row"});
   const d = el("button", {className:"btn primary", type:"button"}, "Download Tune-Up.cmd"); d.onclick = () => download("Tune-Up.cmd", body());
   const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
-  EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row, codeBox(body()));
+  EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row);
   panel.append(el("p", {className:"note"}, EMBEDDED
     ? "Paste the script into Notepad and save it as Tune-Up.cmd (Save as type: All files). Double-click it on the customer's PC and click Yes."
     : "Double-click Tune-Up.cmd on the customer's PC and click Yes. If Windows shows “Windows protected your PC”, click More info → Run anyway. Tip: install apps first, then run the tune-up so they are updated too. Run it from your USB stick to add it to the job log."));
@@ -2045,7 +2004,7 @@ function toolkitPacks(){
     const mk = (title, ids) => { const list = ids.map(id => byId[id]).filter(a => a && a.win); return list.length ? {title: `${title} (${list.length} apps)`, body: script(list)} : null; };
     const out = [];
     const now = selectedAvail();
-    if (now.length) out.push({title: `Apps picked on the page (${now.length} apps)`, body: script(now)});
+    if (now.length) out.push({title: `Apps ticked on the page (${now.length} apps)`, body: script(now)});
     PACKS.forEach(p => out.push(mk(p.name, p.apps)));
     myPacks().forEach(p => out.push(mk(p.name, p.apps)));
     return out.filter(Boolean);
@@ -2078,13 +2037,13 @@ function renderToolkit(){
   if (os !== "win") { panel.append(el("p", {className:"note"}, "The USB toolkit is for Windows PCs. Switch to Windows to make one.")); return; }
   panel.append(el("p", {className:"note"}, "One file for your USB stick instead of many. Double-click Start.cmd at the customer's PC and pick a job from the menu:"));
   const ol = el("ol", {className:"usbsteps"});
-  ["Install apps (internet): choose Basic PC, Office, Student, Gamer, Repair shop, Developer, your own packs, or the apps picked on this page",
+  ["Install apps (internet): choose Basic PC, Office, Student, Gamer, Repair shop, Developer, your own packs, or the apps ticked on this page",
    "Install apps from this USB (offline): runs Install-from-USB if the stick has offline installers",
-   "Update & tune-up, with your choices from Tune-up",
-   "Backup and Restore customer files, with your choices from Backup",
+   "Update & tune-up, with the jobs ticked in the Update & tune-up tab",
+   "Backup and Restore customer files, with the choices from the Backup & restore tab",
    "Remove unwanted programs (it lists them and asks first)",
    "PC health + speed test: run it when the PC comes in and again after your work, and the report shows before and after",
-   "Fresh Windows setup, with your choices from Fresh Windows"].forEach(t => ol.append(el("li", {}, t)));
+   "Fresh Windows setup, with the choices from the Fresh Windows setup tab"].forEach(t => ol.append(el("li", {}, t)));
   panel.append(ol);
   panel.append(el("p", {className:"note"}, "Jobs that need administrator rights ask for Yes and open in their own window. Make a new Start.cmd after you change packs, tune-up, backup or fresh setup choices, or shop details."));
   const body = () => asCmd(toolkitScript(), false);
@@ -2101,13 +2060,13 @@ function renderAuto(list, sys){
   const mas = os === "mac" ? list.filter(isMas) : [], dl = os === "mac" ? list.filter(isDl) : [];
   if (tab !== "ninite" && mas.length) panel.append(el("p", {className:"note warn"}, "From the Mac App Store, so sign in to the App Store on this Mac first: " + mas.map(a=>a.name).join(", ")));
   if (tab === "cmd" && dl.length) {
-    panel.append(el("p", {className:"note warn"}, "Use the Install file tab for these: " + dl.map(a=>a.name).join(", ")));
+    panel.append(el("p", {className:"note warn"}, "Use the Download script tab for these: " + dl.map(a=>a.name).join(", ")));
     if (dl.length === list.length) return;
   }
   if (tab === "cmd") {
     panel.append(el("p", {className:"note"}, os === "win"
       ? "Open PowerShell as administrator (right-click Start → Terminal (Admin)) and paste this. It uses winget, which comes with Windows 10 and 11, and Chocolatey for a few apps."
-      : "Open Terminal and paste this. It needs Homebrew; if you don't have it, use the Install file tab, which sets it up first."));
+      : "Open Terminal and paste this. It needs Homebrew; if you don't have it, use the script tab, which installs it first."));
     panel.append(el("pre", {}, command()));
     const row = el("div", {className:"row"});
     const c = el("button", {className:"btn primary", type:"button"}, "Copy command");
@@ -2120,7 +2079,7 @@ function renderAuto(list, sys){
     else {
       const url = niniteUrl();
       const nin = list.filter(a => a.ninite), not = list.filter(a => !a.ninite);
-      if (!url) panel.append(el("p", {className:"note warn"}, "None of your picked apps are on Ninite. Use the command or script instead."));
+      if (!url) panel.append(el("p", {className:"note warn"}, "None of your ticked apps are on Ninite. Use the command or script instead."));
       else {
         panel.append(el("p", {className:"note"}, `Ninite covers ${nin.length} of your ${list.length} apps. It downloads one installer that sets them all up silently with no toolbars.`));
         panel.append(el("pre", {}, url));
@@ -2138,61 +2097,44 @@ function renderAuto(list, sys){
     panel.append(el("p", {className:"note"}, EMBEDDED
       ? (win
         ? `Copy the script, paste it into Notepad and save it as ${fname} (set “Save as type” to All files). On the customer's PC, double-click it and click Yes. It installs each app, then saves a report on the Desktop.`
-        : `Copy the script, paste it into a new file named ${fname} in Downloads, then in Terminal run: bash ~/Downloads/${fname} It installs Homebrew if needed, then each app, then saves a report on the Desktop.`)
+        : `Copy the script, paste it into a new file named ${fname} in Downloads, then in Terminal run: bash ~/Downloads/${fname} — it installs Homebrew if needed, then each app, then saves a report on the Desktop.`)
       : (win
         ? "Download it onto your USB stick, then on the customer's PC double-click it and click Yes on the admin prompt. It installs each app and saves a report on the Desktop. If Windows shows “Windows protected your PC”, click More info → Run anyway."
-        : "Download, then in Terminal run: bash ~/Downloads/install-apps.sh It installs Homebrew if needed, then each app, then saves a report on the Desktop.")));
-    
+        : "Download, then in Terminal run: bash ~/Downloads/install-apps.sh — it installs Homebrew if needed, then each app, then saves a report on the Desktop.")));
+    panel.append(el("pre", {}, body()));
     const row = el("div", {className:"row"});
     const d = el("button", {className:"btn primary", type:"button"}, "Download " + fname);
     d.onclick = () => download(fname, body());
     const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
-    const box = codeBox(body()), more = el("div", {className:"row"});
-    if (EMBEDDED) row.append(c); else {
-      row.append(d); more.append(c);
-      if (win) { const p = el("button", {className:"btn", type:"button"}, "Download as .ps1"); p.onclick = () => download("install-apps.ps1", script()); more.append(p); }
-      box.append(more);
-    }
-    panel.append(row, box);
+    EMBEDDED ? row.append(c) : row.append(d, c);
+    if (win && !EMBEDDED) { const p = el("button", {className:"btn", type:"button"}, "PowerShell file (.ps1)"); p.onclick = () => download("install-apps.ps1", script()); row.append(p); }
+    panel.append(row);
   }
   if (tab === "script") panel.append(shopField());
 }
 
 /* ---------- helpers ---------- */
 let toastT;
-const topLayer = () => [...document.querySelectorAll("dialog[open]")].pop() || document.body;  // a page under an open panel can't be used
-function toast(msg){ const t = document.getElementById("toast"); topLayer().append(t); void t.offsetWidth; t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 1600); }
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 1600); }
 async function copy(text){
   try { await navigator.clipboard.writeText(text); toast("Copied"); }
-  catch(e){ const ta = el("textarea"); ta.value = text; topLayer().append(ta); ta.select(); try{document.execCommand("copy"); toast("Copied");}catch(_){toast("Copy failed");} ta.remove(); }
+  catch(e){ const ta = el("textarea"); ta.value = text; document.body.append(ta); ta.select(); try{document.execCommand("copy"); toast("Copied");}catch(_){toast("Copy failed");} ta.remove(); }
 }
 function download(name, text){
   const body = (name.endsWith(".ps1") ? "\uFEFF" : "") + text.replace(/\n/g, os === "win" ? "\r\n" : "\n");
   const blob = new Blob([body], {type:"text/plain"});
   const a = el("a", {href:URL.createObjectURL(blob), download:name});
-  topLayer().append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+  document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
 }
 
 /* ---------- wire up ---------- */
-document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { os = b.dataset.os; if (cat && !here(cat).length) cat = ""; refresh(); });
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { os = b.dataset.os; osChosen = true; refresh(); });
 document.getElementById("q").addEventListener("input", refresh);
-document.getElementById("onlyBtn").onclick = () => { only = !only; document.getElementById("q").value = ""; refresh(); scrollTo(0, 0); };
-document.addEventListener("keydown", e => {  // "/" jumps to the search, Esc empties it
-  const q = document.getElementById("q");
-  if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && !document.querySelector("dialog[open]")) { e.preventDefault(); q.focus(); }
-  if (e.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; refresh(); }
-});
-addEventListener("resize", () => renderDock(selectedAvail()));
-document.querySelectorAll("dialog").forEach(d => {
-  d.querySelector("[data-close]").onclick = () => d.close();
-  d.addEventListener("click", e => { if (e.target === d) { const b = d.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close(); } });
-  d.addEventListener("close", () => document.body.append(document.getElementById("toast")));
-});
-document.querySelectorAll("[data-job]").forEach(b => b.onclick = () => openPanel(b.dataset.job));
+document.getElementById("onlyTicked").addEventListener("change", refresh);
 /* Light by default; the visitor can switch to dark. Uses its own attribute so a dark viewer or computer doesn't override it. */
 (() => {
   const b = document.getElementById("lookBtn"), root = document.documentElement;
-  const show = () => { const dark = root.getAttribute("data-look") === "dark"; b.textContent = dark ? "Light" : "Dark"; b.setAttribute("aria-label", "Dark mode"); b.setAttribute("aria-pressed", String(dark)); };
+  const show = () => { const dark = root.getAttribute("data-look") === "dark"; b.textContent = dark ? "Light mode" : "Dark mode"; b.setAttribute("aria-pressed", String(dark)); };
   b.onclick = () => {
     const dark = root.getAttribute("data-look") !== "dark";
     dark ? root.setAttribute("data-look", "dark") : root.removeAttribute("data-look");
@@ -2208,15 +2150,16 @@ document.getElementById("clearBtn").onclick = () => {
   const b = document.getElementById("clearBtn");
   if (!ticked.size) return;
   if (!clearArmed) {
-    b.textContent = `Click again to unpick ${ticked.size}`; b.classList.add("armed");
-    clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "Unpick all"; b.classList.remove("armed"); }, 3000);
+    b.textContent = `Click again to untick ${ticked.size}`; b.classList.add("armed");
+    clearArmed = setTimeout(() => { clearArmed = null; b.textContent = "Clear all"; b.classList.remove("armed"); }, 3000);
     return;
   }
-  clearTimeout(clearArmed); clearArmed = null; b.textContent = "Unpick all"; b.classList.remove("armed");
-  ticked.clear(); dlg.close(); refresh(); toast("Unpicked every app");
+  clearTimeout(clearArmed); clearArmed = null; b.textContent = "Clear all"; b.classList.remove("armed");
+  ticked.clear(); refresh(); toast("All apps unticked");
 };
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderInstall(); save(); });
-document.getElementById("goBtn").onclick = () => openPanel(null);
+document.getElementById("copyBtn").onclick = () => copy(command());
+document.getElementById("goBtn").onclick = () => document.getElementById("install").scrollIntoView({behavior:"smooth"});
 
 /* ---------- app packs ---------- */
 const PACKS = [
@@ -2235,8 +2178,8 @@ function togglePack(pk){
   if (!ids.length) { toast(`Nothing in ${pk.name} installs on ${os === "win" ? "Windows" : "Mac"}`); return; }
   const all = ids.every(id => ticked.has(id));
   ids.forEach(id => all ? ticked.delete(id) : ticked.add(id));
-  refresh();
-  toast(all ? `Unpicked ${pk.name}` : `Picked ${ids.length} apps from ${pk.name}`);
+  refresh(); renderPacks();
+  toast(all ? `Unticked the ${pk.name} pack` : `Ticked ${ids.length} apps from ${pk.name}`);
 }
 function renderPacks(){
   const box = document.getElementById("packBtns"); box.innerHTML = "";
@@ -2245,8 +2188,7 @@ function renderPacks(){
     const ids = pk.apps.filter(id => byId[id] && avail(byId[id]));
     if (!ids.length && !pk.mine) return;  // nothing in this pack installs on this system
     const wrap = el("span", {className: "pack" + (pk.mine ? " mine" : "") + (ids.length && ids.every(id => ticked.has(id)) ? " full" : "")});
-    const b = el("button", {type:"button", title: ids.map(id => byId[id].name).join(", ")}, pk.name);
-    b.setAttribute("aria-pressed", String(!!ids.length && ids.every(id => ticked.has(id))));
+    const b = el("button", {type:"button", title: ids.map(id => byId[id].name).join(", ")}, `${pk.name} (${ids.length})`);
     b.onclick = () => togglePack(pk);
     wrap.append(b);
     if (pk.mine) {
@@ -2260,7 +2202,7 @@ function renderPacks(){
 }
 const packForm = document.getElementById("packForm");
 document.getElementById("savePackBtn").onclick = () => {
-  if (!ticked.size) { toast("Pick some apps first"); return; }
+  if (!ticked.size) { toast("Tick some apps first, then save them as a pack"); return; }
   packForm.hidden = false; document.getElementById("packName").value = ""; document.getElementById("packName").focus();
 };
 document.getElementById("packCancel").onclick = () => { packForm.hidden = true; };
@@ -2285,11 +2227,11 @@ async function loadAppCheck(){
   const run = el("a", {href: "https://github.com/Sanlong-15/app-installer/actions/workflows/app-check.yml", target: "_blank", rel: "noopener"}, "check again");
   box.textContent = "";
   if (!r.problems || !r.problems.length) {
-    document.getElementById("appCheckOk").append(`Every app name was checked on ${new Date(r.checked + "T00:00").toLocaleDateString(undefined, {day:"numeric", month:"long", year:"numeric"})} and still works. `, run); run.textContent = "Check again"; return;
+    box.append(`✓ App names checked ${r.checked}: all ${r.count} app names are still valid. (Checked automatically every month · `, run, ")");
   } else {
     box.classList.add("warn");
     box.append(`⚠ App name check ${r.checked}: ${r.problems.length} app name(s) changed, so they may fail to install: ` +
-      r.problems.map(p => `${p.name} (${p.kind}${p.new ? ", now " + p.new : ""})`).join(", ") + ". Leave them out for now and ask for a page update. (", run, ")");
+      r.problems.map(p => `${p.name} (${p.kind}${p.new ? ", now " + p.new : ""})`).join(", ") + ". Untick them for now and ask for a page update. (", run, ")");
   }
   box.hidden = false;
 }
@@ -2298,7 +2240,7 @@ function shareUrl(){
   return `${base}#apps=${[...ticked].join(",")}&os=${os}`;
 }
 document.getElementById("shareBtn").onclick = () => {
-  if (!ticked.size) { toast("Pick some apps first"); return; }
+  if (!ticked.size) { toast("Tick some apps first, then copy the link"); return; }
   copy(shareUrl());
 };
 function applySharedLink(){
@@ -2308,17 +2250,17 @@ function applySharedLink(){
   const ids = m[1].split(",").filter(id => byId[id]);
   const o = (h.match(/[#&]os=(win|mac)\b/) || [])[1];
   ticked.clear(); ids.forEach(id => ticked.add(id));
-  if (o) { os = o;  }
+  if (o) { os = o; osChosen = true; }
   try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
   setTimeout(() => toast(`Opened a shared list of ${ids.length} apps`), 300);
 }
 
 /* ---------- shop details + QR card ---------- */
 const shopForm = document.getElementById("shopForm");
-const shopDlg = document.getElementById("shopDlg");
 function renderShop(){
-  const i = shopInfo(), line = document.getElementById("shopLine"), more = [i.phone, i.address, i.web].filter(Boolean);
-  line.textContent = ""; line.append(el("b", {}, i.name)); more.forEach(x => line.append(el("span", {}, x)));
+  const i = shopInfo(), line = document.getElementById("shopLine");
+  line.textContent = ""; line.append("By "); line.append(el("b", {}, i.name));
+  [i.phone, i.address, i.web].filter(Boolean).forEach(x => line.append(" · " + x));
   document.getElementById("pcName").textContent = i.name;
   document.getElementById("pcContact").textContent = [i.phone, i.address].filter(Boolean).join(" · ");
 }
@@ -2326,22 +2268,25 @@ function openShopForm(){
   const i = shopInfo();
   document.getElementById("shName").value = i.name; document.getElementById("shPhone").value = i.phone;
   document.getElementById("shAddr").value = i.address; document.getElementById("shWeb").value = i.web;
-  shopDlg.showModal(); document.getElementById("shName").focus();
+  shopForm.hidden = false; document.getElementById("shopBtn").setAttribute("aria-expanded", "true");
+  shopForm.scrollIntoView({block:"nearest"}); document.getElementById("shName").focus();
 }
-document.getElementById("shopBtn").onclick = openShopForm;
+function closeShopForm(){ shopForm.hidden = true; document.getElementById("shopBtn").setAttribute("aria-expanded", "false"); }
+document.getElementById("shopBtn").onclick = () => shopForm.hidden ? openShopForm() : closeShopForm();
+document.getElementById("shopClose").onclick = closeShopForm;
 shopForm.addEventListener("submit", e => {
   e.preventDefault();
   const v = {name: cleanField(document.getElementById("shName").value, 40), phone: cleanField(document.getElementById("shPhone").value, 40),
              address: cleanField(document.getElementById("shAddr").value, 80), web: cleanField(document.getElementById("shWeb").value, 80)};
   try { localStorage.setItem(SHOPINFO_KEY, JSON.stringify(v)); } catch(err) { toast("This browser can't save shop details"); return; }
-  renderShop(); if (dlg.open) renderInstall(); shopDlg.close(); toast("Shop details saved");
+  renderShop(); renderInstall(); closeShopForm(); toast("Shop details saved");
 });
 document.getElementById("printQrBtn").onclick = () => {
   renderShop();
   try { window.print(); } catch(e) { toast("Printing is blocked here. Open the page from its website to print."); }
 };
 
-build(); applySharedLink(); loadAppCheck(); renderShop(); refresh();
+build(); applySharedLink(); loadAppCheck(); renderPacks(); renderShop(); refresh();
 window.addEventListener("hashchange", () => { if (/[#&]apps=/.test(location.hash)) { applySharedLink(); refresh(); } });
 </script>
 </body>
