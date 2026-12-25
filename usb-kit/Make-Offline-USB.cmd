@@ -15,6 +15,7 @@ exit /b
 # Generated 2026-12-25
 param([switch]$Refresh, [ValidateSet('x64','x86','arm64')][string]$Arch = 'x64')
 $ErrorActionPreference = 'Continue'
+if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { try { Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction Stop } catch {} }  # new Windows: turn winget on
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
   Write-Host 'winget is missing. Install "App Installer" from the Microsoft Store, then run this again.' -ForegroundColor Yellow
   Start-Process 'ms-windows-store://pdp/?productid=9NBLGGH4NNS1'
@@ -27,7 +28,6 @@ $root = Join-Path $usb 'Installers'
 New-Item -ItemType Directory -Force -Path $root | Out-Null
 # The apps in the ready packs. To leave one out, open this file in Notepad and delete its line.
 $apps = @(
-
   @{ Name = 'Google Chrome'; Id = 'Google.Chrome'; Extra = @() }
   @{ Name = 'Firefox'; Id = 'Mozilla.Firefox'; Extra = @() }
   @{ Name = 'Discord'; Id = 'Discord.Discord'; Extra = @() }
@@ -132,7 +132,7 @@ if (-not $DryRun) {
 }
 
 if (-not (Test-Path -LiteralPath $root)) {
-  Write-Host "No 'Installers' folder next to this script. Run Make-Offline-USB.ps1 first on a PC with internet." -ForegroundColor Yellow
+  Write-Host "No 'Installers' folder next to this script. Run Make-Offline-USB.cmd first on a PC with internet." -ForegroundColor Yellow
   Stop-Here 1
 }
 
@@ -238,7 +238,7 @@ $answer = ''
 if (-not $All) { $answer = Read-Host 'Press Enter to install all of them, or type numbers to pick some (for example 1,3,5)' }
 if ([string]::IsNullOrWhiteSpace($answer)) { $pick = $apps }
 else {
-  $pick = @($answer -split '[,\s]+' | Where-Object { $_ -match '^\d+$' } |
+  $pick = @($answer -split '[,\s]+' | Where-Object { $_ -match '^\d{1,4}$' } |
     ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $apps.Count } |
     Select-Object -Unique | ForEach-Object { $apps[$_ - 1] })
   if (-not $pick.Count) { Write-Host 'No valid numbers, nothing to install.' -ForegroundColor Yellow; Stop-Here 1 }

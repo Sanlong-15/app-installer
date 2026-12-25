@@ -1390,12 +1390,15 @@ function once(list, key){
 }
 const CHOCO_SETUP = "Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; Invoke-Expression ((New-Object Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))";
 /* Everything goes on one line, so one paste and one Enter does it all and no installer can swallow the next line. */
+// A new Windows may not have turned winget on yet. This is Microsoft's own way to do it.
+const WINGET_ON = "if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe }";
 function wingetCmd(list){
   const l = once(list, "win"), ch = l.filter(isChoco), wg = l.filter(a => !isChoco(a)).map(a => a.win);
   const one = id => `winget install -e --id ${id} --accept-source-agreements --accept-package-agreements`;
   const plain = wg.filter(id => !id.includes(" ")), out = wg.filter(id => id.includes(" ")).map(one);  // "id --architecture x64"
   if (plain.length === 1) out.unshift(one(plain[0]));
   else if (plain.length) out.unshift(`foreach ($id in ${plain.map(id => `'${id}'`).join(",")}) { ${one("$id")} }`);
+  if (wg.length) out.unshift(WINGET_ON);
   if (ch.length) out.push(`if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { ${CHOCO_SETUP} }`,
     `& "$env:ProgramData\\chocolatey\\bin\\choco.exe" install ${ch.map(a => a.win.slice(6)).join(" ")} -y --no-progress`);
   return out.join("; ");

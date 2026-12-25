@@ -13,12 +13,15 @@ $here = if ($env:AI_DIR) { $env:AI_DIR.TrimEnd('\') } elseif ($PSScriptRoot) { $
 function Format-Size([double]$b) { if ($b -ge 1GB) { '{0:N1} GB' -f ($b / 1GB) } elseif ($b -ge 1MB) { '{0:N0} MB' -f ($b / 1MB) } else { '{0:N0} KB' -f ($b / 1KB) } }
 $skipNames = @('desktop.ini', 'thumbs.db')
 function Get-FolderStats([string]$p) {
-  $f = @(Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $skipNames -notcontains $_.Name.ToLower() })
-  [pscustomobject]@{ Files = $f.Count; Bytes = [double]($f | Measure-Object Length -Sum).Sum }
+  $all = @(Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $skipNames -notcontains $_.Name.ToLower() })
+  # Online-only OneDrive files (not saved on this PC) carry the Offline / RecallOnDataAccess marks.
+  $f = @($all | Where-Object { ([int]$_.Attributes -band 0x401000) -eq 0 })
+  [pscustomobject]@{ Files = $f.Count; Bytes = [double]($f | Measure-Object Length -Sum).Sum; Online = $all.Count - $f.Count }
 }
 # robocopy exit codes below 8 mean success (1 = files copied, 0 = nothing to copy).
-function Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer) {
-  $a = @($src, $dst, '/E', '/R:1', '/W:1', '/XJ', '/MT:8', '/NFL', '/NDL', '/NP', '/NJH', '/NJS', '/XF', 'desktop.ini', 'thumbs.db')
+function Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer, [switch]$OneDrive) {
+  $a = @($src, $dst, '/E', '/R:1', '/W:1', '/MT:8', '/NFL', '/NDL', '/NP', '/NJH', '/NJS', '/XF', 'desktop.ini', 'thumbs.db')
+  $a += $(if ($OneDrive) { '/XA:O' } else { '/XJ' })  # OneDrive: skip online-only files
   if ($KeepNewer) { $a += '/XO' }
   & robocopy @a | Out-Null
   return $LASTEXITCODE
@@ -38,7 +41,7 @@ function Get-KnownFolder([string]$name) {
     'Music'     { [Environment]::GetFolderPath('MyMusic') }
     'Favorites' { [Environment]::GetFolderPath('Favorites') }
     'Downloads' { Join-Path $env:USERPROFILE 'Downloads' }
-    default     { Join-Path $env:USERPROFILE $name }
+    default     { if ($name -like 'OneDrive*') { Join-Path ([Environment]::GetFolderPath('Desktop')) "OneDrive backup\$name" } else { Join-Path $env:USERPROFILE $name } }
   }
 }
 $bk = Join-Path $here 'Backups'
@@ -48,7 +51,7 @@ Write-Host ''
 Write-Host 'Backups on this drive (newest first):' -ForegroundColor Cyan
 for ($i = 0; $i -lt $sets.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $sets[$i].Name) }
 $a = Read-Host 'Press Enter for the newest one, or type its number'
-$set = if ($a -match '^\d+$' -and [int]$a -ge 1 -and [int]$a -le $sets.Count) { $sets[[int]$a - 1] } else { $sets[0] }
+$set = if ($a -match '^\d{1,4}$' -and [int]$a -ge 1 -and [int]$a -le $sets.Count) { $sets[[int]$a - 1] } else { $sets[0] }
 $users = @(Get-ChildItem -LiteralPath $set.FullName -Directory | Where-Object { $_.Name -notlike '_*' })
 if (-not $users.Count) { Write-Host 'That backup has no user folders.' -ForegroundColor Yellow; Stop-Here 1 }
 $from = $users[0]
@@ -59,7 +62,7 @@ if ($users.Count -gt 1) {
   $match = @($users | Where-Object { $_.Name -eq $env:USERNAME })
   $def = if ($match.Count) { $match[0] } else { $users[0] }
   $a = Read-Host "Which one goes into this account ($env:USERNAME)? Press Enter for $($def.Name), or type its number"
-  $from = if ($a -match '^\d+$' -and [int]$a -ge 1 -and [int]$a -le $users.Count) { $users[[int]$a - 1] } else { $def }
+  $from = if ($a -match '^\d{1,4}$' -and [int]$a -ge 1 -and [int]$a -le $users.Count) { $users[[int]$a - 1] } else { $def }
 }
 Write-Host ''
 Write-Host "Restoring $($set.Name)\$($from.Name) into this account ($env:USERNAME)." -ForegroundColor Cyan
@@ -125,6 +128,7 @@ $now = Get-Date
 $lines = @(Get-ShopHeader 'Restore report') + @(('=' * 76), "PC name : $env:COMPUTERNAME", "Account : $env:USERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), "From    : $($set.Name)\$($from.Name)", '',
   ('{0,-12} {1,8}  {2,-12} {3}' -f 'Folder', 'Files', 'Result', 'Put back in'), ('-' * 76))
 $lines += @($rows | ForEach-Object { '{0,-12} {1,8}  {2,-12} {3}' -f $_.Folder, $_.Files, $_.Result, $_.To })
+if (@($rows | Where-Object { $_.Folder -like 'OneDrive*' }).Count) { $lines += @('', 'ONEDRIVE FILES', '- They are in "OneDrive backup" on the Desktop. Sign in to OneDrive first, then move back only the files that are missing.') }
 if ($bm.Count) { $lines += @('', 'BROWSER BOOKMARKS') + @($bm | ForEach-Object { "- $_" }) }
 if ($wf.Count) { $lines += @('', 'WI-FI NETWORKS') + @($wf | ForEach-Object { "- $_" }) }
 $keysTxt = Join-Path $set.FullName '_Keys and WiFi\Keys and WiFi.txt'

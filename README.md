@@ -19,7 +19,7 @@ Repair jobs are in the USB Kit, not on the page. Double-click `Start.cmd` on the
 
 - **Install apps** from a ready pack, with or without internet. `Make-Offline-USB.cmd` saves the installers onto the stick at your shop.
 - **Update & tune-up**: restore point, app updates, junk apps, the PC brand's driver tool, and a report with the PC's health.
-- **Backup & restore**: every user's files, browser bookmarks, Wi-Fi passwords and product keys, before and after a reinstall.
+- **Backup & restore**: every user's files, OneDrive files saved on the PC, browser bookmarks, Wi-Fi passwords and product keys, before and after a reinstall.
 - **Remove unwanted programs**: lists installed programs, marks trials and "PC cleaners", and removes the ones you pick.
 - **PC health + speed test**: shows before and after.
 - **Fresh Windows setup**: turns off ads and suggestions, tidies search and the taskbar, and adds the Khmer keyboard.

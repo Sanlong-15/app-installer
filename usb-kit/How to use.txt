@@ -15,7 +15,8 @@ a. Open "App Installer.html" from the stick, or
 b. Click Windows or Mac and pick the apps. A pack picks a ready set.
 c. Click "Copy command" on the right.
 d. Windows: right-click Start, click Terminal (Admin) or PowerShell (Admin),
-   paste, then press Enter.
+   paste, then press Enter. If it says winget is not recognized, update
+   "App Installer" in the Microsoft Store and paste it again.
    Mac: open Terminal, paste, then press Enter.
 
 
@@ -84,8 +85,12 @@ b. After reinstalling: sign in AS THE CUSTOMER, double-click Restore.cmd on
 c. Install Chrome / Firefox and open them once BEFORE restoring, so their
    bookmarks can go straight back in. Otherwise run Restore.cmd again later.
 d. The "_Keys and WiFi" folder has Wi-Fi passwords: delete it when the job is
-   done. OneDrive files are not copied; they come back when the customer
-   signs in to OneDrive.
+   done.
+e. OneDrive: files saved on the PC are copied too. Restore puts them in
+   "OneDrive backup" on the Desktop. Sign in to OneDrive first, then move back
+   only the files that are missing. Files that are only online are not copied:
+   the report tells you how many. Check them at onedrive.com BEFORE you
+   reinstall Windows.
 
 
 SPEED TEST: SHOW THE CUSTOMER BEFORE AND AFTER
@@ -93,7 +98,8 @@ SPEED TEST: SHOW THE CUSTOMER BEFORE AND AFTER
 Run menu job 7 (PC health + speed test) when the PC comes in, do your work,
 restart the PC, then run job 7 again. The second report shows start-up time,
 disk speed, CPU speed and start-up programs Before / Now with the change in %.
-The results are kept in "Speed tests.csv" on the stick (by serial number).
+Changes of 5% or less show as "same". The results are kept in
+"Speed tests.csv" on the stick (one PC is recognised by its serial number).
 The tune-up also runs a speed test before the work.
 
 

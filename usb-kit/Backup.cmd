@@ -17,12 +17,15 @@ $here = if ($env:AI_DIR) { $env:AI_DIR.TrimEnd('\') } elseif ($PSScriptRoot) { $
 function Format-Size([double]$b) { if ($b -ge 1GB) { '{0:N1} GB' -f ($b / 1GB) } elseif ($b -ge 1MB) { '{0:N0} MB' -f ($b / 1MB) } else { '{0:N0} KB' -f ($b / 1KB) } }
 $skipNames = @('desktop.ini', 'thumbs.db')
 function Get-FolderStats([string]$p) {
-  $f = @(Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $skipNames -notcontains $_.Name.ToLower() })
-  [pscustomobject]@{ Files = $f.Count; Bytes = [double]($f | Measure-Object Length -Sum).Sum }
+  $all = @(Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $skipNames -notcontains $_.Name.ToLower() })
+  # Online-only OneDrive files (not saved on this PC) carry the Offline / RecallOnDataAccess marks.
+  $f = @($all | Where-Object { ([int]$_.Attributes -band 0x401000) -eq 0 })
+  [pscustomobject]@{ Files = $f.Count; Bytes = [double]($f | Measure-Object Length -Sum).Sum; Online = $all.Count - $f.Count }
 }
 # robocopy exit codes below 8 mean success (1 = files copied, 0 = nothing to copy).
-function Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer) {
-  $a = @($src, $dst, '/E', '/R:1', '/W:1', '/XJ', '/MT:8', '/NFL', '/NDL', '/NP', '/NJH', '/NJS', '/XF', 'desktop.ini', 'thumbs.db')
+function Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer, [switch]$OneDrive) {
+  $a = @($src, $dst, '/E', '/R:1', '/W:1', '/MT:8', '/NFL', '/NDL', '/NP', '/NJH', '/NJS', '/XF', 'desktop.ini', 'thumbs.db')
+  $a += $(if ($OneDrive) { '/XA:O' } else { '/XJ' })  # OneDrive: skip online-only files
   if ($KeepNewer) { $a += '/XO' }
   & robocopy @a | Out-Null
   return $LASTEXITCODE
@@ -81,7 +84,9 @@ foreach ($p in $profiles) {
     if (Test-Path -LiteralPath $src) { $st = Get-FolderStats $src; if ($st.Files) { $plan += [pscustomobject]@{ User = $user; Folder = $f; Src = $src; Files = $st.Files; Bytes = $st.Bytes } } }
   }
   foreach ($od in @(Get-ChildItem -LiteralPath $p -Directory -Filter 'OneDrive*' -ErrorAction SilentlyContinue)) {
-    $notes += "$user has a OneDrive folder ($($od.Name)). Files kept only in OneDrive come back when the customer signs in to OneDrive, so they are not copied."
+    $st = Get-FolderStats $od.FullName
+    if ($st.Files) { $plan += [pscustomobject]@{ User = $user; Folder = $od.Name; Src = $od.FullName; Files = $st.Files; Bytes = $st.Bytes; OneDrive = $true } }
+    if ($st.Online) { $notes += "${user}: $($st.Online) file(s) in $($od.Name) are only online, not on this PC, so they are not copied. Check them at onedrive.com before you reinstall Windows." }
   }
 }
 $total = [double]($plan | Measure-Object Bytes -Sum).Sum
@@ -89,7 +94,7 @@ Write-Host ''
 Write-Host ('{0,-20} {1,-12} {2,10} {3,10}' -f 'User', 'Folder', 'Files', 'Size')
 foreach ($x in $plan) { Write-Host ('{0,-20} {1,-12} {2,10} {3,10}' -f $x.User, $x.Folder, $x.Files, (Format-Size $x.Bytes)) }
 Write-Host ("Total: {0}" -f (Format-Size $total)) -ForegroundColor Cyan
-$notes | ForEach-Object { Write-Host "Note: $_" -ForegroundColor DarkGray }
+$notes | ForEach-Object { Write-Host "Note: $_" -ForegroundColor Yellow }
 $free = $null; try { $free = ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($here))).AvailableFreeSpace } catch {}
 if ($free -ne $null) {
   Write-Host ("Free space on the backup drive: {0}" -f (Format-Size $free))
@@ -104,7 +109,7 @@ $rows = @()
 foreach ($x in $plan) {
   Write-Host "Copying $($x.User)\$($x.Folder) ($(Format-Size $x.Bytes))..." -ForegroundColor Cyan
   $dst = Join-Path $root "$($x.User)\$($x.Folder)"
-  $code = Copy-Tree $x.Src $dst
+  $code = Copy-Tree $x.Src $dst -OneDrive:([bool]$x.OneDrive)
   $done = (Get-FolderStats $dst).Files
   $res = if ($code -lt 8 -and $done -ge $x.Files) { 'ok' } elseif ($code -lt 8) { "$($x.Files - $done) file(s) not copied (in use or locked)" } else { "copy errors (robocopy code $code)" }
   $rows += [pscustomobject]@{ User = $x.User; Folder = $x.Folder; Files = $x.Files; Copied = $done; Size = (Format-Size $x.Bytes); Result = $res }

@@ -34,7 +34,7 @@ if (-not $DryRun) {
 }
 
 if (-not (Test-Path -LiteralPath $root)) {
-  Write-Host "No 'Installers' folder next to this script. Run Make-Offline-USB.ps1 first on a PC with internet." -ForegroundColor Yellow
+  Write-Host "No 'Installers' folder next to this script. Run Make-Offline-USB.cmd first on a PC with internet." -ForegroundColor Yellow
   Stop-Here 1
 }
 
@@ -140,7 +140,7 @@ $answer = ''
 if (-not $All) { $answer = Read-Host 'Press Enter to install all of them, or type numbers to pick some (for example 1,3,5)' }
 if ([string]::IsNullOrWhiteSpace($answer)) { $pick = $apps }
 else {
-  $pick = @($answer -split '[,\s]+' | Where-Object { $_ -match '^\d+$' } |
+  $pick = @($answer -split '[,\s]+' | Where-Object { $_ -match '^\d{1,4}$' } |
     ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $apps.Count } |
     Select-Object -Unique | ForEach-Object { $apps[$_ - 1] })
   if (-not $pick.Count) { Write-Host 'No valid numbers, nothing to install.' -ForegroundColor Yellow; Stop-Here 1 }
