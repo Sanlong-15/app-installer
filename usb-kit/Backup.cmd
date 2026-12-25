@@ -89,12 +89,30 @@ foreach ($p in $profiles) {
     if ($st.Online) { $notes += "${user}: $($st.Online) file(s) in $($od.Name) are only online, not on this PC, so they are not copied. Check them at onedrive.com before you reinstall Windows." }
   }
 }
+# What this backup does NOT copy, so nothing is forgotten before Windows is reinstalled
+$other = @()
+$stdUser = $Folders + @('Desktop', 'Documents', 'Pictures', 'Videos', 'Music', 'Downloads', 'Favorites', 'Contacts', 'Links', 'Saved Games', 'Searches', '3D Objects', 'AppData', 'MicrosoftEdgeBackups', 'IntelGraphicsProfiles')
+$stdRoot = @('Windows', 'Windows.old', 'Program Files', 'Program Files (x86)', 'Program Files (Arm)', 'ProgramData', 'Users', 'PerfLogs', 'Recovery', 'MSOCache', 'OneDriveTemp', 'inetpub', 'Intel', 'AMD', 'NVIDIA', 'Drivers', 'Dell', 'HP', 'SWSetup', 'System.sav', 'eSupport')
+function Test-HasFiles($i) { if ($i.PSIsContainer) { [bool](Get-ChildItem -LiteralPath $i.FullName -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1) } else { $true } }
+foreach ($p in $profiles) {
+  $other += @(Get-ChildItem -LiteralPath $p -ErrorAction SilentlyContinue | Where-Object { $stdUser -notcontains $_.Name -and $_.Name -notmatch '^(OneDrive|\.|ntuser)' } | Where-Object { Test-HasFiles $_ } | ForEach-Object { $_.FullName })
+  $other += @(Get-ChildItem -LiteralPath (Join-Path $p 'AppData\Local\Microsoft\Outlook') -Filter *.pst -File -ErrorAction SilentlyContinue | ForEach-Object { "$($_.FullName) (Outlook emails)" })
+  if (@('AppData\Local\Google\Chrome\User Data', 'AppData\Local\Microsoft\Edge\User Data', 'AppData\Roaming\Mozilla\Firefox\Profiles' | Where-Object { Test-Path -LiteralPath (Join-Path $p $_) }).Count) {
+    $notes += "$(Split-Path $p -Leaf): passwords saved in the browser are not copied. Ask the customer to turn on sync or export them first."
+  }
+}
+$other += @(Get-ChildItem -LiteralPath "$env:SystemDrive\" -ErrorAction SilentlyContinue | Where-Object { $stdRoot -notcontains $_.Name -and $_.Name -notmatch '^[$.]' } | Where-Object { Test-HasFiles $_ } | ForEach-Object { $_.FullName })
 $total = [double]($plan | Measure-Object Bytes -Sum).Sum
 Write-Host ''
 Write-Host ('{0,-20} {1,-12} {2,10} {3,10}' -f 'User', 'Folder', 'Files', 'Size')
 foreach ($x in $plan) { Write-Host ('{0,-20} {1,-12} {2,10} {3,10}' -f $x.User, $x.Folder, $x.Files, (Format-Size $x.Bytes)) }
 Write-Host ("Total: {0}" -f (Format-Size $total)) -ForegroundColor Cyan
 $notes | ForEach-Object { Write-Host "Note: $_" -ForegroundColor Yellow }
+if ($other.Count) {
+  Write-Host 'NOT in this backup. Look inside, and copy by hand what the customer needs:' -ForegroundColor Yellow
+  $other | Select-Object -First 20 | ForEach-Object { Write-Host "  $_" -ForegroundColor Yellow }
+  if ($other.Count -gt 20) { Write-Host "  and $($other.Count - 20) more (all are in the backup report)" -ForegroundColor Yellow }
+}
 $free = $null; try { $free = ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($here))).AvailableFreeSpace } catch {}
 if ($free -ne $null) {
   Write-Host ("Free space on the backup drive: {0}" -f (Format-Size $free))
@@ -183,10 +201,15 @@ $lines += @($rows | ForEach-Object { '{0,-18} {1,-11} {2,8} {3,8} {4,10}  {5}' -
 $lines += @('', "Total: $(Format-Size $total). $okCount of $($rows.Count) folders copied completely.")
 if ($bm.Count) { $lines += @('', 'BROWSER BOOKMARKS') + @($bm | ForEach-Object { "- $_" }) }
 if ($DoKeys) { $lines += @('', 'KEYS AND WI-FI: saved in "_Keys and WiFi\Keys and WiFi.txt" (kept separate because it has passwords).') }
+if ($other.Count) { $lines += @('', 'NOT IN THIS BACKUP (copy by hand what the customer needs)') + @($other | ForEach-Object { "- $_" }) }
 if ($notes.Count) { $lines += @('', 'NOTES') + @($notes | ForEach-Object { "- $_" }) }
+$bad = @($rows | Where-Object { $_.Result -ne 'ok' }).Count + @($bm | Where-Object { $_ -match 'NOT copied' }).Count
+$verdict = if ($bad) { "BACKUP IS NOT COMPLETE: $bad item(s) were not copied fully. Do NOT reinstall Windows yet. Close open programs and run Backup again, or copy those files by hand." }
+  elseif (-not $rows.Count) { 'NO FILES WERE FOUND TO COPY. Check the PC before you reinstall Windows.' } else { '' }
+if ($verdict) { $lines += @('', $verdict) }
 if (Test-Path -LiteralPath $root) { Set-Content -LiteralPath (Join-Path $root 'Backup report.txt') -Value $lines -Encoding UTF8 }
 Write-Host ''
-$lines | Select-Object -Skip 4 | ForEach-Object { Write-Host $_ }
+$lines | Select-Object -Skip 4 | Where-Object { -not $verdict -or $_ -ne $verdict } | ForEach-Object { Write-Host $_ }
 Write-Host ''
-Write-Host 'Backup finished. After reinstalling Windows, sign in as the customer and double-click Restore.cmd on this drive.' -ForegroundColor Green
+if ($verdict) { Write-Host $verdict -ForegroundColor Red } else { Write-Host 'Backup finished. After reinstalling Windows, sign in as the customer and double-click Restore.cmd on this drive.' -ForegroundColor Green }
 Stop-Here 0

@@ -137,5 +137,7 @@ $report = Join-Path ([Environment]::GetFolderPath('Desktop')) "Restore report $e
 try { Set-Content -LiteralPath $report -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host "Report saved on the Desktop: $(Split-Path $report -Leaf)" -ForegroundColor Cyan } catch {}
 $lines | Select-Object -Skip 5 | ForEach-Object { Write-Host $_ }
 Write-Host ''
-Write-Host 'Restore finished.' -ForegroundColor Green
+$bad = @($rows | Where-Object { $_.Result -ne 'ok' }).Count
+if ($bad) { Write-Host "RESTORE IS NOT COMPLETE: $bad folder(s) had copy errors. Keep the backup and run Restore again." -ForegroundColor Red }
+else { Write-Host 'Restore finished.' -ForegroundColor Green }
 Stop-Here 0

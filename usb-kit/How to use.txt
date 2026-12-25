@@ -91,6 +91,11 @@ e. OneDrive: files saved on the PC are copied too. Restore puts them in
    only the files that are missing. Files that are only online are not copied:
    the report tells you how many. Check them at onedrive.com BEFORE you
    reinstall Windows.
+f. READ THE END OF THE BACKUP. Green "Backup finished" = everything was copied.
+   Red "BACKUP IS NOT COMPLETE" = do NOT reinstall Windows yet.
+g. The yellow list "NOT in this backup" shows other folders with files on C:,
+   and Outlook email files. Look inside and copy by hand what the customer needs.
+   Passwords saved in browsers are not copied: turn on sync or export them first.
 
 
 SPEED TEST: SHOW THE CUSTOMER BEFORE AND AFTER
