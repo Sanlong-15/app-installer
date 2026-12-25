@@ -54,26 +54,6 @@ function Get-WindowsKeyFromRegistry {
   try { return ConvertFrom-ProductId (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction Stop).DigitalProductId } catch { return '' }
 }
 function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
-# Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).
-function Get-JobPc {
-  $m = ''; $sn = ''; $w = ''
-  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $m = ("$($cs.Manufacturer) $($cs.Model)").Trim() } catch {}
-  try { $sn = "$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)".Trim() } catch {}
-  try { $w = "$((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption)".Trim() } catch {}
-  [pscustomobject]@{ Model = $m; Serial = $sn; Windows = $w }
-}
-function Add-JobLog([string]$dir, [string]$job, [string]$details, [string]$result) {
-  if (-not $dir) { return }
-  $dir = $dir.TrimEnd('\')
-  if ($env:SystemDrive -and $dir -like "$($env:SystemDrive)*") { Write-Host 'Job log skipped: run this file from your USB stick to keep a job log (jobs.csv).' -ForegroundColor DarkGray; return }
-  try {
-    $pc = Get-JobPc
-    $row = [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); PC = $env:COMPUTERNAME; Model = $pc.Model; Serial = $pc.Serial; Windows = $pc.Windows; Job = $job; Details = $details; Result = $result }
-    $f = Join-Path $dir 'jobs.csv'
-    $row | Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
-    Write-Host "Added to the job log: $f" -ForegroundColor DarkGray
-  } catch { Write-Host "Could not add to the job log: $($_.Exception.Message)" -ForegroundColor Yellow }
-}
 # Backup - App Installer. Run Backup.cmd FROM YOUR USB STICK OR EXTERNAL DRIVE before reinstalling Windows.
 # Copies each user's files (and optionally browser bookmarks, Wi-Fi passwords and product keys)
 # into Backups\<PC name> <date> on that drive. Restore.cmd puts them back after the reinstall.
@@ -202,7 +182,6 @@ if ($notes.Count) { $lines += @('', 'NOTES') + @($notes | ForEach-Object { "- $_
 if (Test-Path -LiteralPath $root) { Set-Content -LiteralPath (Join-Path $root 'Backup report.txt') -Value $lines -Encoding UTF8 }
 Write-Host ''
 $lines | Select-Object -Skip 4 | ForEach-Object { Write-Host $_ }
-Add-JobLog $here 'Backup' (($rows | ForEach-Object { "$($_.User)\$($_.Folder)" }) -join ', ') "$(Format-Size $total), $okCount of $($rows.Count) folders ok"
 Write-Host ''
 Write-Host 'Backup finished. After reinstalling Windows, sign in as the customer and double-click Restore.cmd on this drive.' -ForegroundColor Green
 Stop-Here 0

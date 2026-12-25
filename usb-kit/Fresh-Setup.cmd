@@ -10,26 +10,6 @@ exit /b
 # Fresh-Setup.cmd - App Installer
 $Opt = @{ ads = $true; search = $true; taskbar = $true; left = $false; explorer = $true; power = $true; time = $true; khmer = $true; privacy = $true; edge = $true }
 function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
-# Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).
-function Get-JobPc {
-  $m = ''; $sn = ''; $w = ''
-  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $m = ("$($cs.Manufacturer) $($cs.Model)").Trim() } catch {}
-  try { $sn = "$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)".Trim() } catch {}
-  try { $w = "$((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption)".Trim() } catch {}
-  [pscustomobject]@{ Model = $m; Serial = $sn; Windows = $w }
-}
-function Add-JobLog([string]$dir, [string]$job, [string]$details, [string]$result) {
-  if (-not $dir) { return }
-  $dir = $dir.TrimEnd('\')
-  if ($env:SystemDrive -and $dir -like "$($env:SystemDrive)*") { Write-Host 'Job log skipped: run this file from your USB stick to keep a job log (jobs.csv).' -ForegroundColor DarkGray; return }
-  try {
-    $pc = Get-JobPc
-    $row = [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); PC = $env:COMPUTERNAME; Model = $pc.Model; Serial = $pc.Serial; Windows = $pc.Windows; Job = $job; Details = $details; Result = $result }
-    $f = Join-Path $dir 'jobs.csv'
-    $row | Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
-    Write-Host "Added to the job log: $f" -ForegroundColor DarkGray
-  } catch { Write-Host "Could not add to the job log: $($_.Exception.Message)" -ForegroundColor Yellow }
-}
 # Fresh Windows setup - App Installer. Run it right after installing Windows, signed in as the customer.
 # Changes this user's settings (and a few PC settings when it has administrator rights).
 $ErrorActionPreference = 'Continue'
@@ -139,7 +119,6 @@ $lines += @('', 'Some changes show fully after signing out and in again.')
 Write-Host ''; $log | ForEach-Object { Write-Host "  $_" }
 $f = Join-Path ([Environment]::GetFolderPath('Desktop')) "Setup report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt"
 try { Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host "Report saved on the Desktop: $(Split-Path $f -Leaf)" -ForegroundColor Cyan } catch {}
-Add-JobLog $env:AI_DIR 'Fresh Windows setup' ($log -join '; ') 'done'
 Write-Host ''
 Write-Host 'Fresh setup finished. Sign out and in again to see every change.' -ForegroundColor Green
 if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }

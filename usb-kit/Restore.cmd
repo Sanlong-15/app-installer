@@ -25,26 +25,6 @@ function Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer) {
 }
 function Stop-Here($code) { if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }; exit $code }
 function Get-ShopHeader([string]$t) { @('QF Fix Computer - ' + $t) }
-# Job log: adds one line per job to jobs.csv on the USB stick (open it in Excel, or in the page's Job log).
-function Get-JobPc {
-  $m = ''; $sn = ''; $w = ''
-  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $m = ("$($cs.Manufacturer) $($cs.Model)").Trim() } catch {}
-  try { $sn = "$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)".Trim() } catch {}
-  try { $w = "$((Get-CimInstance Win32_OperatingSystem -ErrorAction Stop).Caption)".Trim() } catch {}
-  [pscustomobject]@{ Model = $m; Serial = $sn; Windows = $w }
-}
-function Add-JobLog([string]$dir, [string]$job, [string]$details, [string]$result) {
-  if (-not $dir) { return }
-  $dir = $dir.TrimEnd('\')
-  if ($env:SystemDrive -and $dir -like "$($env:SystemDrive)*") { Write-Host 'Job log skipped: run this file from your USB stick to keep a job log (jobs.csv).' -ForegroundColor DarkGray; return }
-  try {
-    $pc = Get-JobPc
-    $row = [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); PC = $env:COMPUTERNAME; Model = $pc.Model; Serial = $pc.Serial; Windows = $pc.Windows; Job = $job; Details = $details; Result = $result }
-    $f = Join-Path $dir 'jobs.csv'
-    $row | Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
-    Write-Host "Added to the job log: $f" -ForegroundColor DarkGray
-  } catch { Write-Host "Could not add to the job log: $($_.Exception.Message)" -ForegroundColor Yellow }
-}
 # Restore - App Installer. After reinstalling Windows: sign in AS THE CUSTOMER, then double-click
 # Restore.cmd on the USB stick or external drive that has the Backups folder.
 # Puts the files back into this user's folders (newer files already on the PC are kept),
@@ -152,8 +132,6 @@ if (Test-Path -LiteralPath $keysTxt) { $lines += @('', "Product keys: see $keysT
 $report = Join-Path ([Environment]::GetFolderPath('Desktop')) "Restore report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt"
 try { Set-Content -LiteralPath $report -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host "Report saved on the Desktop: $(Split-Path $report -Leaf)" -ForegroundColor Cyan } catch {}
 $lines | Select-Object -Skip 5 | ForEach-Object { Write-Host $_ }
-$okCount = @($rows | Where-Object { $_.Result -eq 'ok' }).Count
-Add-JobLog $here 'Restore' "$($set.Name)\$($from.Name) -> $env:USERNAME" "$okCount of $($rows.Count) folders ok"
 Write-Host ''
 Write-Host 'Restore finished.' -ForegroundColor Green
 Stop-Here 0
