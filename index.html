@@ -12,7 +12,7 @@
   color-scheme:light;
   --logo:#1340b0;
   --bg:#f5f2eb; --pan:#efe9dc; --field:#fffefb; --line:#d9d1c0; --hov:#eee9dd; --hov2:#e4dccb; --ink:#17203a; --mut:#5d5a52; --head:#1340b0;
-  --acc:#1340b0; --acc-ink:#fff; --go:#1340b0; --go-ink:#fff; --warn:#8a4b00; --veil:rgba(38,32,20,.42);
+  --acc:#1340b0; --acc-ink:#fff; --go:#1340b0; --go-ink:#fff; --warn:#8a4b00;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -38,8 +38,6 @@ input[type=checkbox]{accent-color:var(--acc)}
 .nav button{display:flex;gap:8px;width:100%;padding:7px 10px;border-radius:8px;color:var(--mut);line-height:1.35}
 .nav button:hover{background:var(--hov);color:var(--ink)}
 .nav button[aria-current="true"]{background:var(--logo);color:#fff}
-.nav i{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;opacity:.75}
-.foot{display:flex;gap:18px;padding:14px 10px 0;margin-top:10px;border-top:1px solid var(--line)}
 .lk{color:var(--mut)}
 .lk:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .lk.armed{color:var(--warn)}
@@ -84,12 +82,13 @@ section.cat h2 .lk{font-size:14px;font-weight:400}
 .credit{margin:36px 10px 0;font-size:13px;color:var(--mut);max-width:70ch}
 #appCheck{margin:0 10px 18px}
 
-/* right: what you picked */
-.rt{background:var(--bg);border-left:1px solid var(--line);padding:22px 20px}
-.rt>div{position:sticky;top:22px;max-height:calc(100vh - 44px);display:flex;flex-direction:column}
-.rt h2{margin:0 0 10px;font-size:21px;line-height:1.25}
-.rt .hint{margin:0 0 16px;color:var(--mut)}
-.picks{list-style:none;margin:0 0 14px;padding:0;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* right: what you picked, and the command */
+.rt{border-left:1px solid var(--line);padding:22px 20px}
+.rt>div{position:sticky;top:22px;max-height:calc(100vh - 44px);display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.ph{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+.ph h2{flex:1;margin:0;font-size:21px;line-height:1.25}
+.hint{margin:0;color:var(--mut)}
+.picks{list-style:none;margin:0 0 16px;padding:0;overflow-y:auto;min-height:min(var(--rows,3)*42px,168px);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .picks li{display:flex;gap:11px;align-items:center;padding:3px 0 3px 4px}
 .picks .rm{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--mut)}
 .picks .rm:hover{background:var(--hov2);color:var(--ink)}
@@ -99,96 +98,58 @@ section.cat h2 .lk{font-size:14px;font-weight:400}
 .picks li.more{padding:6px 4px;color:var(--mut)}
 .go{flex:none;display:block;width:100%;padding:14px;border-radius:12px;background:var(--go);color:var(--go-ink);font-size:17px;font-weight:700;text-align:center}
 .go:hover{filter:brightness(.92)}
-.go:disabled{opacity:.4;cursor:not-allowed;filter:none}
-.keep{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0}
-.field{min-width:0;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px}
-.jobs{margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
-.jobs h3{margin:0 0 6px;font-size:15px}
-.jobs button{display:block;width:100%;padding:8px 10px;margin:0 -10px;border-radius:8px;color:var(--mut)}
-.jobs button:hover{background:var(--hov);color:var(--ink)}
-.jobs button:hover{background:var(--hov2)}
-.topjobs,.toggle{display:none}
-
-/* panels */
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:var(--veil)}
-#install{margin:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100dvh;max-height:none;padding:26px clamp(20px,4vw,38px) 40px;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--line)}
-#install[open]{animation:slide .24s cubic-bezier(.2,.9,.3,1)}
-@keyframes slide{from{transform:translateX(50px);opacity:0}}
-.dhead{display:flex;align-items:flex-start;gap:20px}
-.dhead h2{flex:1;margin:0;font-size:27px;line-height:1.2;letter-spacing:-.015em}
-.x{flex:none;width:40px;height:40px;margin:-4px -8px 0 0;border-radius:10px;display:grid;place-items:center}
-.x:hover{background:var(--hov)}
-#instSub{margin:6px 0 0;color:var(--mut);max-width:56ch}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0 0;padding:4px;border-radius:12px;background:var(--pan);width:max-content;max-width:100%}
-.tabs button{padding:8px 15px;border-radius:9px;color:var(--mut)}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{background:var(--logo);color:#fff;font-weight:600}
-.note{margin:14px 0 0;max-width:64ch}
+.how{flex:none;margin:18px 0 0}
+.how ol{margin:0;padding:0 0 0 22px}
+.how li{padding:2px 0 2px 4px}
+.how li::marker{color:var(--logo);font-weight:700}
+.note{margin:0 0 12px}
 .note.warn{color:var(--warn)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
-.btn{display:inline-block;padding:11px 18px;border-radius:11px;background:var(--pan);color:var(--ink);text-decoration:none}
-.btn:hover{background:var(--hov)}
-.btn:not(.primary):hover{background:var(--hov2)}
-.btn.primary{background:var(--go);color:var(--go-ink);font-weight:700}
-.btn.primary:hover{filter:brightness(.92)}
-pre{margin:14px 0 0;padding:15px 17px;max-height:320px;overflow:auto;border-radius:12px;background:var(--pan);white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-details{margin:18px 0 0}
+details{margin:14px 0 0}
 summary{color:var(--mut);cursor:pointer;width:max-content}
 summary:hover{color:var(--ink)}
-.usbsteps{margin:14px 0 0;padding:0 0 0 20px;max-width:62ch}
-.usbsteps li{margin:0 0 8px;padding-left:4px}
-.tunelist{list-style:none;margin:16px 0 0;padding:0}
-.tunelist label{display:flex;gap:14px;align-items:flex-start;padding:9px 10px;margin:0 -10px;border-radius:10px;cursor:pointer}
-.tunelist li>label:hover{background:var(--hov)}
-.tunelist small{display:block;font-size:13px;color:var(--mut);max-width:58ch}
-.tunelist input,.chk input{flex:none;width:18px;height:18px;margin:2px 0 0}
-.tunelist .chk{display:inline-flex;gap:8px;align-items:center;margin:0;padding:3px 0}
-.chk input{margin:0}
-.shopname{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:22px 0 0;color:var(--mut)}
-#shopDlg{margin:auto;width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:26px}
-#shopDlg label{display:block;margin:14px 0 0;color:var(--mut)}
-#shopDlg .field{display:block;width:100%;margin-top:5px;background:var(--field);color:var(--ink)}
+pre{margin:10px 0 0;padding:13px 15px;max-height:220px;overflow:auto;border-radius:12px;background:var(--pan);white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.toggle{display:none}
 .toast{position:fixed;z-index:30;left:50%;bottom:96px;transform:translateX(-50%);background:var(--go);color:var(--go-ink);font-weight:600;padding:10px 18px;border-radius:11px;opacity:0;transition:opacity .18s;pointer-events:none;max-width:calc(100vw - 40px)}
 .toast.show{opacity:1}
 
-/* smaller screens: your picks become a bar at the bottom */
-@media (max-width:1080px){
-  .page{grid-template-columns:216px minmax(0,1fr)}
+/* small laptops */
+@media (max-width:1180px){
+  .page{grid-template-columns:200px minmax(0,1fr) 284px}
+  .mn{padding-left:20px;padding-right:20px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:2px 8px}
+}
+/* tablets and phones: your picks become a bar at the bottom */
+@media (max-width:900px){
+  .page{grid-template-columns:200px minmax(0,1fr)}
   .sb>div{max-height:calc(100vh - 116px)}
   .mn{padding-bottom:130px}
-  .rt{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 18px;border-left:0;border-top:1px solid var(--line)}
-  .rt>div{position:static;max-height:76vh;display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center}
-  .rt h2{margin:0;font-size:17px}
+  .rt{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:12px 18px;border-left:0;border-top:1px solid var(--line);background:var(--bg)}
+  .rt>div{position:static;max-height:80vh;display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;min-height:48px}
+  .ph{display:contents}
+  .ph h2,.hint{display:none}
   .toggle{display:block;grid-column:1;grid-row:1;width:100%;padding:9px 0;font-size:17px;font-weight:700}
   .toggle::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 11px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(-45deg)}
   .toggle:disabled{color:var(--mut);cursor:default}
   .toggle:disabled::after{display:none}
   .rt.open .toggle::after{transform:rotate(135deg);margin-bottom:5px}
-  .rt h2,.rt .hint,.rt .jobs{display:none}
-  .go{grid-column:2;grid-row:1;width:auto;padding:12px 30px}
-  .picks,.keep{display:none;grid-column:1/-1}
-  .rt.open .picks{display:block;margin:12px 0 0;max-height:48vh}
-  .rt.open .keep{display:flex}
-  .topjobs{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-  .topjobs button{flex:none;padding:7px 13px;border-radius:9px;background:var(--pan)}
+  .go{grid-column:2;grid-row:1;width:auto;padding:12px 22px}
+  .picks,.how,#clearBtn{display:none;grid-column:1/-1}
+  .rt.open .picks{display:block;margin:12px 0 0;min-height:0;max-height:34vh}
+  .rt.open .how{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .rt.open #clearBtn{display:block;grid-row:3;padding:8px 4px}
 }
 @media (max-width:720px){
   .page{display:block}
   .sb{border:0;padding:14px 16px 0}
-  .sb>div{position:static;max-height:none;display:grid;grid-template-columns:1fr auto;align-items:center}
+  .sb>div{position:static;max-height:none;display:block}
   .brand{padding:0}.brand img{width:42px;height:42px}
-  .foot{grid-column:2;grid-row:1;flex-direction:column;gap:2px;border:0;margin:0;padding:0;text-align:right}
-  .foot button{text-align:right}
-  .nav{grid-column:1/-1;grid-row:2;display:flex;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px}
+  .nav{display:flex;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px}
   .nav button{width:auto;flex:none;white-space:nowrap}
-  .nav i{display:none}
   .mn{padding:0 16px 130px}
   .find{padding:12px 0}
   .seg button{padding:7px 12px}
   .packs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:0 16px}
   .pack{flex:none}
-  .topjobs{margin:0 -16px 12px;padding:0 16px}
   .grid{grid-template-columns:1fr}
   section.cat h2{padding:0 6px}.app{padding:8px 6px}
 }
@@ -197,30 +158,15 @@ summary:hover{color:var(--ink)}
   .find input{padding:11px 10px}
   .seg button{padding:7px 8px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog{animation:none!important;transition:none!important}}
-
-.printcard{display:none}
-@media print{
-  body > *:not(#printCard){display:none!important}
-  body{background:#fff}
-  .printcard{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px;width:9cm;margin:1cm auto;padding:.8cm;border:2px solid #1340b0;border-radius:14px;color:#000;background:#fff;font-family:system-ui,sans-serif}
-  .printcard img{width:2.4cm;height:2.4cm}
-  .printcard svg{width:5.5cm;height:5.5cm}
-  .printcard h2{margin:0;font-size:20pt}
-  .printcard p{margin:0;font-size:11pt}
-  .printcard .big{font-size:14pt;font-weight:700}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <h1 class="vh">App Installer for Windows and Mac</h1>
 <div class="page">
   <aside class="sb"><div>
-    <div class="brand"><img src="data:image/png;base64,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" alt="QF logo" width="48" height="48"><div id="shopLine"></div></div>
+    <div class="brand"><img src="data:image/png;base64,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" alt=""><b>QF Fix Computer</b></div>
     <nav class="nav" id="nav" aria-label="Categories"></nav>
-    <div class="foot">
-      <button type="button" class="lk" id="shopBtn">Shop details</button>
-    </div>
   </div></aside>
 
   <div class="mn">
@@ -231,81 +177,27 @@ summary:hover{color:var(--ink)}
         <button type="button" data-os="mac" aria-pressed="false">Mac</button>
       </div>
     </div>
-    <nav class="topjobs" aria-label="Repair jobs">
-      <button type="button" data-job="tune">Tune-up</button>
-      <button type="button" data-job="backup" class="winonly">Backup</button>
-      <button type="button" data-job="fresh" class="winonly">Fresh Windows</button>
-      <button type="button" data-job="toolkit" class="winonly">USB toolkit</button>
-    </nav>
-    <div class="packs" id="packBtns" aria-label="App packs"></div>
+    <div class="packs" id="packBtns" role="group" aria-label="App packs"></div>
     <p id="appCheck" class="note warn" hidden></p>
     <main id="cats"></main>
-    <p class="credit"><span id="appCheckOk"></span> Logos belong to their owners.</p>
+    <p class="credit">Logos belong to their owners.</p>
   </div>
 
   <aside class="rt" id="rt" aria-label="Picked apps"><div>
-    <h2 id="pickH" aria-live="polite"></h2>
+    <div class="ph"><h2 id="pickH" aria-live="polite"></h2><button type="button" class="lk" id="clearBtn">Clear all</button></div>
     <button type="button" class="toggle" id="pickToggle" aria-expanded="false"></button>
     <p class="hint" id="pickHint">Click an app and it shows here.</p>
     <ul class="picks" id="picks"></ul>
-    <button type="button" class="go" id="goBtn">Install</button>
-    <div class="keep" id="keep">
-      <button type="button" class="lk" id="clearBtn">Clear all</button>
+    <button type="button" class="go" id="goBtn">Copy command</button>
+    <div class="how" id="how">
+      <p class="note warn" id="storeNote"></p>
+      <ol id="steps"></ol>
+      <details id="cmdBox"><summary>Show command</summary><pre id="cmd" tabindex="0"></pre></details>
     </div>
-    <nav class="jobs" aria-label="Repair jobs">
-      <h3>Repair jobs</h3>
-      <button type="button" data-job="tune">Update &amp; tune-up</button>
-      <button type="button" data-job="backup" class="winonly">Backup &amp; restore</button>
-      <button type="button" data-job="fresh" class="winonly">Fresh Windows setup</button>
-      <button type="button" data-job="toolkit" class="winonly">USB toolkit</button>
-    </nav>
   </div></aside>
 </div>
 
-<dialog id="install" aria-labelledby="instH">
-  <div class="dhead">
-    <h2 id="instH">Install</h2>
-    <button type="button" class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
-  </div>
-  <p id="instSub"></p>
-  <div class="tabs" role="tablist" id="tabs">
-    <button type="button" role="tab" data-tab="script">Install file</button>
-    <button type="button" role="tab" data-tab="cmd">Command</button>
-    <button type="button" role="tab" data-tab="usb" class="winonly">Offline USB</button>
-    <button type="button" role="tab" data-tab="ninite" class="winonly">Ninite</button>
-  </div>
-  <div id="panel"></div>
-</dialog>
-
-<dialog id="shopDlg" aria-labelledby="shopH">
-  <form id="shopForm" method="dialog">
-    <div class="dhead">
-      <h2 id="shopH">Shop details</h2>
-      <button type="button" class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
-    </div>
-    <p class="note" style="margin-top:6px">Printed on every customer report. Saved in this browser.</p>
-    <label>Shop name <input class="field" id="shName" maxlength="40" autocomplete="organization"></label>
-    <label>Phone <input class="field" id="shPhone" maxlength="40" autocomplete="off" inputmode="tel"></label>
-    <label>Address <input class="field" id="shAddr" maxlength="80" autocomplete="off"></label>
-    <label>Website or Facebook <input class="field" id="shWeb" maxlength="80" autocomplete="off"></label>
-    <div class="row">
-      <button type="submit" class="btn primary">Save</button>
-      <button type="button" class="btn" id="printQrBtn">Print QR card</button>
-    </div>
-  </form>
-</dialog>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="printcard" id="printCard" aria-hidden="true">
-  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAACgoAMABAAAAAEAAACgAAAAAKfsGYkAAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj44Mjg8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+ODI4PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+Cpbw5ogAACbPSURBVHgB7V0JeFXVtd6ZIAMEwhAghCEkTAFCABkUQWlBxami/aSgT7BA1VYt+gpUHMChPq2iFq1KrdYBeX1aiq2AgiBUQZnnKWEKkACBEMgAmZP3//veHc69uTc593LuzbTXl5sz77PPOv9Ze6211147QFhLAYbiuK621Xo59pXZzwkeOnRo+DPPPBMVFhYW2qVLl9iysjJ1vqEYveoLDmRlZWXm5OTkffLJJzmLFi26iHsU2+8TiGUQfhX2bS7Vz76r8pja9npp1Qs3lqPAppal9gcI27hxY6eEhIQB4eHhyYGBgcnBwcGxAQEBMTgegmVzr59CX+gxByoqKi6B50Xl5eVnsH6ytLR0V3Fx8Y7jx49vnz179pF///vfefZCQ7BUADSCkofVtv1UzxdG4Hh+te0KVYYCHL8gVozAa5qamprcsWPHsU2aNBkbFBTUCw8dabtM/6+jHCgEKA8WFBR8Cwm5dObMmZs+/fTTXNSVUlG9W7ZkRvAZ1/32WEbAsXL8UvgT7733Xrtz585NLSkpWYOvqxg/TfWUA1CLtuXn589cv359PN8tSL3rYKwTkPwpIYRV35Mr4DXhbQm83NzcxyHOD9ZTfutqu+EApGImgPjSli1bFBCVwCEgFQh9DkQj+PgFEHiBt912W/iFCxd+ha8l1U399e4GwgEC8eLFi3NhuLTBuyceiAFiwQhEbJojTxCrwMelQnzxvn37BsKweDkkJGS0uVvqsxoCB9DK7YYlPatDhw4r8DwEIPVApRty3ZReSNSaISP4eA23K7Kzsx+IjY39GMZFoplC9DkNhwPwYrRr1qzZ3TNmzAgHGH+AjliCp3PGE3FyxaQknmpyQ1588cXWEMMfNJBWRT/GFXIA7ptVq1evjgfSCMCm+KkmWQkutyCsCaGqADa5LLxkyZIlnW+55ZaFaHKHuy1VH2h0HID+fwTq2L1JSUk/4uEJQjbH6kd+uGySqwNgFfClpKRcFRcX9x7Al8QSNWkOGDkAEJ4CPdKpU6cl2E/jhL1e1YLQHQCdwVe6Y8eOQX379v0n9L2Oxpvqdc0BIwfQmhekp6ff37lz58+xX4GQQHRpmLBpdSZn8FWgW6ZzYmLi+xp8zqzS284cQE9XGAzTP2/evPlqHGNvGFU35TWpIvCcAajAx6W8aO7cuZE33njjp2h2+2KfJs2BGjkAELYeOHDg31etWtUDJ1P6uQUhDyhS6CTwuF8eg/Sbj+CBW9VJeqk5YIYD7POHJByAPuUlP/74I100Cl8Olxt3KqlHANKMLsnIyHgwJibmTYcr9IbmgAccQEDDOy1btnwMlxBXlIbKMJFWMXeSCD71kyfCrzMQXu4X5FH9T3PASw60aNHiAURE3YnLlaOa+FJYk6hURSsJGDR69Oiw4cOHvwwx2kId1EvNAS85EBgfH//im2++2QnXU+oRgJUgVEjkkjofm95SBCX+Cr6ct7CuSXPAEg4YmmLijNaxbIoVEitR+fjjj7eH3jfDkrvqQjQH7ByIjIy8f/ny5QOwSce0wl2AknzcwfguGh6PA4AvYV2T5oClHMjLy1sIIE5DocSblIIKiXL55JNPxrRr1+5BS++qC9McsHMA0TN3Ll26dCA2K3VBAo8/2S5PmTLlVvR2dMW2Js0ByzkAozb8mmuuuQ8Fsxkm5gIVAAPRdxcOt8sEy++qC9QcMHAATfBtiCGMte+qBGD5ggUL+jdt2nSI4Vy9qjlgOQfQwsZMmzZtNAqmFXwZgMnJyTdBRMpRbZbfVReoOWDgAIxcdu0SazYAYkezqKioMYZz9KrmgM84gEwYVyPIRYb1UQeswEj4zoh2YeSCJs0Bn3MA40laIaqe0VXlBGD5yJEj+2NnM5/fWd9Ac8DGgQBEygzjKgEooqOj+3OpSXPAXxxo3rw5h3U0IQCbwkHYz1831vfRHCAHkCuoB4JeogJhgERA/9PjPDQu/MoBuGNajxkzplXgxIkTo5AmLdqvd9c3a/QcgM0R0adPn5jAtm3bhoIb2v/X6CHhdwYEREREhAfCAR2jLWC/M1/fEBxo3759XCBy+ElLWHNEc6AWOBCgwVcLXNe3vMyBQOR7Y1CqJs0Bv3MAWRS0BPQ71/UNHTigm2AHdugNf3NAA9DfHNf3c+CABqADO/SGvzmgAehvjuv7OXBAA9CBHXrD3xzQAPQ3x/X9HDjAVBwNiopLykURfqVlGHpagR+8nEEYfx8SEijCmnIkoKa6xIF6C0Bi6/jpS2LfkVyRcixPHD6Rj+0CkXWhSFwsKBUlpeWVWbGDMfQlLDRQtGnZVLRvEyq6tA8XPbo0Fz27NhcJnZqJ5uH1lg11CUte1aVecZ6g2nbggvh20xmxdutZCbzsnGIJNiYZCcQ/DrPC6D6Z/0v+oyAka4DYcqyU4x+XgTg/IixYdGwXLgb1ihI/HRotRg5oIzpGh3nFSH2RdxyoFwBMP1MgvlhzUiz+Nl3sSs0RlwpLRXBQgPyFBKN5DTbTtFbtcWQzfSQ9X6Sk5Yr/XXFcSsfrBrYV42/oJK6/qq1oima7LtClwjL5zKwLPzJ+UPJpnB9Jfmn2Gjsfs++ubBZwnK2IIn7APOaybOwsw1dLFaaZxa1FnQZg6vF88dclR8Q/v80QJ88WiCCIrZDgQBEeagZwirXul2S6Dci28s6h+f47gPiPVeliUO8oMe3ObuKO62Msu5/7mlQ9kp5ZIL7+IVOs2XpGpKblifxLyOWD+kqg2E8nZrizohJV9gNyr+3o5T2OZ/EowWZXk2W5ldu8j4Q49yCLED7U8NBg8be5V4nkni3lPqv+1UkAnjlfJN76+yHx4Zdp4izWm2Loij8MCAJc3WfLvmyxaW+2+MviVuKJX/YSN17dziqeV1sOn/ftzw+LT5YdExmQ/FQVgvHRGYFXWYANH5WbckUhy3Hv5S0eJ/Fate68bSiXq6WlFeJPM5ItBx9vW+cA+Nk36eIP7+8XqTAsQgE8q6QdH9YTamJvfrfuzxbjf79B/PynHcXT0xJFlw7hnhTj0blrtpwVv3t9pzSs+NHV1rMbK12A5n/6PT3E1HFxxt2WrdcZAGZmF4mn/rxH/N/KE3g4inxrmtkr5RSByGZq0VfHxfqdWeL5X/eTYLzScp2vX7w6Qzz88jbZ1NaVZy8oKhM3X9tBzPmV7+airBNa9g87z4lbHl0nFi4/Zjcs6kS1KjHC5i8MH8RJNIlTnt0snnl3nygqZoYxa+ibjWfEr1/aBkOjTCjJa03J3pdCf2rvuEgxf2ayVIG8L6n6K2v9TbPJvXvWBnEAlii/fJe6TvXP4Lej1MWCwLFXPjogpjy/RVzIY+L3KyP6Mh/943ZRYLfsr6w0a64ug9HRsnkT8e7sgSKmrW/dUrUKwHf+cUQ88IetIu9SSZ1xedT0Culj5IeyGJbypGc2i3MXimu6xO1xKvjP/WW/SDt5UVr3bk/044Fyu2/mfx7pJwb3aeXzO9caAGnpzZq/S/oB6ArxlsgvugnYJNr8ZWWCugu3ZbccltzmMS65j87oKyWCcOWG02LSnM0iO9c7EK7bngUXU3ql5X2ldbLievJnxn29xL03d7aiuBrLqBUjhC6G2W/tRh8tHKv0M3hIGEsgiuEaIJDon4pFbwa71Lp1jECTESqiW4XK7jVakuwXZlN5KqtQHD91qbLb7lxOkXSuUuei+8UbIghXb8oUv3lpu/hgzlUeA+mvS46KwuIyj6/zpq5mrqHFe/eNncTMyT3NnG7JOX4H4NqtWWLGG5B8IE/BR0lXAkBFNgsRw5Ki4JtrL4YntxYJsc2gs5gbW0+PPv1rW/dfEF+tPy2+3Zwpndx0cHsjiQnCL9ZkwD0TIV56hBnHzNGRjItizZYzdUb14IcwtF9r8frj/aEOePdBmntyx7P8CsBjkEB0NVxCsACjU8xSaRmiWyDx4js1F+NGdRQ/H91R9I1v4ZXBQmnXGcEI/I0bFSPYzfc5DKEP/nVUHEa3HLvfPP0w6Lx+5/NDYkifKHHnT8yl2VkFy5eBE8rxbZYXvjiPfeyd0Ir8+fcDRFQkp/j1H/kNgNQtfvf6Ltn3apbplFa8jpEr7BabgD7aVi2sZVAsgg8eu6e7uAc6z7swihYsPixy0GSz+TZL0nKHWjn7rT2yC8+Ms3ozelrqArFVCcUH9OasASKxW6Tfq+Q3APLlLlt30vQXT4MhOipUPPjzbhJ8rS0GnjOno6Oaimem9RY3D28vVYSNe86ZrivLCkazdfzURTHn3b3oMx1crXSm7noMlq8nuieNLeqzVjaONMUYikaLd8xQ/3Q1OvPdLwDcezhX/BG+MzNOVko9fpXjRsVKQDBmz590VWKU+OK1a2Ch7xafLE2DJDTvmwyFPrgE+uB4KPJjr2nvttq5CCygUWQWgAQf1YJHxieIoX1b2YMIsJOilwcJS9ufIcKF+3nIHppm23L4T723e+dmopefeWyshM8ByK/9+ff2ifNwVVDUV0f8wlu3sEmiX/4srlopUl05V3qsBYyct6EPUSq+/mmq9NHJZraGgimd+Lwv/y0FsYVtEW/o+nnPnCuC/ldsWtekGnLT8A7ipUcbXh5R84pODcx3d3j15rPi6x9PS0ni7hzuZ5M7oGeU+Nfrw8WUOxzBRyXZ30SJ89xDfcT0iT3gU+SUFuaIUp763bLvT7m94EhGPqK2S0x/YGwV+ndvmDPn+hSABA4lCC3Y6iQI/U+3j4wRS+ZdLZJ7XGZ0Gqzmz9HjQHDWFs15IBFNameP6sBn/eDfaTJS21W9D6VfxDF7E+nqBKd9LK9rTITT3oax6VMA/gc+v/U7stxalFRfCgGuqeO6ib89O1iO2VBsJfBoVV6V2EpERpjz8alrrVzSN/jH3yaJfgkt4Pw2J4mbQLfauPuc2LTnvMuqHEKgbXUfpPEiwrRpSJDo1N63fbLGe/pz3WcAJOMYUFpazUtj0/bruxPEa//dv9LipDSkATDnnb3iySm9RFyM7+LvzDK6Tcsm0lIksKTOX8OFBBefbTEiuZ2J1x+FE9ps5wt7fZpFBEu/pXNZDWHbZwBkQCkDLJvAinRFBNqUO7qh96BfZQ8EncJ3I/jzz58dEm/BCOhTC34pV3Xlvp8MjhZ3j+ksu87cnWPcT0c7u+lyL3Ja3MtEdSL9zCURxLAaE0Sjpj26Fju0ZiblhkfmuODFcy9fd1pko7/V1ZfOl3D79R2lVRdkD0Tg8Mq7fvejWPrdSUi+3vKFe3Fbn17y6IQE2VOgIkaquxmfi33PHERlpNPnCsUZBN/KSdKMB9ysl0H9ZTcf4xEbIvkEgLTavv7hdKVkMzKOrpZkWLtvItCR/aikrfvPIybwRwy5zMbwyHZi+oTuxkvqzHrvuObilmtjZKRNTZWiS4b9qz/synI49QTi/xh+xrAuM0QJGIcgi4ZKPgFg2slLYi8kGnsHjERgRiHQ8S10+7SFj42UghFfjKujXtQ8PEQ8PbV3nf7a2Q8dYrL5pJTjOGYjHcZz0q/nyBnjGY7r1KUTOmkAOnKlhi1KtPMYMM4xrEYqKakQTwFgA3vZhvaxOZo8dzMCMvPlaT9DszxiYBvjJXVufQh6IrrAJcKo4ZooGEA9hIwNjEVURN3YjCGjzqdfsS7pwqpeVi190hOyZd95MNnxBbE5Go3m9f7bu8q60/3y2LydYkfKBWkB093xyC8SqoDWqge1qpyW6CXhB3T4RB4Mier1Muq/WRhmyewN4aE2NwrTiJgUoLLLjQBc8WOm2IPuTMlRA18dOSx74+RjOu/nTooCtV9ljuC22l+GiKMWaJ3Gj4k11WXKMq0gywFIBX33oRy8nMvSDy2vaNGsCXoW+lY+3HyM+2UcHfVAGzhj0BNi7aBnKxjkqgwOzraN3nN19PI+vuiLGOtxDgCMbRcmJWF6JvqATSKQHKQO+Bqc+Vz6gthIsWzgD+FYA/0+NMByAObkl8qoEGNHO6UdJV9/ey/Hxj3ZYt7CVDnul0xlUz3hps6mnbO+eBGelMleCePzubuWL5cBtOfzbCH7jMxmJLYrz4C7Mrif46N9SfRKzP5lb/GrO+N8eRuXZVv+ZHQxnAejlZuBX1d0q6biN3A4kyjt5mBYYz4sQfa3UpdiSP3IOq77GbnXHj45+jcNraHxsMM6WwTVl8z0IjkAo1kL2KEgH21QP514Uxdkf/BfGL7xUSwHIHUe2XfLzx/EwUF3wLiIj7VZcl+sPSm+334WX7VNf2J/MUOMfB3vZ3zoK12nFWx7uppLIkhVv+9BdMGxNbCzpuaLfXwGhcG1yW3Eq48l+b3pVY9mOQAp/WTwAe5A5jMF2n/d0kXej8B8+7PDDk0Qz7k6qbWqT71YosqmAUiwqbEmhxDy7yNVzmO+0RUUB1ViwZODTI+n8fgmJi6wHIA5F0ug1No67dl5z2CCAXa3y0pYc9sOnK80RAg+BnH271E/jA/Fz1KgyFxYgi2QNAIj90iHTpjvA1b38sWSag9jHt+ZPUh0s7dMvriPmTItByDNeUXU/26/LkYq7HRCf/jlMXsEr+0M6kd0TJsZQ6HKrAvLrPOFcCbX3JTyA6MbhQN9uH4UcYCBBu9AbTwLeU6p/Mr0/mIEEnLWNlkOQFsAOHLW4UEj4Xq5bpDtIQ8jBo7jLJogtEgRXwqHWNa3FLmMUzTjiJaRLGEhsteHI+BOZdlyHKrnr41lMToDZk3uDa9Dp9q4fZV7Wg7AcOh8nIGO4zoo2ZSI/27bWQwQpwV4uQ62FxTsNl7w8pl1a429GcbncFc7aiLMS90a4VwnMQYkJ6+0Vh3ttHjvGdtZzJjUw12V/b7fcj9gi2bBMit9CZrifhi7q6xdZsDyFbGp//uKdMGMqmFNq35TlLTOxF0EEb8HXs9xwjeP6ACVoPrgV6oSew7lmvIDlgKB8ejHpRFyFC3ApaLSWhuITvCNQPphjisx48N05pevti0HIHU6xsLRAOmLKGISLa7UY/mV1qB6GPrD6AqgmyLkCmpCfyIjVV79JEVsh5FT0+AndX/jkoBkF9sHcwZXO0qMQRMHj+dVeRZjWWqdEjDZbmAxE4JstqvHt7pULtmKGBqMymPG74nHnbcrTzQcGwZPw1+eGiRa+XngubEurtav4LW7Kk5Ifx5j15hurKs9mpnO6QwGYTp1AVAC5eaXoLuqrDI0y3WpNe+lpf3lG8PF/c9uEevgZzQ7+N1Y8k70S0+YvVEsfH6I6BPvepD2uh3nZJyjGZDTABlizzC172iuqWab9aHEJqtemZ4kPwYIXQfj7TLgqHEj9zN2cJ+S6CxDEa8lL9h96A1PVDm+WloOQPZ6REPvuYBhmG2xJDHqJRfuGeceAHbBycRB6CFoCz3pSolTLCx8YYh46MVtYvm6Ux6DmqA6CP3unqc2ic9eGoaMDM0cqsTmd/HqdFNOQJ7boU2YSEL3I5t4Sk7nD9ChcMMGdeOWGJ56109j65WD3vAIplerKkymL3V9IoMLuiFTFb/G5hjLQKIElDFwbC8MxHPYJbcz1TFmznCKx6scy8vMBHx5DPv3lJiS4xCa2F88sQGZtGxhYqoMShoGhyqJo/a7WrKHh4Pc2cPD/vHTHgxEJ3jb2TN8uSq7Ie2zHIBkDvUeviT1xV8sKHPbA8CmY73FBkokgE99Z+LYLrJbkHXxhAjC1GO5YgJASN1VEY2Jeei2moZRfAR39cUGiJ9higdSBiQ83TDUVc0QAdgF6gub8IZOPnnCYf1aSeapF8+eA3dEJn+/LUtmTnB3jjf7KYk5sOmBuxKkoaPqYrYspuRIAQgnQic0gpDpLNh3yqzx7Nd1RTQ2aFVzshtSGppfTq5DiW+GaLzEd3Rs/s1cVx/P8QkAOclLx+hwjH2wjQhrGmJzT7tiEKXkMST1WYZBTFYTw5hend4POVW6y8Q+noKQLqT9yF3N5nj/0bzK6hGEryGP3uTb4xyindUJHPdy64iYSh2YYfi0aM0SgRoPNaYxkE8AyGSRV/dvLY0PMpEDy1V4liumkuELFh9x+TJdne/JPgbG0vc1476eUg/1HISBUhLe82RVSchkjpNu6+qQNYHlN8fzGlPcMu+gWelHmDJHYUMeB2J8fz4BIG/AVBuZSMJDagvLmE2au5fPZpgj4pi61xfElz8XKTZmTe4lfY7sD/WEKAnZHN/zlCMIqSvOxwxCUte0GzyM/Rs9JBqZFGxuHN6Jg7TM6n8VUFcIYCaMbAzkMwBei9S5ygrmwGp2yFf34tms/fGjFOhbl5s6q1/A08j/9xR+HGtL14gnRBDuO5IjKAkp0RTx4yEIf4GgznxkfmX42eP39qgEHLPBpmdW9YGq652XrBcDXunOagzkMwAy3OfqpFYyETiHYDL2rLoOfOqCp88ViN++ulO+SF8xf9aknuLFh/tBGgd4B8KjOeK+pzeJE5hMUBENnvkz+oufXRcr7kBeQ7pfFDEPIOe+q04FUedyyWAiORC9hlR2xmvq87rPAEimMGs9gUXm90N6seoAyPMpZf6D2SFnvrHbI6Wd13pCD4+PF6881h+XYEiAF5KQI/nuhSRksnNFnMb0/TmDqiQqJ1Dp63R2wqvrnJesjwrgcD7WELd9CkAjw0YPaSdnfTTuc7XO7qKPvkzDkM0dPjFK1D2njesqXkdSJPbGeAxC1JE5AP/r6c0y06kqk2FlzjmsDyMI1ZOB6FBXMXyhcVjA5JvfAMhxH/SNmXFHhCKi5f0vjlZp6tSLtmo5GSP13vhdspTSnoKQH8qG3VmooyMInetG48UTm4eBHGr8jHNZDXHbbwCMigwRtyDcidLADPEFL19/Stw2fZ34sppso2bKqu6c+27tgrlwB8h0G96AcP3Os2LynC2yu9HVfRi8alb/o5FGl1VDzgXjzCO/AZA3vg+Dk2icmJUIBOERWJxU+u+fuwV9xo6Zppwfxttt+uzegCUbDH3VGxB+v/0M6ud6yi5OA8GUJGaIPSBswlUQh5lr6vs5fgUgQ5w4RFMO2zTJObpnqBd9tvK4uOnh78V9SGT0zYZM5Fh23Q1mplhmKjiCAFEjMVL4TzMHIM4v0CsQctaj+zFvnPMMmrMw7dUo+AXNPDPBTzWFBk1joaAJEyYk9uzZ825/PXACpgX4JzKHMhDVOXmRuzrQkcypUjlj0u6DOTLz6NLvTmGK13zZh0zXBa1t+uS4NBLHJXNGS+Zk4by8nK+EWfvfwzxtnG3JaHEmwVLn9KQrkFSdYDBbP96PHwrvsQ9ddmMx1wgd7ySCiVOKcWow+g95njtiFoWbML3DjdVM8eDu2vq4Pysr61u/f2qck2LmpF5i1p92icCm7vuIXTGUrgzG7LFBS0Ef7Z7DOeLdxQEiAn641og95PgL6lDse+Y5BUXlMuD1LEaxMT2GimAhCBhzx2bzL08PcpjTg80xncHTYYUThM6AdlUvtU/qrYhDnPr8VvH+01dVOuIZIvYRcmCPf2Kj2Ly3+glwumNWqMZEfpeAZO4gOGo5So7+tOokgrsXQRnHri1eyxAp6k5M+ngao87SENjAstnEnkAPBMFna/5s5/MaXktgcZzECiTSTIRq0N3Q+c9xytHojfgG45hpGHgqCTkxD8enjMXcHpTKJEpCpvndsDtb1otNvTPxA3vo5/EOUtn5nIa0TQlYlQt+eEK+fIY0MS0EQXClxCaaZRJc7MhnHy1/fPncx2M8x5k4KySdxFOf2yIzuhqP348gg3kINiAoPO22Y8/Iv9ZmiAdf3OrwfBwluOgPQ0RS95ZSBTHej0BnN15nnNOYqFYASAYzUvij5wZbBkJvXxp1yzwkEp+CsSRMK2wkZvTiAG4ODfIGhP/AVBMcHnAR/cGKOsHI+Pg5jjlp4QDCCrsFzOa6MVGtAZBMpsL/fy8Pw/SrCJ9HcKenL9mqF2WThAAhJOFyzCFspKl3dBUvP5okXUee1o+S8LNvTmCK2h0Owaucn23RH4ZidsrLIKS+yQgYDtRvTFQrOqCRwVTcmb6DGROYN7AQVqtK5mM8z9fr1AsLYbRQJ+wdB50QIFHE4AKGSK3adEbuMtuvy5OpAmyHrnsqq0jcMAzdkdBZSfT3XTeorfgOk/lw0BbwJ61lWtCNhagD1joAyWy+fOqDQzF29QDcGGnIJE/Fn/v9SRKEcA8xOpsRKTROVA04vJLBEt9i7jvqk56CkHmzT50tFGOuvgxCWu2jYJj8B1kjmD1/Epp8YySNP5+9Nu5Va0aIu4cdiWQ5S+dfK178TT/RDlYoDRQzfcfuyvN0P9PKsdeCxgAjXeiqMRIntp6NOUxYJ+djxvNcrVPSf7wsTTz+2k4ExULhs5OtOR6GDGFRIq6RGSBkQZ2QgOplcEkrlvkC7/xJR5lX+hgkQ9b54kqfnCtr1ni9p+vU6+is5pANzsz+6C+6yygZNpeupBwlNcO41mIWKHfWtbs60ODZsjcbjvESMQblKwnP3DE3oell+FpDnZDGFU9qxRHtqiKu9nGQ+WzMFTcNeYtpGNCiZAhULhJgBqBppi7lKQB4HwKOCj+lGAHGyONhfVuLuzD/B0FnZmLE2b9kaH+5jODmB2P2o2Bzzmb8vSWHofMGyPnnlE7YtRFKP74Pv/eE8KaeEKOpJyFihT9OfrNm8xmxdutZkYpuuMzsQuniIKBIUjeTK3JT5qvgEbakPEaDoCVSxnHmSaaqoBGgwsTsV5hePDMtEWAW4tWPD8heF7Mg5A0IxHkLU2T+nP9BdDat5cZKdR6AxhfDCVv4exhT1+cgp8zx0wWCkz9TX2P6swu5JegRKZYpgnkdAce5L9rA4uQ0CV1hWMQhI2hMWyQZx7ErIQLu2QcT5eAjhosVFdsSP9ZUJsGnPoq0kwXIl50F67ddTZc12OP1CoDGt8Cwrn4J/LlOImQ815fr9GHy5y052TneFlNvr7syMVBvH7vuVNyTprvu1Nq6mmgAWsdLXZIXHNAA9IJp+hLrOKABaB0vdUlecEAD0Aum6Uus44AGoHW81CV5wQENQC+Ypi+xjgMagNbxUpfkBQc0AL1gmr7EOg5oAFrHS12SFxxA3Gdj98V7wTV9iSUcCEQ8WuDBgwfPIrjykiUl6kI0BzzgwOnTpzMC09LS8gHAEg+u06dqDljCgfPnz+cGrly5Mq+0tNR3MwlaUlVdSEPjAFvdlJSUs4EHDhy4WFxcnNnQHlA/T93mQFlZWc7333+fTSu46MKFC/vrdnV17RoaBwoKCo4uW7bsgnTDnDlzZndDe0D9PHWbAzk5OftQwyICMGjt2rW7y8vLbZN61O1669o1EA7A+N3MRyEAA95+++1j0AOPNZBn049RxzkAYZe/dOnSPaimzF5ccfjw4VyM0VxXx+utq9dAOJCfn79r/vz5J/A4AZSAcpj+hg0bvoFpbBvf2EAeVD9G3eQAmt+VMEIKUbsKBcCgF154YVtRUdGBulllXauGwgG6XxYuXLgKz8PB0GUcptoSP5mUbu/evb9NTEx8AtuaNAd8wgF4XL5o167db1A4W1tpBbMJZprSoHfeeWcZEJqNdU2aA5ZzABpe2erVqz9DwQQfMSclIBPhMStiGH4CBsnT3bp1e5DrmjQHrOQA+n7XtGrV6n6UyZSx1AGLlQ5INHJn4Lx58z6FFDyPdU2aA1ZyoHz58uV/RYEMfJHSD8ty6oDU/ygBm+AnpSD6h2dg7pDfYluT5oAlHDh79uzX0dHRD6EwJf3Y8VFilICVUvChhx76G8zkg5bcWRfS6DmAaKtcdHa8DkYQfOpHvJXTFCYIKQn54zpjBAuTkpLSYRHfioBp7tOkOeA1B7Zv3/7KxIkTv7YXUIxlZTNM0CkQMlMWm2E2yaH4BaSmpj7RvXv3B7CuSXPAKw6gh211cnLyrzMyMtjk0vDgkiCkJCyjdJPp6rBU7hgekBHSN99883xYLj9gW5PmgMccKCwsPD5r1qy5dvAZm17Z/KLACko/RaoZVsug7OzsMsQKbhk9evSY4ODg2k3Ep2qpl/WCAwg4KECPx6Nz587diwpTyKmmVzW/UvAZAej8YLJ53rp1ay481zsHDhz4k6CgoAjnk/S25oAzB+BwLv76669/P378+FU4Rhyx2eVPSUG2tjIGQQGQJzmTkoTBX331VcaQIUPS4+PjR2MoXb3Nqur8gHrbNxzYuXPnayNHjlyI0hX4lPRT/j9KP1KFEXgKcAQlf8o3SMOERknFihUrbhs1atSzISEhUdjWpDngwAEGNe/Zs2d+//79F+AAQaYknwIgJaCSfhKESgI6FOS0oUAagjY9tW3btltxgxHQCRvXxLZOTNGbjhxA79kljLCcPWLECCX5CDoj8CoND+OVrgCoAGc8T62zOT6N6OnvBg8enBgaGhqjDuhl4+UAOi2OQzhNh873LbhA/CjJR4ODPyX5pOGBbdUEY7UqsQC6Z5RfkBPY0gLmFEEd8euGXwIc1QOPHDnyMcQu41g1NVIOZGZmrpo6der1wES8/ReLZTR+LfCj0Uq/MrFETFURblV24CQS9ysgKjAqQCpnNbcDMLRuLPTC/w4LC+vECzU1Dg6gey0Hxsbb119//SKE2NPBTN2Okk81vcriNTa9VSSfqybYFQfVhc4iNGjRokUpR48eXQU3TVBkZGQPWMmNa8JbV9xqwPsg6Msh9Va88cYbs9G9thLqGIFHsCnwqWZXWbw8rnBThTPuJKA60VkSErCUfASZ0UqW4hVh/X0mTZp0b4cOHcbCZygja1RBelm/OUDgoVvtO4RUfTx58uSNeBpKOpKSeAp4BKMp8PHimgCozlFAJAAJNoKP6wqICozyvGeffbYvvo47YmNjR8NQaY/zNNVTDrCphcT7btWqVUsAvE14DAKO75lLBTounZvcaiUfzpdkBoA8UQGQSwJQAVFJQ6Ufqm1eI2644Yb2M2fOHN6vX79RUVFRg+A/bCUP6H91mgNwqeShC3bvoUOH1nz44Yf/effdd4+hwpRqfP8EmgKeWncn9ZTqhktcEws0S+pc2dziIgVE1SwTfAqAap3n8EsIHjduXIe77rqrxwAQAhN7RURExDVp0iQKTTWHBGiqJQ4AbAWUcpcuXUo7d+5c6v79+3fAsNy/YMGCDFSJxoV670rCGaWdM/CMUq9G8PGRVeFcN0PqfC75U5KQSyMQnde5zfNVpUL69u0bCcOlxbBhw9rDgg5LSEjohOOYAlVGaXNVkw84ACNRvoMTJ05kIj9L7q5du7LwO79+/foLuB2bVR6n4CBR6imQKQCqbaXncUngKfBhtfI9c71a+n++9HZT/tXjSQAAAABJRU5ErkJggg==" alt="">
-  <h2 id="pcName"></h2>
-  <p class="big">Set up your computer</p>
-  <p>Scan to open our free app installer</p>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM16 4h1v1h-1zM20 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM24 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM25 6h3v1h-3zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM22 7h2v1h-2zM25 7h1v1h-1zM27 7h2v1h-2zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM18 8h3v1h-3zM24 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h4v1h-4zM23 9h1v1h-1zM26 9h3v1h-3zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h4v1h-4zM27 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h4v1h-4zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h3v1h-3zM30 12h5v1h-5zM4 13h2v1h-2zM11 13h1v1h-1zM13 13h3v1h-3zM17 13h2v1h-2zM21 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h11v1h-11zM17 14h5v1h-5zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h3v1h-3zM32 14h1v1h-1zM34 14h2v1h-2zM4 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h5v1h-5zM20 15h5v1h-5zM32 15h4v1h-4zM4 16h2v1h-2zM7 16h1v1h-1zM9 16h3v1h-3zM13 16h4v1h-4zM18 16h1v1h-1zM20 16h1v1h-1zM24 16h6v1h-6zM31 16h3v1h-3zM35 16h2v1h-2zM6 17h4v1h-4zM11 17h1v1h-1zM15 17h2v1h-2zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM35 17h2v1h-2zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h6v1h-6zM16 18h1v1h-1zM19 18h2v1h-2zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM29 18h2v1h-2zM33 18h3v1h-3zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h2v1h-2zM14 19h2v1h-2zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h3v1h-3zM29 19h3v1h-3zM33 19h2v1h-2zM6 20h1v1h-1zM8 20h7v1h-7zM19 20h1v1h-1zM21 20h1v1h-1zM27 20h3v1h-3zM31 20h2v1h-2zM36 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h6v1h-6zM20 21h1v1h-1zM23 21h3v1h-3zM27 21h1v1h-1zM29 21h3v1h-3zM33 21h2v1h-2zM36 21h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM9 22h2v1h-2zM15 22h2v1h-2zM18 22h3v1h-3zM22 22h1v1h-1zM25 22h1v1h-1zM28 22h5v1h-5zM34 22h1v1h-1zM4 23h1v1h-1zM7 23h2v1h-2zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h5v1h-5zM23 23h5v1h-5zM31 23h4v1h-4zM4 24h2v1h-2zM7 24h8v1h-8zM16 24h2v1h-2zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h3v1h-3zM31 24h3v1h-3zM4 25h1v1h-1zM6 25h2v1h-2zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h4v1h-4zM24 25h1v1h-1zM26 25h3v1h-3zM30 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM8 26h10v1h-10zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM31 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM13 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h8v1h-8zM33 27h4v1h-4zM4 28h1v1h-1zM6 28h1v1h-1zM10 28h5v1h-5zM16 28h3v1h-3zM21 28h1v1h-1zM23 28h1v1h-1zM28 28h6v1h-6zM36 28h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM17 29h2v1h-2zM20 29h4v1h-4zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h3v1h-3zM4 30h7v1h-7zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h6v1h-6zM20 31h3v1h-3zM24 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h2v1h-2zM18 32h1v1h-1zM20 32h1v1h-1zM24 32h3v1h-3zM28 32h6v1h-6zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h3v1h-3zM17 33h3v1h-3zM22 33h1v1h-1zM25 33h1v1h-1zM27 33h3v1h-3zM32 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h4v1h-4zM19 34h4v1h-4zM24 34h2v1h-2zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM16 35h2v1h-2zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h3v1h-3zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h1v1h-1zM15 36h2v1h-2zM19 36h1v1h-1zM21 36h2v1h-2zM24 36h1v1h-1zM27 36h3v1h-3zM31 36h1v1h-1zM33 36h1v1h-1zM35 36h1v1h-1z"/></svg>
-  <p>sanlong-15.github.io/app-installer</p>
-  <p id="pcContact"></p>
-</div>
-
 <script>
 /* Catalog. Row: [name, wingetId, brew, niniteSlug, icon, domain]
    brew: cask name, or "f:name" for a formula. icon: "si:slug" (Simple Icons), "dv:slug" (Devicon), "-" (no official logo → generic), "" (favicon only). */
@@ -1358,18 +1250,13 @@ Object.entries(CATALOG).forEach(([cat, rows]) => rows.forEach(r => {
 const byId = Object.fromEntries(APPS.map(a => [a.id, a]));
 const KEY = "app-installer-v1";
 function load(){ try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === "object" ? v : {}; } catch(e){ return {}; } }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({ticked:[...ticked], os, tab})); } catch(e){} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({ticked:[...ticked], os})); } catch(e){} }
 const saved = load();
 const ticked = new Set((Array.isArray(saved.ticked) ? saved.ticked : []).filter(id => typeof id === "string" && byId[id]));
 const savedOs = saved.os === "win" || saved.os === "mac" ? saved.os : null;
 let os = savedOs || (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "mac" : "win");
-const INSTALL_TABS = ["script", "cmd", "usb", "ninite"];
-let tab = INSTALL_TABS.includes(saved.tab) ? saved.tab : "script";
-let job = null;      // the repair job open in the panel, or null for installing apps
 let cat = "";        // category shown, "" = all
 
-/* Inside a sandboxed viewer (an iframe), downloads are blocked, so the script tab offers Copy instead. */
-const EMBEDDED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
 /* An app is shown only on a system where it installs by itself. Where it comes from:
    Windows: winget id, Microsoft Store id, or "choco:<id>" (Chocolatey).
@@ -1382,7 +1269,6 @@ const isDl = a => /^dl:/.test(a.brew || "");
 const MAC_DL = {"jre8":{"src":"gh:adoptium/temurin8-binaries","arm":"jre_x64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre11":{"src":"gh:adoptium/temurin11-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre17":{"src":"gh:adoptium/temurin17-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre21":{"src":"gh:adoptium/temurin21-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"jre25":{"src":"gh:adoptium/temurin25-binaries","arm":"jre_aarch64_mac_hotspot_.*\\.pkg$","x64":"jre_x64_mac_hotspot_.*\\.pkg$"},"pinokio":{"src":"gh:pinokiocomputer/pinokio","arm":"Pinokio-[0-9.]+-arm64\\.dmg$","x64":"Pinokio-[0-9.]+\\.dmg$"},"coccoc":{"src":"https://files2.coccoc.com/browser/mac/coccoc.dmg"}};
 const selected = () => APPS.filter(a => ticked.has(a.id));
 const selectedAvail = () => selected().filter(avail);
-const siteUrl = a => "https://" + a.domain;
 
 /* ---------- icons ---------- */
 function iconSources(a){
@@ -1421,7 +1307,7 @@ const cards = {}, secs = {}, navs = {};
 const here = c => APPS.filter(a => avail(a) && (!c || a.cat === c));
 function build(){
   const go = c => { cat = c; document.getElementById("q").value = ""; refresh(); scrollTo(0, 0); if (navEl.scrollWidth > navEl.clientWidth) navEl.scrollLeft = navs[c].offsetLeft - 24; };
-  ["", ...Object.keys(CATALOG)].forEach(c => { navs[c] = el("button", {type:"button", onclick: () => go(c)}, c || "All apps"); navs[c].append(el("i")); navEl.append(navs[c]); });
+  ["", ...Object.keys(CATALOG)].forEach(c => { navs[c] = el("button", {type:"button", onclick: () => go(c)}, c || "All apps"); navEl.append(navs[c]); });
   Object.keys(CATALOG).forEach(c => {
     const sec = el("section", {className:"cat"}), h = el("h2"), grid = el("div", {className:"grid"});
     const all = el("button", {type:"button", className:"lk"});
@@ -1460,7 +1346,7 @@ function refresh(){
     secs[c].sec.hidden = !n; secs[c].all.textContent = n && on === n ? "Unpick all" : "Pick all"; shown += n;
     
   });
-  Object.keys(navs).forEach(c => { const n = here(c).length; navs[c].hidden = !n; navs[c].lastChild.textContent = n; navs[c].setAttribute("aria-current", String(!q && cat === c)); });
+  Object.keys(navs).forEach(c => { const n = here(c).length; navs[c].hidden = !n; navs[c].setAttribute("aria-current", String(!q && cat === c)); });
   const empty = document.getElementById("empty"); empty.hidden = shown > 0;
   if (!shown) {
     const sys = os === "win" ? "Windows" : "Mac", also = q ? APPS.filter(a => !avail(a) && a.name.toLowerCase().includes(q)).slice(0, 5) : [];
@@ -1470,9 +1356,8 @@ function refresh(){
   const total = here().length;
   document.getElementById("q").placeholder = innerWidth < 370 ? "Search apps" : `Search ${total} apps`;
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
-  document.querySelectorAll(".winonly").forEach(b => b.hidden = os !== "win");
   document.getElementById("packBtns").hidden = !!(q || cat);
-  renderPicks(picked); renderPacks(); if (dlg.open) renderInstall(); save();
+  renderPicks(picked); renderPacks(); save();
 }
 
 /* ---------- the list of picked apps on the right ---------- */
@@ -1483,7 +1368,8 @@ function renderPicks(picked){
   const at = [...ul.querySelectorAll("button")].indexOf(document.activeElement);
   document.getElementById("pickH").textContent = title; document.getElementById("pickToggle").textContent = title; document.getElementById("pickToggle").disabled = !n;
   document.getElementById("pickHint").hidden = n > 0;
-  document.getElementById("goBtn").disabled = !n; document.getElementById("keep").hidden = !n;
+  ["goBtn", "how", "clearBtn"].forEach(id => document.getElementById(id).hidden = !n);
+  ul.style.setProperty("--rows", Math.min(n, 4)); if (n) renderCommand(picked);
   if (!n) { openPicks(false); }
   ul.textContent = "";
   [...ticked].reverse().map(id => byId[id]).filter(avail).slice(0, 60).forEach(a => {  // newest pick first
@@ -1503,12 +1389,16 @@ function once(list, key){
   return list.filter(a => !seen.has(a[key]) && seen.add(a[key]));
 }
 const CHOCO_SETUP = "Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; Invoke-Expression ((New-Object Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))";
+/* Everything goes on one line, so one paste and one Enter does it all and no installer can swallow the next line. */
 function wingetCmd(list){
-  const l = once(list, "win"), ch = l.filter(isChoco);
-  const out = l.filter(a => !isChoco(a)).map(a => `winget install -e --id ${a.win} --accept-source-agreements --accept-package-agreements`);
+  const l = once(list, "win"), ch = l.filter(isChoco), wg = l.filter(a => !isChoco(a)).map(a => a.win);
+  const one = id => `winget install -e --id ${id} --accept-source-agreements --accept-package-agreements`;
+  const plain = wg.filter(id => !id.includes(" ")), out = wg.filter(id => id.includes(" ")).map(one);  // "id --architecture x64"
+  if (plain.length === 1) out.unshift(one(plain[0]));
+  else if (plain.length) out.unshift(`foreach ($id in ${plain.map(id => `'${id}'`).join(",")}) { ${one("$id")} }`);
   if (ch.length) out.push(`if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { ${CHOCO_SETUP} }`,
     `& "$env:ProgramData\\chocolatey\\bin\\choco.exe" install ${ch.map(a => a.win.slice(6)).join(" ")} -y --no-progress`);
-  return out.join("\n");
+  return out.join("; ");
 }
 function brewParts(all){
   const list = once(all, "brew");
@@ -1516,195 +1406,17 @@ function brewParts(all){
   const formulae = list.filter(a => a.brew.startsWith("f:")).map(a => a.brew.slice(2));
   return {casks, formulae, mas: list.filter(isMas), dl: list.filter(isDl)};
 }
-function brewCmd(list){
-  const {casks, formulae, mas} = brewParts(list);
-  const out = [];
-  if (formulae.length) out.push("brew install " + formulae.join(" "));
-  if (casks.length) out.push("brew install --cask " + casks.join(" "));
-  if (mas.length) out.push("brew install mas && mas get " + mas.map(a => a.brew.slice(4)).join(" "));
-  return out.join("\n");
-}
-/* ---------- shop name on the customer report ---------- */
-const SHOP_KEY = "app-installer-shop", SHOPINFO_KEY = "app-installer-shopinfo";
-const SHOP_DEFAULT = {name:"QF Fix Computer", phone:"", address:"", web:""};
-const cleanField = (v, n) => String(v || "").replace(/[\u0000-\u001f"%^<>|`]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
-function shopInfo(){
-  let v = {}; try { v = JSON.parse(localStorage.getItem(SHOPINFO_KEY)) || {}; } catch(e) {}
-  if (typeof v !== "object" || Array.isArray(v)) v = {};
-  if (!v.name) { try { v.name = localStorage.getItem(SHOP_KEY) || ""; } catch(e) {} }
-  return {name: cleanField(v.name, 40) || SHOP_DEFAULT.name, phone: cleanField(v.phone, 40), address: cleanField(v.address, 80), web: cleanField(v.web, 80)};
-}
-function shopName(){ return shopInfo().name; }
-/* Lines at the top of every report: "<shop> - <title>", then phone, address, website. */
-function shopHeader(title){
-  const i = shopInfo();
-  return [`${i.name} - ${title}`, i.phone && "Phone   : " + i.phone, i.address && "Address : " + i.address, i.web && "Web     : " + i.web].filter(Boolean);
-}
-const psArr = a => "@(" + a.map(psq).join(", ") + ")";
-/* Wraps a PowerShell script in a .cmd file: double-click to run, no right-click or policy steps.
-   cmd runs the top part; PowerShell skips it as a <# comment #> and runs the rest. */
-function asCmd(ps, admin){
-  return [
-    "<# : App Installer - double-click this file to run it",
-    "@echo off",
-    "setlocal",
-    'set "AI_SELF=%~f0"',
-    'set "AI_DIR=%~dp0"',
-    admin ? 'net session >nul 2>&1 || (echo Asking for administrator rights... & powershell -NoProfile -Command "Start-Process -FilePath $env:AI_SELF -Verb RunAs" & exit /b)' : "",
-    'powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:AI_SELF))) %*"',
-    "exit /b",
-    "#>",
-    ps
-  ].filter(Boolean).join("\n");
-}
-/* PowerShell: find the installed version of a winget package (best effort). */
-/* Chocolatey: approved packages for the few apps winget and the Store don't have. Installed on first use. */
-const PS_CHOCO = [
-  "$choco = Join-Path $env:ProgramData 'chocolatey\\bin\\choco.exe'",
-  "function Get-ChocoVersion([string]$id) {",
-  "  $n = Join-Path $env:ProgramData \"chocolatey\\lib\\$id\\$id.nuspec\"",
-  "  if ((Test-Path -LiteralPath $n) -and (Get-Content -LiteralPath $n -Raw) -match '<version>([^<]+)</version>') { return $matches[1] }",
-  "  return ''",
-  "}",
-  "function Install-ChocoApp([string]$id) {",
-  "  if (-not (Test-Path -LiteralPath $choco)) {",
-  "    Write-Host 'Setting up Chocolatey (needed for this app)...' -ForegroundColor DarkGray",
-  "    try { & { " + CHOCO_SETUP + " } | Out-Host } catch { Write-Host $_.Exception.Message -ForegroundColor Yellow }",
-  "    if (-not (Test-Path -LiteralPath $choco)) { Write-Host 'Chocolatey could not be set up. Run this file as administrator, with internet.' -ForegroundColor Yellow; return 'no Chocolatey' }",
-  "  }",
-  "  if (Get-ChocoVersion $id) { return -1978335189 }  # already installed",
-  "  & $choco install $id -y --no-progress | Out-Host",
-  "  if ($LASTEXITCODE -in 0, 1641, 3010) { return 0 }  # 1641/3010 = installed, wants a restart",
-  "  return $LASTEXITCODE",
-  "}"
-].join("\n");
-const PS_VERSION_FN = [
-  "function Get-AppVersion([string]$id) {",
-  "  if ($id -like 'choco:*') {",
-  "    return (Get-ChocoVersion $id.Substring(6))",
-  "  }",
-  "  $out = winget list -e --id $id --accept-source-agreements --disable-interactivity 2>$null | Out-String",
-  "  $ell = [string][char]0x2026",
-  "  foreach ($line in ($out -split \"`r?`n\")) {",
-  "    $t = @($line.Trim() -split '\\s+')",
-  "    for ($i = 0; $i -lt $t.Count - 1; $i++) {",
-  "      $k = $t[$i]",
-  "      if ($k -eq $id -or ($k.EndsWith($ell) -and $k.Length -gt 4 -and $id.StartsWith($k.TrimEnd([char]0x2026)))) {",
-  "        $v = $t[$i + 1]",
-  "        if ($v -in '<', '>' -and $i + 2 -lt $t.Count) { $v = \"$v $($t[$i + 2])\" }",
-  "        return $v",
-  "      }",
-  "    }",
-  "  }",
-  "  return ''",
-  "}"
-].join("\n");
-const PS_SPEED = "# Which PC is this? Used to match the speed test before and after.\nfunction Get-PcId {\n  $sn = ''\n  try { $sn = \"$((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\".Trim() } catch {}\n  if ($sn) { return $sn }\n  return $env:COMPUTERNAME\n}\n# Speed test: start-up time, disk speed, CPU speed and start-up programs. Results are kept in\n# \"Speed tests.csv\" on the USB stick, so the next test on the same PC shows before and after.\nfunction Get-SpeedNow {\n  $drive = if ($env:SystemDrive) { $env:SystemDrive.TrimEnd(':') } else { 'C' }\n  $r = [ordered]@{ Boot = ''; Read = ''; Write = ''; Cpu = ''; Startup = '' }\n  try {\n    $ev = Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Diagnostics-Performance/Operational'; Id = 100 } -MaxEvents 1 -ErrorAction Stop\n    $ms = ([xml]$ev.ToXml()).Event.EventData.Data | Where-Object { $_.Name -eq 'BootTime' } | ForEach-Object { [double]$_.'#text' }\n    if ($ms) { $r.Boot = [math]::Round($ms / 1000, 1) }\n  } catch {}\n  $ws = Get-Command winsat.exe -ErrorAction SilentlyContinue\n  if ($ws) {\n    foreach ($k in 'Read', 'Write') {\n      try {\n        $o = & $ws.Source disk -seq ('-' + $k.ToLower()) -drive $drive 2>$null | Out-String\n        if ($o -match '([\\d.,]+)\\s*MB/s') { $r[$k] = [math]::Round([double]($matches[1] -replace ',', ''), 0) }\n      } catch {}\n    }\n  }\n  if (-not $r.Write) {\n    # No winsat (or no admin rights): time writing a 256 MB file straight to the disk.\n    $f = Join-Path ([IO.Path]::GetTempPath()) 'qf-speed.tmp'\n    try {\n      $buf = New-Object byte[] (4MB); (New-Object Random 7).NextBytes($buf)\n      $sw = [Diagnostics.Stopwatch]::StartNew()\n      $fs = New-Object IO.FileStream($f, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None, 4MB, [IO.FileOptions]::WriteThrough)\n      for ($i = 0; $i -lt 64; $i++) { $fs.Write($buf, 0, $buf.Length) }\n      $fs.Flush($true); $fs.Close(); $sw.Stop()\n      $r.Write = [math]::Round(256 / $sw.Elapsed.TotalSeconds, 0)\n    } catch {} finally { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue }\n  }\n  try {\n    $data = New-Object byte[] (32MB); (New-Object Random 3).NextBytes($data)\n    $sha = [Security.Cryptography.SHA256]::Create()\n    $null = $sha.ComputeHash($data)  # warm up\n    $sw = [Diagnostics.Stopwatch]::StartNew(); for ($i = 0; $i -lt 8; $i++) { $null = $sha.ComputeHash($data) }; $sw.Stop()\n    $r.Cpu = [math]::Round(256 / $sw.Elapsed.TotalSeconds, 0)\n  } catch {}\n  try { $r.Startup = @(Get-CimInstance Win32_StartupCommand -ErrorAction Stop).Count } catch {}\n  [pscustomobject]$r\n}\nfunction Invoke-SpeedTest([string]$dir) {\n  Write-Host 'Speed test (about 1 minute)...' -ForegroundColor Cyan\n  $now = Get-SpeedNow\n  $key = Get-PcId\n  $prev = $null; $f = $null\n  if ($dir) {\n    $dir = $dir.TrimEnd('\\')\n    if (-not ($env:SystemDrive -and $dir -like \"$($env:SystemDrive)*\")) { $f = Join-Path $dir 'Speed tests.csv' }\n  }\n  if ($f -and (Test-Path -LiteralPath $f)) { $prev = @(Import-Csv -LiteralPath $f | Where-Object { $_.Key -eq $key }) | Select-Object -Last 1 }\n  $rows = @(\n    @('Start-up time (s)', 'Boot', 'lower'), @('Disk read (MB/s)', 'Read', 'higher'), @('Disk write (MB/s)', 'Write', 'higher'),\n    @('CPU speed (MB/s)', 'Cpu', 'higher'), @('Start-up programs', 'Startup', 'lower'))\n  $out = @()\n  if ($prev) { $out += ('{0,-20} {1,18} {2,10}  {3}' -f 'Test', \"Before ($($prev.Date.Substring(0, 10)))\", 'Now', 'Change') }\n  else { $out += ('{0,-20} {1,10}' -f 'Test', 'Now') }\n  foreach ($x in $rows) {\n    $n = \"$($now.($x[1]))\"; if (-not $n) { $n = 'n/a' }\n    if ($prev) {\n      $b = \"$($prev.($x[1]))\"; if (-not $b) { $b = 'n/a' }; $ch = ''\n      if ($b -ne 'n/a' -and $n -ne 'n/a' -and [double]$b -gt 0) {\n        $pct = [math]::Round(([double]$n - [double]$b) / [double]$b * 100)\n        $better = if ($x[2] -eq 'lower') { $pct -lt 0 } else { $pct -gt 0 }\n        $ch = if ($pct -eq 0) { 'same' } elseif ($better) { \"$([math]::Abs($pct))% better\" } else { \"$([math]::Abs($pct))% worse\" }\n      }\n      $out += ('{0,-20} {1,18} {2,10}  {3}' -f $x[0], $b, $n, $ch)\n    } else { $out += ('{0,-20} {1,10}' -f $x[0], $n) }\n  }\n  if (-not $prev) { $out += 'First test of this PC. Run the speed test again after your work (and a restart) to show before and after.' }\n  if ($f) {\n    try {\n      [pscustomobject]@{ Date = (Get-Date).ToString('yyyy-MM-dd HH:mm'); Key = $key; PC = $env:COMPUTERNAME; Boot = $now.Boot; Read = $now.Read; Write = $now.Write; Cpu = $now.Cpu; Startup = $now.Startup } |\n        Export-Csv -LiteralPath $f -Append -NoTypeInformation -Encoding UTF8 -ErrorAction Stop\n    } catch {}\n  } else { $out += '(Not saved for before/after: run it from your USB stick.)' }\n  $out\n}";
-const PS_REMOVE = "# Remove unwanted programs: lists what is installed, marks likely junk with *, and removes the ones you pick.\n$junkRx = 'McAfee|Norton|WildTangent|Toolbar|Booking\\.com|ExpressVPN|Web Companion|Driver ?(Booster|Easy|Updater|Support)|PC ?(Cleaner|Optimizer|Accelerate|App Store)|Advanced SystemCare|Segurazo|Reimage|Restoro|Trial'\n$uninstKeys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'\nfunction Get-InstalledPrograms {\n  @(Get-ItemProperty $uninstKeys -ErrorAction SilentlyContinue |\n    Where-Object { $_.DisplayName -and $_.SystemComponent -ne 1 -and -not $_.ParentKeyName -and $_.DisplayName -notmatch '^(Microsoft Visual C\\+\\+|Microsoft \\.NET|Microsoft Windows Desktop Runtime|Microsoft Edge|Microsoft Update Health|Windows |Update for )' } |\n    Sort-Object DisplayName -Unique |\n    ForEach-Object { [pscustomobject]@{ Name = $_.DisplayName; Publisher = \"$($_.Publisher)\"; Key = $_.PSChildName; Msi = ($_.WindowsInstaller -eq 1); Quiet = $_.QuietUninstallString; Junk = ($_.DisplayName -match $junkRx) } } |\n    Sort-Object @{ Expression = { -not $_.Junk } }, Name)\n}\nfunction Remove-Program($p) {\n  if ($p.Msi -and $p.Key -match '^\\{[0-9A-Fa-f-]{36}\\}$') {\n    $pr = Start-Process msiexec.exe -ArgumentList \"/x $($p.Key) /qn /norestart\" -Wait -PassThru\n    if ($pr.ExitCode -in 0, 1605, 3010, 1641) { return }\n  }\n  if (Get-Command winget -ErrorAction SilentlyContinue) {\n    winget uninstall --name \"$($p.Name)\" --exact --silent --accept-source-agreements --disable-interactivity | Out-Null\n    if ($LASTEXITCODE -eq 0) { return }\n  }\n  if ($p.Quiet) { Start-Process cmd.exe -ArgumentList \"/c $($p.Quiet)\" -Wait | Out-Null }\n}\nfunction Invoke-RemovePrograms {\n  $out = @()\n  $progs = @(Get-InstalledPrograms)\n  if (-not $progs.Count) { return @('Remove programs: none found') }\n  Write-Host ''\n  Write-Host \"Installed programs ($($progs.Count)). * = probably unwanted (trials, toolbars, 'PC cleaners'):\" -ForegroundColor Cyan\n  for ($i = 0; $i -lt $progs.Count; $i++) { Write-Host ('{0,4}. {1} {2}  {3}' -f ($i + 1), $(if ($progs[$i].Junk) { '*' } else { ' ' }), $progs[$i].Name, $progs[$i].Publisher) }\n  $sug = @($progs | Where-Object { $_.Junk })\n  Write-Host ''\n  $a = Read-Host \"Type numbers to remove (for example 2,5), S for all * ($($sug.Count)), or press Enter to remove nothing\"\n  if ($a -match '^\\s*[sS]\\s*$') { $pick = $sug }\n  else { $pick = @($a -split '[,\\s]+' | Where-Object { $_ -match '^\\d+$' } | ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $progs.Count } | Select-Object -Unique | ForEach-Object { $progs[$_ - 1] }) }\n  if (-not $pick.Count) { return @('Remove programs: nothing picked') }\n  Write-Host ''\n  $pick | ForEach-Object { Write-Host \"  - $($_.Name)\" }\n  if ((Read-Host \"Remove these $($pick.Count) program(s)? Type Y to confirm\") -notmatch '^[yY]') { return @('Remove programs: cancelled') }\n  foreach ($p in $pick) { Write-Host \"Removing $($p.Name)...\" -ForegroundColor Cyan; Remove-Program $p }\n  $left = @(Get-InstalledPrograms | ForEach-Object { $_.Name })\n  $gone = @($pick | Where-Object { $left -notcontains $_.Name } | ForEach-Object { $_.Name })\n  $still = @($pick | Where-Object { $left -contains $_.Name } | ForEach-Object { $_.Name })\n  if ($gone.Count) { $out += \"Removed programs: $($gone -join ', ')\" }\n  if ($still.Count) {\n    $out += \"Still installed, remove by hand in Settings > Apps: $($still -join ', ')\"\n    if ($still -match 'McAfee') { $out += 'For McAfee, the McAfee Consumer Product Removal tool (MCPR) from mcafee.com removes it completely.' }\n  }\n  return $out\n}";
-const PS_MENU = "$ErrorActionPreference = 'Continue'\n$here = if ($env:AI_DIR) { $env:AI_DIR.TrimEnd('\\') } elseif ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }\n$PsExe = 'powershell.exe'\nfunction Test-Admin { try { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch { $false } }\n# Each job is a separate script, kept here as base64 so nothing in it can break this file.\nfunction Invoke-Job([string]$title, [string]$b64, [bool]$admin) {\n  $body = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64))\n  $f = Join-Path ([IO.Path]::GetTempPath()) ('qf-toolkit-' + [guid]::NewGuid().ToString('N').Substring(0, 8) + '.ps1')\n  $pre = '$env:AI_DIR = ' + \"'\" + ($here + '\\').Replace(\"'\", \"''\") + \"'\" + '; $env:AI_SELF = ''toolkit'''\n  Set-Content -LiteralPath $f -Value @($pre, $body) -Encoding UTF8\n  Write-Host ''\n  if ($admin -and -not (Test-Admin)) {\n    Write-Host \"$title needs administrator rights: click Yes. It opens in its own window; come back here when it is done.\" -ForegroundColor Cyan\n    try { Start-Process $PsExe -Verb RunAs -Wait -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"`\"$f`\"\") }\n    catch { Write-Host 'Cancelled (no administrator rights).' -ForegroundColor Yellow }\n  } else { & $PsExe -NoProfile -ExecutionPolicy Bypass -File $f }\n  Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue\n}\nwhile ($true) {\n  Write-Host ''\n  Write-Host ('=' * 56) -ForegroundColor DarkGray\n  Write-Host \"  $ShopTitle - toolkit    PC: $env:COMPUTERNAME\" -ForegroundColor Cyan\n  Write-Host ('=' * 56) -ForegroundColor DarkGray\n  for ($i = 0; $i -lt $Menu.Count; $i++) { Write-Host ('  {0}. {1}' -f ($i + 1), $Menu[$i].Title) }\n  Write-Host '  0. Close'\n  $c = Read-Host 'Type a number'\n  if ($null -eq $c) { break }\n  if ($c -eq '0' -or $c -match '^[qQ]') { break }\n  if ($c -notmatch '^\\d+$' -or [int]$c -lt 1 -or [int]$c -gt $Menu.Count) { continue }\n  $m = $Menu[[int]$c - 1]\n  if ($m.Kind -eq 'packs') {\n    Write-Host ''\n    for ($i = 0; $i -lt $Packs.Count; $i++) { Write-Host ('  {0}. {1}' -f ($i + 1), $Packs[$i].Title) }\n    $p = Read-Host 'Which apps? Type a number (Enter = back)'\n    if ($p -match '^\\d+$' -and [int]$p -ge 1 -and [int]$p -le $Packs.Count) { Invoke-Job $Packs[[int]$p - 1].Title $Packs[[int]$p - 1].B64 $true }\n  } elseif ($m.Kind -eq 'usb') {\n    $u = Join-Path $here 'Install-from-USB.ps1'\n    if (Test-Path -LiteralPath $u) { & $PsExe -NoProfile -ExecutionPolicy Bypass -File $u }\n    else { Write-Host 'No offline installers on this stick yet. Make them at the shop with Make-Offline-USB.cmd (page: Offline USB tab).' -ForegroundColor Yellow }\n  } else { Invoke-Job $m.Title $m.B64 $m.Admin }\n}";
-const PS_HEALTH = "# PC health for the report. Each check is separate so one failure does not stop the rest.\nfunction Get-PcHealth {\n  $L = @()\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $L += (\"Model    : $($cs.Manufacturer) $($cs.Model)\").TrimEnd(); $L += ('RAM      : {0:N0} GB' -f ($cs.TotalPhysicalMemory / 1GB)) } catch {}\n  try { $L += \"Serial   : $((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\" } catch {}\n  try { $L += \"CPU      : $(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Name.Trim())\" } catch {}\n  try {\n    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop\n    $rv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction SilentlyContinue\n    $L += \"Windows  : $($os.Caption) $($rv.DisplayVersion) (build $($os.BuildNumber))\"\n  } catch {}\n  try {\n    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'\" -ErrorAction Stop)[0]\n    $L += 'Activated: ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'NO - needs a look' })\n  } catch {}\n  try { foreach ($d in @(Get-PhysicalDisk -ErrorAction Stop)) { $L += ('Disk     : {0} ({1}, {2:N0} GB) health {3}' -f $d.FriendlyName, $d.MediaType, ($d.Size / 1GB), $d.HealthStatus) } } catch {}\n  try { foreach ($v in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction Stop)) { if ($v.Size) { $L += ('Drive {0}: {1:N0} GB free of {2:N0} GB' -f $v.DeviceID.TrimEnd(':'), ($v.FreeSpace / 1GB), ($v.Size / 1GB)) } } } catch {}\n  try {\n    $full = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop)[0].FullChargedCapacity\n    $des = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStaticData -ErrorAction Stop)[0].DesignedCapacity\n    if ($full -and $des) { $L += ('Battery  : {0:N0}% of its original capacity' -f (100 * $full / $des)) }\n  } catch {}\n  if (-not $L.Count) { $L += '(health details not available on this PC)' }\n  return $L\n}";
-const TUNE_PS = {"head": "# Update & tune-up - App Installer. Double-click Tune-Up.cmd (it asks for administrator rights).\n# Checks the PC, does the jobs you ticked, then saves a report on the Desktop.\n$ErrorActionPreference = 'Continue'\n$log = @(); $upd = @(); $trial = @(); $drv = @()\nWrite-Host 'Checking this PC...' -ForegroundColor Cyan\n$health = @(Get-PcHealth)", "restore": "Write-Host 'Creating a restore point...' -ForegroundColor Cyan\ntry {\n  Enable-ComputerRestore -Drive \"$env:SystemDrive\\\" -ErrorAction Stop\n  New-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SystemRestore' -Name SystemRestorePointCreationFrequency -Value 0 -PropertyType DWord -Force -ErrorAction SilentlyContinue | Out-Null\n  Checkpoint-Computer -Description 'Before tune-up' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop\n  $log += 'Restore point created (Before tune-up)'\n} catch { $log += \"Restore point NOT created: $(($_.Exception.Message -split \"`r?`n\")[0])\" }", "junk": "Write-Host 'Removing junk apps...' -ForegroundColor Cyan\n$junkNames = @('king.com.*', '*CandyCrush*', '*Disney*', '*TikTok*', '*Facebook*', '*Instagram*', '*Twitter*', 'Amazon.com.Amazon', '*PrimeVideo*', 'Microsoft.Getstarted', 'Microsoft.WindowsFeedbackHub', 'Microsoft.BingNews')\n$gone = @()\nforeach ($n in $junkNames) {\n  foreach ($p in @(Get-AppxPackage -AllUsers -Name $n -ErrorAction SilentlyContinue)) {\n    try { Remove-AppxPackage -Package $p.PackageFullName -AllUsers -ErrorAction Stop; $gone += $p.Name }\n    catch { try { Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop; $gone += $p.Name } catch {} }\n  }\n  try {\n    foreach ($q in @(Get-AppxProvisionedPackage -Online -ErrorAction Stop | Where-Object { $_.DisplayName -like $n })) {\n      Remove-AppxProvisionedPackage -Online -PackageName $q.PackageName -ErrorAction SilentlyContinue | Out-Null; $gone += $q.DisplayName\n    }\n  } catch {}\n}\n$gone = @($gone | Sort-Object -Unique)\n$log += $(if ($gone.Count) { \"Removed junk apps: $($gone -join ', ')\" } else { 'Junk apps: none found' })", "ext": "try { Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' -Name HideFileExt -Value 0 -ErrorAction Stop; $log += 'File extensions are now shown (.pdf, .exe, ...)' }\ncatch { $log += 'Could not change the file extensions setting' }", "power": "powercfg /setactive SCHEME_MIN 2>$null\n$log += $(if ($LASTEXITCODE -eq 0) { 'Power plan set to High performance' } else { 'Could not set the High performance power plan' })", "update": "if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { $log += 'App updates skipped: winget is missing (install \"App Installer\" from the Microsoft Store)' }\nelse {\n  Write-Host 'Checking for app updates...' -ForegroundColor Cyan\n  $before = @(Get-Upgrades)\n  if ($before.Count) {\n    Write-Host \"Updating $($before.Count) app(s)...\" -ForegroundColor Cyan\n    winget upgrade --all --silent --accept-source-agreements --accept-package-agreements --disable-interactivity\n    $after = @(Get-Upgrades)\n    foreach ($b in $before) {\n      $still = @($after | Where-Object { $_.Id -eq $b.Id }).Count\n      $upd += [pscustomobject]@{ Name = $b.Name; Before = $b.Version; After = $(if ($still) { $b.Version } else { $b.Available }); Result = $(if ($still) { 'Not updated (update by hand)' } else { 'Updated' }) }\n    }\n    $log += \"Apps updated: $(@($upd | Where-Object { $_.Result -eq 'Updated' }).Count) of $($before.Count)\"\n  } else { $log += 'Apps: all already up to date' }\n}", "trial": "$keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'\n$trial = @(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match 'McAfee|Norton|WildTangent|ExpressVPN|Booking\\.com|Trial' } | ForEach-Object { $_.DisplayName } | Sort-Object -Unique)\n$log += $(if ($trial.Count) { \"Trial or extra software found: $($trial.Count) (listed below, remove by hand if not wanted)\" } else { 'Trial software: none found' })", "wu": "try { Start-Process 'ms-settings:windowsupdate-action'; $log += 'Windows Update opened and a check started (finish it in Settings)' } catch { $log += 'Could not open Windows Update' }", "upgrades_fn": "# Reads the table that 'winget upgrade' prints: Name, Id, Version, Available, Source.\nfunction Get-Upgrades {\n  $out = winget upgrade --accept-source-agreements --disable-interactivity 2>$null | Out-String\n  $rows = @()\n  foreach ($line in ($out -split \"`r?`n\")) {\n    $t = @($line.Trim() -split '\\s+')\n    if ($t.Count -ge 5 -and $t[-1] -in 'winget', 'msstore') {\n      $id = $t[-4]; $ver = $t[-3]; $nameEnd = $t.Count - 5\n      if ($id -in '<', '>' -and $t.Count -ge 6) { $ver = \"$id $ver\"; $id = $t[-5]; $nameEnd = $t.Count - 6 }\n      $rows += [pscustomobject]@{ Name = ($t[0..([Math]::Max(0, $nameEnd))] -join ' '); Id = $id; Version = $ver; Available = $t[-2] }\n    }\n  }\n  return $rows\n}", "report": "$lines += @('', 'JOBS DONE') + @($log | ForEach-Object { \"- $_\" })\nif ($upd.Count) { $lines += @('', ('{0,-30} {1,-16} {2,-16} {3}' -f 'App', 'Before', 'After', 'Result'), ('-' * 76)) + @($upd | ForEach-Object { '{0,-30} {1,-16} {2,-16} {3}' -f $_.Name, $_.Before, $_.After, $_.Result }) }\nif ($drv.Count) { $lines += @('', 'DEVICES WITH DRIVER PROBLEMS (fix in Device Manager or with the brand driver tool)') + @($drv | ForEach-Object { \"- $_\" }) }\nif ($trial.Count) { $lines += @('', 'TRIAL OR EXTRA SOFTWARE (remove by hand if the customer does not want it)') + @($trial | ForEach-Object { \"- $_\" }) }\n$desk = [Environment]::GetFolderPath('Desktop')\n$report = Join-Path $desk \"Tune-up report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\ntry { Set-Content -LiteralPath $report -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $report -Leaf)\" -ForegroundColor Cyan }\ncatch { Write-Host 'Could not save the report.' -ForegroundColor Yellow }\nWrite-Host ''; $log | ForEach-Object { Write-Host \"  $_\" }\nif ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }", "drivers": "Write-Host 'Checking drivers...' -ForegroundColor Cyan\n$maker = ''; $cpu = ''\ntry { $maker = \"$((Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).Manufacturer)\" } catch {}\ntry { $cpu = \"$(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Manufacturer)\" } catch {}\n$tool = $null\nif ($maker -match 'Dell') { $tool = @('Dell.CommandUpdate.Universal', 'Dell Command | Update') }\nelseif ($maker -match 'Lenovo') { $tool = @('Lenovo.SystemUpdate', 'Lenovo System Update') }\nelseif ($maker -match 'HP|Hewlett') { $tool = @('HP.SupportAssistant', 'HP Support Assistant') }\nelseif ($maker -match 'Micro-Star|MSI') { $tool = @('MSI.MSICenter', 'MSI Center') }\nelseif ($cpu -match 'Intel') { $tool = @('Intel.IntelDriverAndSupportAssistant', 'Intel Driver & Support Assistant') }\nif ($tool -and (Get-Command winget -ErrorAction SilentlyContinue)) {\n  Write-Host \"Installing $($tool[1]) (official driver tool for this PC)...\" -ForegroundColor Cyan\n  winget install -e --id $tool[0] --silent --accept-source-agreements --accept-package-agreements --disable-interactivity\n  $c = $LASTEXITCODE\n  if ($c -eq 0 -or $c -eq -1978335189 -or $c -eq -1978335135) { $log += \"Driver tool ready: $($tool[1]) - open it to install the latest drivers\" }\n  else { $log += \"Driver tool NOT installed: $($tool[1]) (code $c)\" }\n} elseif (-not $tool) { $log += \"Driver tool: none for '$maker', use Windows Update > Advanced options > Optional updates\" }\n$codes = @{ 1 = 'not set up'; 3 = 'driver damaged'; 10 = 'cannot start'; 12 = 'resource conflict'; 18 = 'needs reinstall'; 22 = 'disabled'; 28 = 'no driver installed'; 31 = 'not working'; 43 = 'stopped (reported a problem)' }\ntry {\n  $drv = @(Get-CimInstance Win32_PnPEntity -ErrorAction Stop | Where-Object { $_.ConfigManagerErrorCode -and $_.ConfigManagerErrorCode -ne 0 } | ForEach-Object {\n    $why = if ($codes.ContainsKey([int]$_.ConfigManagerErrorCode)) { $codes[[int]$_.ConfigManagerErrorCode] } else { \"error $($_.ConfigManagerErrorCode)\" }\n    $nm = if ($_.Name) { $_.Name } else { 'Unknown device' }\n    \"$nm - $why ($(($_.DeviceID -split '\\\\')[0..1] -join '\\'))\"\n  })\n  $log += $(if ($drv.Count) { \"Devices with driver problems: $($drv.Count) (listed below)\" } else { 'Drivers: no device problems found' })\n} catch { $log += 'Drivers: could not check devices' }"};
-function psReport(shop){
-  return [
-    "# Customer report: a plain text receipt on the Desktop.",
-    "Write-Host ''; Write-Host 'Checking installed versions for the report...' -ForegroundColor DarkGray",
-    "$now = Get-Date",
-    `$lines = ${psArr(shopHeader("App install report"))} + @(('=' * 60), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), 'Source  : internet', '', 'PC HEALTH') + @(Get-PcHealth) + @('', ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))`,
-    "foreach ($r in $results) { $lines += ('{0,-30} {1,-16} {2}' -f $r.Name, (Get-AppVersion $r.Id), $r.Status) }",
-    "$okCount = @($results | Where-Object { $_.Status -notlike 'Not installed*' }).Count",
-    "$lines += @('', \"$okCount of $($results.Count) apps are installed.\")",
-    "$desk = [Environment]::GetFolderPath('Desktop')",
-    "$report = Join-Path $desk \"Install report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"",
-    "try { Set-Content -LiteralPath $report -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host \"Report saved on the Desktop: $(Split-Path $report -Leaf)\" -ForegroundColor Cyan }",
-    "catch { Write-Host 'Could not save the report.' -ForegroundColor Yellow }"
-  ].join("\n");
-}
-
-function command(){
-  const list = selectedAvail();
-  if (!list.length) return "";
-  return os === "win" ? wingetCmd(list) : brewCmd(list);
-}
 const BREW_INSTALL = '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"';
-function script(listArg){
-  const list = listArg || selectedAvail();
-  if (os === "win") {
-    return [
-      "# App Installer - Windows. Double-click Install-Apps.cmd, or paste this into PowerShell.",
-      "# Installs each app (winget, Microsoft Store or Chocolatey), then saves a report on the Desktop.",
-      "# Generated " + new Date().toISOString().slice(0,10),
-      "if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {",
-      "  Write-Host 'winget is missing. Install \"App Installer\" from the Microsoft Store, then run this again.' -ForegroundColor Yellow",
-      "  Start-Process 'ms-windows-store://pdp/?productid=9NBLGGH4NNS1'",
-      "  exit 1",
-      "}",
-      "$apps = @(",
-      once(list, "win").map(a => { const [id, ...extra] = a.win.split(" ");
-        return `  @{ Name = '${a.name.replace(/'/g,"''")}'; Id = '${id}'; Extra = @(${extra.map(x => `'${x}'`).join(", ")}) }`; }).join(",\n"),
-      ")",
-      ...(list.some(isChoco) ? [PS_CHOCO] : []),
-      "$failed = @(); $results = @()",
-      "foreach ($a in $apps) {",
-      "  Write-Host \"Installing $($a.Name)...\" -ForegroundColor Cyan",
-      "  $extra = $a.Extra",
-      ...(list.some(isChoco) ? ["  if ($a.Id -like 'choco:*') { $code = Install-ChocoApp $a.Id.Substring(6) } else {"] : ["  if ($true) {"]),
-      "    winget install -e --id $a.Id @extra --accept-source-agreements --accept-package-agreements | Out-Host",
-      "    $code = $LASTEXITCODE",
-      "  }",
-      "  # -1978335189 / -1978335135 = already installed, nothing to do",
-      "  if ($code -eq 0) { $st = 'Installed' } elseif ($code -eq -1978335189 -or $code -eq -1978335135) { $st = 'Already installed' } else { $st = \"Not installed (code $code)\"; $failed += $a.Name }",
-      "  $results += [pscustomobject]@{ Name = $a.Name; Id = $a.Id; Status = $st }",
-      "}",
-      "if ($failed.Count) { Write-Host \"Did not install: $($failed -join ', ')\" -ForegroundColor Yellow } else { Write-Host 'All done.' -ForegroundColor Green }",
-      PS_VERSION_FN,
-      PS_HEALTH,
-      psReport(shopName()),
-      "if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }"
-    ].join("\n");
-  }
-  const {casks, formulae, mas, dl} = brewParts(list);
-  return [
-    "#!/bin/bash",
-    "# App Installer - Mac (run in Terminal: bash install-apps.sh)",
-    "# Generated " + new Date().toISOString().slice(0,10),
-    "set -u",
-    "if ! command -v brew >/dev/null 2>&1; then",
-    "  echo 'Installing Homebrew...'",
-    "  " + BREW_INSTALL,
-    "  if [ -x /opt/homebrew/bin/brew ]; then eval \"$(/opt/homebrew/bin/brew shellenv)\"; else eval \"$(/usr/local/bin/brew shellenv)\"; fi",
-    "fi",
-    "failed=(); extra=()",
-    `for f in ${formulae.join(" ")}; do echo "Installing $f..."; brew install "$f" || failed+=("$f"); done`,
-    `for c in ${casks.join(" ")}; do echo "Installing $c..."; brew install --cask "$c" || failed+=("$c"); done`,
-    ...(mas.length ? [SH_MAS, ...mas.map(a => `get_mas ${a.brew.slice(4)} ${shq(a.name)}`)] : []),
-    ...(dl.length ? [SH_DL, ...dl.map(a => { const d = MAC_DL[a.brew.slice(3)]; return `get_dl ${shq(a.name)} ${shq(d.src)} ${shq(d.arm || "")} ${shq(d.x64 || d.arm || "")}`; })] : []),
-    'if [ ${#failed[@]} -gt 0 ]; then echo "Did not install: ${failed[*]}"; else echo "All done."; fi',
-    "# Customer report: a plain text receipt on the Desktop.",
-    'report="$HOME/Desktop/Install report $(scutil --get ComputerName 2>/dev/null || hostname) $(date +%Y-%m-%d\\ %H%M).txt"',
-    "{",
-    ...shopHeader("App install report").map(l => "  echo " + shq(l)),
-    "  echo '============================================================'",
-    '  echo "Computer: $(scutil --get ComputerName 2>/dev/null || hostname)"',
-    '  echo "System  : macOS $(sw_vers -productVersion)"',
-    '  echo "Date    : $(date \'+%Y-%m-%d %H:%M\')"',
-    "  echo",
-    "  printf '%-30s %-16s %s\\n' App Version Result",
-    "  echo '------------------------------------------------------------'",
-    `  for f in ${formulae.join(" ")}; do v=$(brew list --versions "$f" 2>/dev/null | awk '{print $NF}'); if [ -n "$v" ]; then r=Installed; else r='Not installed'; fi; printf '%-30s %-16s %s\\n' "$f" "$v" "$r"; done`,
-    `  for c in ${casks.join(" ")}; do v=$(brew list --cask --versions "$c" 2>/dev/null | awk '{print $NF}'); if [ -n "$v" ]; then r=Installed; else r='Not installed'; fi; printf '%-30s %-16s %s\\n' "$c" "$v" "$r"; done`,
-    ...(mas.length || dl.length ? ['  for x in "${extra[@]}"; do printf \'%-30s %-16s %s\\n\' "${x%%|*}" "" "${x#*|}"; done'] : []),
-    '} > "$report" && echo "Report saved on the Desktop: $(basename "$report")"'
-  ].join("\n");
+/* One app at a time, so one that fails does not stop the rest. Sets up Homebrew first if the Mac has none. */
+function brewCmd(list){
+  const {casks, formulae, mas, dl} = brewParts(list), out = [];
+  if (casks.length || formulae.length || mas.length) out.push(`command -v brew >/dev/null || { ${BREW_INSTALL}; eval "$(if [ -x /opt/homebrew/bin/brew ]; then /opt/homebrew/bin/brew shellenv; else /usr/local/bin/brew shellenv; fi)"; }`);
+  if (formulae.length) out.push(`for f in ${formulae.join(" ")}; do brew install $f; done`);
+  if (casks.length) out.push(`for c in ${casks.join(" ")}; do brew install --cask $c; done`);
+  if (mas.length) out.push(`brew install mas; for m in ${mas.map(a => a.brew.slice(4)).join(" ")}; do mas get $m; done`);
+  if (dl.length) out.push("bash -c " + shq(["failed=(); extra=()" + SH_DL, ...dl.map(a => { const d = MAC_DL[a.brew.slice(3)]; return `get_dl ${shq(a.name)} ${shq(d.src)} ${shq(d.arm || "")} ${shq(d.x64 || d.arm || "")}`; })].join("\n")));
+  return out.join("; ");
 }
-/* Mac App Store apps, through the mas tool. Needs the customer signed in to the App Store. */
-const SH_MAS = String.raw`
-command -v mas >/dev/null 2>&1 || brew install mas
-get_mas() {  # id, name
-  echo "Installing $2 from the App Store..."
-  if mas list 2>/dev/null | grep -qE "^ *$1 "; then extra+=("$2|Already installed")
-  elif mas get "$1"; then extra+=("$2|Installed")
-  else echo "$2 did not install. Open the App Store, sign in, then run this again."; failed+=("$2"); extra+=("$2|Not installed (App Store sign-in?)"); fi
-}`;
 /* Installers from the maker's own page. macOS checks each one first; anything Apple has not approved is refused. */
 const SH_DL = String.raw`
 get_dl() {  # name, source (gh:owner/repo or https://...), file pattern on Apple silicon, on Intel
@@ -1737,480 +1449,47 @@ get_dl() {  # name, source (gh:owner/repo or https://...), file pattern on Apple
   extra+=("$name|$r")
 }`;
 function shq(t){ return "'" + String(t).replace(/'/g, "'\\''") + "'"; }
-function niniteUrl(){
-  const list = selectedAvail().filter(a => a.ninite);
-  return list.length ? "https://ninite.com/" + list.map(a => a.ninite).join("-") + "/ninite.exe" : "";
-}
-
-const panel = document.getElementById("panel"), dlg = document.getElementById("install");
-function el(tag, props = {}, text){ const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; }
-function codeBox(text, label = "Show the script"){ const d = el("details"); d.append(el("summary", {}, label), el("pre", {}, text)); return d; }
-const JOBS = {
-  tune: ["Update & tune-up", "Update apps, clean up and check the health of a customer's PC."],
-  backup: ["Backup & restore", "Save a customer's files, bookmarks, Wi-Fi and keys before you reinstall Windows, then put them back."],
-  fresh: ["Fresh Windows setup", "Set up a newly installed Windows the way customers like it."],
-  toolkit: ["USB toolkit", "Every job in one file with a menu, for your USB stick."]
+const command = list => os === "win" ? wingetCmd(list) : brewCmd(list);
+const STEPS = {
+  win: ["Right-click Start", "Click Terminal (Admin) or PowerShell (Admin)", "Paste, then press Enter"],
+  mac: ["Open Terminal", "Paste, then press Enter", "Type the Mac password if it asks"]
 };
-function openPanel(which){ job = which; renderInstall(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
-function renderInstall(){
-  const boxes = () => [...panel.querySelectorAll("input")], at = boxes().indexOf(document.activeElement);  // keep the keyboard where it was
-  const list = selectedAvail(), other = selected().filter(a => !avail(a)), sys = os === "win" ? "Windows" : "Mac";
-  if (os === "mac" && (tab === "usb" || tab === "ninite")) tab = "script";
-  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-  document.getElementById("tabs").hidden = !!job || !list.length;
-  document.getElementById("instH").textContent = job ? JOBS[job][0] : list.length === 1 ? `Install ${list[0].name}` : `Install ${list.length} apps`;
-  document.getElementById("instSub").textContent = job ? JOBS[job][1] : list.length ? `For ${sys}: ` + list.slice(0, 12).map(a => a.name).join(", ") + (list.length > 12 ? ` and ${list.length - 12} more.` : ".") : "Pick some apps first.";
-  panel.textContent = "";
-  if (job) ({tune: renderTune, backup: renderBackup, fresh: renderFresh, toolkit: renderToolkit})[job]();
-  else {
-    if (list.length) renderAuto(list, sys);
-    if (other.length) panel.append(el("p", {className:"note"}, `Also picked, but only for ${os === "win" ? "Mac" : "Windows"}: ` + other.map(a => a.name).join(", ")));
-  }
-  if (at >= 0 && boxes()[at]) boxes()[at].focus();
+let stepsFor = "";
+function renderCommand(picked){
+  document.getElementById("cmd").textContent = command(picked);
+  const mas = os === "mac" ? picked.filter(isMas) : [], note = document.getElementById("storeNote");
+  note.hidden = !mas.length; note.textContent = mas.length ? "Sign in to the App Store first, for " + mas.map(a => a.name).join(", ") + "." : "";
+  if (stepsFor !== os) { const ol = document.getElementById("steps"); ol.textContent = ""; STEPS[os].forEach(t => ol.append(el("li", {}, t))); stepsFor = os; }
 }
-
-/* ---------- offline USB pack (Windows) ---------- */
-const INSTALL_PS1 = "# Install-from-USB.ps1\n# Installs the apps saved in the \"Installers\" folder next to this file.\n# No internet needed. Made by App Installer.\n#   Double-click Install-from-USB.cmd, or run:  powershell -ExecutionPolicy Bypass -File Install-from-USB.ps1\n#   -All      install everything without asking\n#   -DryRun   only show what would be installed\n#   -NoPause  do not wait for Enter at the end\n#   -Shop     name printed at the top of the customer report (or put it in shop.txt)\n# After installing it saves a report (shop details, PC health, apps and versions) on\n# the Desktop and in the Reports folder on the stick. The report header comes from\n# shop.txt next to this file: shop name on the first line, then phone, address, website.\nparam([switch]$All, [switch]$DryRun, [switch]$NoPause, [string]$Shop = 'App Installer')\n\n$ErrorActionPreference = 'Continue'\n$root = Join-Path $PSScriptRoot 'Installers'\n\nfunction Stop-Here($code) {\n  if (-not $NoPause) { Read-Host 'Press Enter to close' | Out-Null }\n  exit $code\n}\n\n# Installers need administrator rights: ask once, then run again as administrator.\nif (-not $DryRun) {\n  $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()\n  if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {\n    $argsList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', \"`\"$PSCommandPath`\"\")\n    if ($All) { $argsList += '-All' }\n    if ($NoPause) { $argsList += '-NoPause' }\n    $argsList += @('-Shop', \"`\"$Shop`\"\")\n    try { Start-Process powershell.exe -Verb RunAs -ArgumentList $argsList | Out-Null }\n    catch { Write-Host 'Administrator rights are needed to install apps.' -ForegroundColor Yellow; Stop-Here 1 }\n    exit 0\n  }\n}\n\nif (-not (Test-Path -LiteralPath $root)) {\n  Write-Host \"No 'Installers' folder next to this script. Run Make-Offline-USB.ps1 first on a PC with internet.\" -ForegroundColor Yellow\n  Stop-Here 1\n}\n\n# Read the few fields we need from the .yaml file that winget saved next to each installer.\nfunction Read-Manifest([string]$path) {\n  $t = Get-Content -LiteralPath $path -Raw\n  $get = {\n    param($key)\n    if ($t -match \"(?m)^[ \\t]*-?[ \\t]*$key[ \\t]*:[ \\t]*(.+?)[ \\t]*$\") {\n      $v = $matches[1].Trim()\n      if ($v.Length -ge 2 -and (($v[0] -eq \"'\" -and $v[-1] -eq \"'\") -or ($v[0] -eq '\"' -and $v[-1] -eq '\"'))) { $v = $v.Substring(1, $v.Length - 2) }\n      return $v\n    }\n    return $null\n  }\n  [pscustomobject]@{\n    Name    = (& $get 'PackageName')\n    Version = (& $get 'PackageVersion')\n    Type    = \"$(& $get 'InstallerType')\".ToLower()\n    Silent  = (& $get 'Silent')\n    Custom  = (& $get 'Custom')\n  }\n}\n\n# PC health for the report. Each check is separate so one failure does not stop the rest.\nfunction Get-PcHealth {\n  $L = @()\n  try { $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction Stop; $L += (\"Model    : $($cs.Manufacturer) $($cs.Model)\").TrimEnd(); $L += ('RAM      : {0:N0} GB' -f ($cs.TotalPhysicalMemory / 1GB)) } catch {}\n  try { $L += \"Serial   : $((Get-CimInstance Win32_BIOS -ErrorAction Stop).SerialNumber)\" } catch {}\n  try { $L += \"CPU      : $(@(Get-CimInstance Win32_Processor -ErrorAction Stop)[0].Name.Trim())\" } catch {}\n  try {\n    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction Stop\n    $rv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction SilentlyContinue\n    $L += \"Windows  : $($os.Caption) $($rv.DisplayVersion) (build $($os.BuildNumber))\"\n  } catch {}\n  try {\n    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'\" -ErrorAction Stop)[0]\n    $L += 'Activated: ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'NO - needs a look' })\n  } catch {}\n  try { foreach ($d in @(Get-PhysicalDisk -ErrorAction Stop)) { $L += ('Disk     : {0} ({1}, {2:N0} GB) health {3}' -f $d.FriendlyName, $d.MediaType, ($d.Size / 1GB), $d.HealthStatus) } } catch {}\n  try { foreach ($v in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction Stop)) { if ($v.Size) { $L += ('Drive {0}: {1:N0} GB free of {2:N0} GB' -f $v.DeviceID.TrimEnd(':'), ($v.FreeSpace / 1GB), ($v.Size / 1GB)) } } } catch {}\n  try {\n    $full = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryFullChargedCapacity -ErrorAction Stop)[0].FullChargedCapacity\n    $des = @(Get-CimInstance -Namespace root\\wmi -ClassName BatteryStaticData -ErrorAction Stop)[0].DesignedCapacity\n    if ($full -and $des) { $L += ('Battery  : {0:N0}% of its original capacity' -f (100 * $full / $des)) }\n  } catch {}\n  if (-not $L.Count) { $L += '(health details not available on this PC)' }\n  return $L\n}\n\n# Same silent switches winget uses when an app's file does not list its own.\n$defaultSwitches = @{\n  msi      = '/quiet /norestart'\n  wix      = '/quiet /norestart'\n  burn     = '/quiet /norestart'\n  nullsoft = '/S'\n  inno     = '/SP- /VERYSILENT /SUPPRESSMSGBOXES /NORESTART'\n}\n\nfunction Install-One($yaml) {\n  $m = Read-Manifest $yaml.FullName\n  $stem = [IO.Path]::GetFileNameWithoutExtension($yaml.Name)\n  $file = @(Get-ChildItem -LiteralPath $yaml.DirectoryName -File |\n    Where-Object { $_.Extension -ne '.yaml' -and [IO.Path]::GetFileNameWithoutExtension($_.Name) -eq $stem })[0]\n  if (-not $file) { return 'installer file is missing' }\n\n  $sw = if ($m.Silent) { $m.Silent } else { $defaultSwitches[$m.Type] }\n  if ($m.Custom) { $sw = (\"$sw \" + $m.Custom).Trim() }\n\n  if ($m.Type -notin 'msi', 'wix', 'msix', 'appx', 'exe', 'burn', 'nullsoft', 'inno') { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  if ($m.Type -in 'exe', 'burn', 'nullsoft', 'inno' -and -not $sw) { return 'no silent setting known, run it by hand' }\n  if ($DryRun) { return \"would run [$($m.Type)] $($file.Name) $sw\".Trim() }\n  Unblock-File -LiteralPath $file.FullName -ErrorAction SilentlyContinue\n\n  $p = $null\n  switch ($m.Type) {\n    { $_ -in 'msi', 'wix' } {\n      $p = Start-Process msiexec.exe -ArgumentList \"/i `\"$($file.FullName)`\" $sw\" -Wait -PassThru\n    }\n    { $_ -in 'msix', 'appx' } {\n      try { Add-AppxPackage -Path $file.FullName -ErrorAction Stop; return 'ok' }\n      catch { return \"error: $($_.Exception.Message)\" }\n    }\n    { $_ -in 'exe', 'burn', 'nullsoft', 'inno' } {\n      if (-not $sw) { return 'no silent setting known, run it by hand' }\n      $p = Start-Process -FilePath $file.FullName -ArgumentList $sw -Wait -PassThru\n    }\n    default { return \"type '$($m.Type)' cannot be installed offline, run it by hand\" }\n  }\n  if ($p.ExitCode -in 0, 3010, 1641) { return 'ok' }\n  return \"exit code $($p.ExitCode)\"\n}\n\n$apps = @(Get-ChildItem -LiteralPath $root -Directory | Sort-Object Name)\nif (-not $apps.Count) { Write-Host 'The Installers folder is empty.' -ForegroundColor Yellow; Stop-Here 1 }\n\nWrite-Host ''\nWrite-Host \"Apps on this USB stick ($($apps.Count)):\" -ForegroundColor Cyan\nfor ($i = 0; $i -lt $apps.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $apps[$i].Name) }\nWrite-Host ''\n\n$answer = ''\nif (-not $All) { $answer = Read-Host 'Press Enter to install all of them, or type numbers to pick some (for example 1,3,5)' }\nif ([string]::IsNullOrWhiteSpace($answer)) { $pick = $apps }\nelse {\n  $pick = @($answer -split '[,\\s]+' | Where-Object { $_ -match '^\\d+$' } |\n    ForEach-Object { [int]$_ } | Where-Object { $_ -ge 1 -and $_ -le $apps.Count } |\n    Select-Object -Unique | ForEach-Object { $apps[$_ - 1] })\n  if (-not $pick.Count) { Write-Host 'No valid numbers, nothing to install.' -ForegroundColor Yellow; Stop-Here 1 }\n}\n\n$done = @{}\n$results = @()\nforeach ($app in $pick) {\n  Write-Host ''\n  Write-Host \"== $($app.Name)\" -ForegroundColor Cyan\n  # Helper packages (for example VC++ runtimes) first, each only once.\n  $depDir = Join-Path $app.FullName 'Dependencies'\n  $deps = @()\n  if (Test-Path -LiteralPath $depDir) { $deps = @(Get-ChildItem -LiteralPath $depDir -Filter *.yaml -File -Recurse) }\n  foreach ($d in $deps) {\n    if ($done.ContainsKey($d.Name)) { continue }\n    $done[$d.Name] = $true\n    $r = Install-One $d\n    Write-Host \"   needed first: $($d.BaseName) -> $r\"\n  }\n  $mains = @(Get-ChildItem -LiteralPath $app.FullName -Filter *.yaml -File)\n  if (-not $mains.Count) { $results += [pscustomobject]@{ App = $app.Name; Version = ''; Result = 'nothing downloaded for this app' }; continue }\n  foreach ($y in $mains) {\n    Write-Host \"   installing $($y.BaseName)...\"\n    $r = Install-One $y\n    Write-Host \"   -> $r\"\n    $results += [pscustomobject]@{ App = $app.Name; Version = \"$((Read-Manifest $y.FullName).Version)\"; Result = $r }\n  }\n}\n\nWrite-Host ''\n$results | Format-Table -AutoSize | Out-String | Write-Host\n$bad = @($results | Where-Object { $_.Result -ne 'ok' -and $_.Result -notlike 'would run*' })\nif ($bad.Count) { Write-Host \"$($bad.Count) app(s) need a look (see the list above).\" -ForegroundColor Yellow }\nelse { Write-Host 'All done.' -ForegroundColor Green }\n\n# Customer report: a plain text receipt on the Desktop and on the stick.\nif (-not $DryRun -and $results.Count) {\n  $now = Get-Date\n  $okCount = @($results | Where-Object { $_.Result -eq 'ok' }).Count\n  $shopLines = @($Shop)\n  $shopFile = Join-Path $PSScriptRoot 'shop.txt'\n  if (Test-Path -LiteralPath $shopFile) { $t = @(Get-Content -LiteralPath $shopFile -ErrorAction SilentlyContinue | Where-Object { $_.Trim() }); if ($t.Count) { $shopLines = $t } }\n  $lines = @(\"$($shopLines[0]) - App install report\") + @($shopLines | Select-Object -Skip 1) + @(('=' * 60),\n    \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), \"Source  : offline USB stick\", '', 'PC HEALTH') + @(Get-PcHealth) + @('',\n    ('{0,-30} {1,-16} {2}' -f 'App', 'Version', 'Result'), ('-' * 60))\n  foreach ($x in $results) {\n    $res = if ($x.Result -eq 'ok') { 'Installed' } else { \"Not installed: $($x.Result)\" }\n    $lines += ('{0,-30} {1,-16} {2}' -f $x.App, $x.Version, $res)\n  }\n  $lines += @('', \"$okCount of $($results.Count) installed.\")\n  $name = \"Install report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\n  $saved = @()\n  $desk = [Environment]::GetFolderPath('Desktop')\n  if ($desk) { try { $f = Join-Path $desk $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {} }\n  try { $rd = Join-Path $PSScriptRoot 'Reports'; New-Item -ItemType Directory -Force -Path $rd -ErrorAction Stop | Out-Null; $f = Join-Path $rd $name; Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; $saved += $f } catch {}\n  if ($saved.Count) { Write-Host ''; Write-Host 'Report saved:' -ForegroundColor Cyan; $saved | ForEach-Object { Write-Host \"  $_\" } }\n  else { Write-Host 'Could not save the report.' -ForegroundColor Yellow }\n}\nStop-Here ([int]($bad.Count -gt 0))\n";
-const isStoreId = a => /^[0-9A-Z]{12,14}$/.test((a.win || "").split(" ")[0]);
-const usbReady = a => !!a.win && !isStoreId(a) && !isChoco(a);
-const psq = t => "'" + String(t).replace(/'/g, "''") + "'";
-function usbScript(list){
-  const apps = once(list.filter(usbReady), "win");
-  return [
-    "# Make-Offline-USB - App Installer (double-click Make-Offline-USB.cmd)",
-    "# Run this on a Windows PC WITH internet, from the USB stick.",
-    "# It saves the official installer of each app below into the 'Installers' folder on the stick,",
-    "# then writes Install-from-USB.cmd, which installs them on a customer's PC with no internet.",
-    "#   -Refresh       download again even if an app is already on the stick (to get newer versions)",
-    "#   -Arch x86      save 32-bit installers instead of 64-bit",
-    "# Generated " + new Date().toLocaleDateString("en-CA"),
-    "param([switch]$Refresh, [ValidateSet('x64','x86','arm64')][string]$Arch = 'x64')",
-    "$ErrorActionPreference = 'Continue'",
-    "if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {",
-    "  Write-Host 'winget is missing. Install \"App Installer\" from the Microsoft Store, then run this again.' -ForegroundColor Yellow",
-    "  Start-Process 'ms-windows-store://pdp/?productid=9NBLGGH4NNS1'",
-    "  Read-Host 'Press Enter to close' | Out-Null; exit 1",
-    "}",
-    "$wv = ((winget --version) -replace '[^0-9.]', '')",
-    "try { if ([version]$wv -lt [version]'1.8') { Write-Host \"winget $wv is too old for downloads. Update 'App Installer' in the Microsoft Store.\" -ForegroundColor Yellow; Read-Host 'Press Enter to close' | Out-Null; exit 1 } } catch {}",
-    "$usb = if ($env:AI_DIR) { $env:AI_DIR.TrimEnd('\\') } else { $PSScriptRoot }",
-    "$root = Join-Path $usb 'Installers'",
-    "New-Item -ItemType Directory -Force -Path $root | Out-Null",
-    "$apps = @(",
-    apps.map(a => { const [id, ...extra] = a.win.split(" ");
-      return `  @{ Name = ${psq(a.name)}; Id = ${psq(id)}; Extra = @(${extra.map(psq).join(", ")}) }`; }).join(",\n"),
-    ")",
-    "$failed = @(); $saved = 0",
-    "foreach ($a in $apps) {",
-    "  $dir = Join-Path $root $a.Name",
-    "  $has = (Test-Path -LiteralPath $dir) -and @(Get-ChildItem -LiteralPath $dir -Filter *.yaml -File -ErrorAction SilentlyContinue).Count",
-    "  if ($has -and -not $Refresh) { Write-Host \"Already on the stick: $($a.Name)\" -ForegroundColor DarkGray; $saved++; continue }",
-    "  if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }",
-    "  Write-Host \"Downloading $($a.Name)...\" -ForegroundColor Cyan",
-    "  $base = @('download', '-e', '--id', $a.Id, '-d', $dir, '--skip-license', '--accept-source-agreements', '--accept-package-agreements', '--disable-interactivity')",
-    "  $extra = @($a.Extra)",
-    "  if ($extra -contains '--architecture') { & winget @base @extra }",
-    "  else {",
-    "    & winget @base @extra '--architecture' $Arch",
-    "    if ($LASTEXITCODE -ne 0) { Write-Host '  No installer for that type of PC, trying any type...' -ForegroundColor DarkGray; & winget @base @extra }",
-    "  }",
-    "  $ok = ($LASTEXITCODE -eq 0) -and @(Get-ChildItem -LiteralPath $dir -Filter *.yaml -File -ErrorAction SilentlyContinue).Count",
-    "  if ($ok) { $saved++ } else { $failed += $a.Name; Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue }",
-    "}",
-    "# The script that installs everything on the customer's PC (no internet needed).",
-    "$installScript = @'",
-    INSTALL_PS1.replace(/\n$/, ""),
-    "'@",
-    "Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.ps1') -Value $installScript -Encoding UTF8",
-    "Set-Content -LiteralPath (Join-Path $usb 'Install-from-USB.cmd') -Encoding ASCII -Value @('@echo off', 'powershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0Install-from-USB.ps1\" %*')",
-    "# Shop details for the top of the customer report (edit this file to change them).",
-    `Set-Content -LiteralPath (Join-Path $usb 'shop.txt') -Encoding UTF8 -Value ${psArr((i => [i.name, i.phone && "Phone   : " + i.phone, i.address && "Address : " + i.address, i.web && "Web     : " + i.web].filter(Boolean))(shopInfo()))}`,
-    "$bytes = [double](Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum",
-    "$size = if ($bytes -ge 1GB) { '{0:N1} GB' -f ($bytes / 1GB) } else { '{0:N0} MB' -f ($bytes / 1MB) }",
-    "Write-Host ''",
-    "Write-Host \"$saved app(s) are on the stick ($size). At a customer's PC, double-click Install-from-USB.cmd.\" -ForegroundColor Green",
-    "if ($failed.Count) { Write-Host \"Could not save: $($failed -join ', ')\" -ForegroundColor Yellow }",
-    "Read-Host 'Press Enter to close' | Out-Null"
-  ].join("\n");
-}
-function renderUsb(list){
-  if (os !== "win") {
-    panel.append(el("p", {className:"note warn"}, "The offline USB pack is for Windows PCs. Switch to Windows to make one."));
-    return;
-  }
-  const apps = once(list.filter(usbReady), "win"), store = list.filter(isStoreId), choco = list.filter(isChoco);
-  panel.append(el("p", {className:"note"}, "Make a USB stick that installs these apps on a customer's PC with no internet:"));
-  const ol = el("ol", {className:"usbsteps"});
-  [`At your shop, on a Windows PC with internet: ${EMBEDDED ? "copy the script below into Notepad and save it on the USB stick as Make-Offline-USB.cmd (set “Save as type” to All files)" : "save Make-Offline-USB.cmd onto the USB stick"}.`,
-   "Double-click it. It saves each app's official installer into an Installers folder on the stick, plus Install-from-USB.cmd.",
-   "At the customer's PC: plug in the stick, double-click Install-from-USB.cmd, click Yes on the admin prompt, and press Enter to install everything (or type numbers to pick some). A report is saved on their Desktop and in the Reports folder on the stick."
-  ].forEach(t => ol.append(el("li", {}, t)));
-  panel.append(ol);
-  if (!apps.length) { panel.append(el("p", {className:"note warn"}, "None of your picked apps can be saved for offline use.")); }
-  else {
-    panel.append(el("p", {className:"note"}, `${apps.length} app${apps.length > 1 ? "s" : ""} will go on the stick. Most installers are 50–500 MB, so a 32 GB stick holds a typical set. Run the script again later to add apps; use -Refresh to get newer versions.`));
-    const txt = asCmd(usbScript(list), false);
-    
-    const row = el("div", {className:"row"});
-    const d = el("button", {className:"btn primary", type:"button"}, "Download Make-Offline-USB.cmd");
-    d.onclick = () => download("Make-Offline-USB.cmd", asCmd(usbScript(list), false));
-    const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(asCmd(usbScript(list), false));
-    EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row, codeBox(txt));
-  }
-  if (apps.length) panel.append(shopField());
-  if (store.length) panel.append(el("p", {className:"note warn"}, "Microsoft Store apps can't be saved for offline use (needs internet at the customer): " + store.map(a=>a.name).join(", ")));
-  if (choco.length) panel.append(el("p", {className:"note warn"}, "These need internet at the customer, so use Install-Apps.cmd for them: " + choco.map(a=>a.name).join(", ")));
-}
-
-function shopField(){
-  const f = el("p", {className:"shopname"}, "Report header: " + shopHeader("…").join(" · ").replace(" - …", "") + " ");
-  const b = el("button", {type:"button", className:"lk"}, "Edit shop details");
-  b.onclick = () => openShopForm();
-  f.append(b); return f;
-}
-/* ---------- update & tune-up ---------- */
-const TUNE_KEY = "app-installer-tune";
-const TUNE_OPTS = [
-  ["speed", true, "Speed test (before and after)", "Measures start-up time, disk speed, CPU speed and start-up programs before the work, and saves them on the stick. After the restart, run 'PC health + speed test' from Start.cmd to show the customer before and after."],
-  ["restore", true, "Create a restore point first", "So you can undo everything from System Restore."],
-  ["update", true, "Update all installed apps", "Uses winget. The report lists each app's old and new version."],
-  ["remove", true, "Remove unwanted programs", "Lists the installed programs on the PC, marks trials, toolbars and 'PC cleaners' with *, and removes the ones you pick (it asks first)."],
-  ["junk", true, "Remove junk apps", "Candy Crush and other King games, Disney+, TikTok, Facebook, Instagram, X/Twitter, Amazon, Prime Video, Tips, Feedback Hub, Microsoft News."],
-  ["drivers", true, "Driver helper", "Installs the PC brand's official driver tool (Dell, Lenovo, HP, MSI, or Intel's for other Intel PCs) and lists devices with missing or broken drivers."],
-  ["trial", true, "List trial software in the report", "McAfee, Norton, WildTangent and other trials. Listed only, not removed."],
-  ["ext", true, "Show file extensions", "So customers can see .pdf, .exe and spot fake files."],
-  ["power", false, "High performance power plan", "Best for desktop PCs. Uses more battery on laptops."],
-  ["wu", true, "Check for Windows updates", "Opens Windows Update and starts a check at the end."]
-];
-function tuneOpts(){
-  let v = {}; try { v = JSON.parse(localStorage.getItem(TUNE_KEY)) || {}; } catch(e) {}
-  const o = {}; TUNE_OPTS.forEach(([k, d]) => o[k] = typeof v[k] === "boolean" ? v[k] : d); return o;
-}
-function tuneScript(){
-  const o = tuneOpts(), T = TUNE_PS;
-  return [
-    T.head.replace("$health = @(Get-PcHealth)", "").trimEnd(),
-    PS_HEALTH, o.update ? T.upgrades_fn : "", o.remove ? PS_REMOVE : "", o.speed ? PS_SPEED : "",
-    "$health = @(Get-PcHealth)", "$speed = @()", o.speed && "$speed = @(Invoke-SpeedTest $env:AI_DIR)",
-    o.restore && T.restore, o.remove && "$log += @(Invoke-RemovePrograms)", o.junk && T.junk, o.drivers && T.drivers, o.ext && T.ext, o.power && T.power, o.update && T.update, o.trial && T.trial, o.wu && T.wu,
-    "# Report",
-    "$now = Get-Date",
-    `$lines = ${psArr(shopHeader("Update & tune-up report"))} + @(('=' * 76), "PC name : $env:COMPUTERNAME", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '', 'PC HEALTH') + $health`,
-    "if ($speed.Count) { $lines += @('', 'SPEED TEST (measured before the work, compared with the last test of this PC)') + $speed }",
-    T.report
-  ].filter(Boolean).join("\n");
-}
-function renderTune(){
-  if (os !== "win") {
-    panel.append(el("p", {className:"note"}, "Update & tune-up is for Windows PCs. On a Mac, this updates everything installed with Homebrew:"));
-    const cmd = "brew update && brew upgrade && brew upgrade --cask --greedy";
-    panel.append(el("pre", {}, cmd));
-    const row = el("div", {className:"row"}); const c = el("button", {className:"btn primary", type:"button"}, "Copy command"); c.onclick = () => copy(cmd); row.append(c); panel.append(row);
-    return;
-  }
-  panel.append(el("p", {className:"note"}, "For repair jobs and old PCs: you don't need to pick any apps. Tick the jobs below, then run Tune-Up.cmd on the customer's PC. It saves a report with the PC's health and everything it did."));
-  const ul = el("ul", {className:"tunelist"}), o = tuneOpts();
-  TUNE_OPTS.forEach(([k, , label, help]) => {
-    const li = el("li"), lab = el("label"), cb = el("input", {type:"checkbox", checked: o[k]});
-    cb.onchange = () => { const n = tuneOpts(); n[k] = cb.checked; try { localStorage.setItem(TUNE_KEY, JSON.stringify(n)); } catch(e) {} renderInstall(); };
-    const txt = el("span", {}, label); txt.append(el("small", {}, help));
-    lab.append(cb, txt); li.append(lab); ul.append(li);
-  });
-  panel.append(ul);
-  panel.append(el("p", {className:"note"}, "Always included: a PC health check (model, serial number, CPU, RAM, Windows version and activation, disk health and free space, battery wear)."));
-  const body = () => asCmd(tuneScript(), true);
-  
-  const row = el("div", {className:"row"});
-  const d = el("button", {className:"btn primary", type:"button"}, "Download Tune-Up.cmd"); d.onclick = () => download("Tune-Up.cmd", body());
-  const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
-  EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row, codeBox(body()));
-  panel.append(el("p", {className:"note"}, EMBEDDED
-    ? "Paste the script into Notepad and save it as Tune-Up.cmd (Save as type: All files). Double-click it on the customer's PC and click Yes."
-    : "Double-click Tune-Up.cmd on the customer's PC and click Yes. If Windows shows “Windows protected your PC”, click More info → Run anyway. Tip: install apps first, then run the tune-up so they are updated too. Run it from your USB stick, so its speed test is saved for the before and after comparison."));
-  panel.append(shopField());
-}
-/* ---------- backup & restore ---------- */
-const BK_PS = {"common": "# Shared by Backup and Restore.\n$ErrorActionPreference = 'Continue'\n$here = if ($env:AI_DIR) { $env:AI_DIR.TrimEnd('\\') } elseif ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }\nfunction Format-Size([double]$b) { if ($b -ge 1GB) { '{0:N1} GB' -f ($b / 1GB) } elseif ($b -ge 1MB) { '{0:N0} MB' -f ($b / 1MB) } else { '{0:N0} KB' -f ($b / 1KB) } }\n$skipNames = @('desktop.ini', 'thumbs.db')\nfunction Get-FolderStats([string]$p) {\n  $f = @(Get-ChildItem -LiteralPath $p -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $skipNames -notcontains $_.Name.ToLower() })\n  [pscustomobject]@{ Files = $f.Count; Bytes = [double]($f | Measure-Object Length -Sum).Sum }\n}\n# robocopy exit codes below 8 mean success (1 = files copied, 0 = nothing to copy).\nfunction Copy-Tree([string]$src, [string]$dst, [switch]$KeepNewer) {\n  $a = @($src, $dst, '/E', '/R:1', '/W:1', '/XJ', '/MT:8', '/NFL', '/NDL', '/NP', '/NJH', '/NJS', '/XF', 'desktop.ini', 'thumbs.db')\n  if ($KeepNewer) { $a += '/XO' }\n  & robocopy @a | Out-Null\n  return $LASTEXITCODE\n}\nfunction Stop-Here($code) { if ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }; exit $code }", "backup": "# Backup - App Installer. Run Backup.cmd FROM YOUR USB STICK OR EXTERNAL DRIVE before reinstalling Windows.\n# Copies each user's files (and optionally browser bookmarks, Wi-Fi passwords and product keys)\n# into Backups\\<PC name> <date> on that drive. Restore.cmd puts them back after the reinstall.\nif ($env:SystemDrive -and $here -like \"$($env:SystemDrive)*\") {\n  Write-Host \"This file is on the PC's own drive ($here).\" -ForegroundColor Yellow\n  Write-Host 'Copy Backup.cmd to your USB stick or external drive and run it from there.' -ForegroundColor Yellow\n  Stop-Here 1\n}\n$stamp = Get-Date -Format 'yyyy-MM-dd HHmm'\n$root = Join-Path $here \"Backups\\$env:COMPUTERNAME $stamp\"\n\n# Which user accounts are on this PC\n$profiles = @()\ntry { $profiles = @(Get-CimInstance Win32_UserProfile -ErrorAction Stop | Where-Object { -not $_.Special -and $_.LocalPath -and (Test-Path -LiteralPath $_.LocalPath) -and $_.LocalPath -notmatch '\\\\(defaultuser\\d*|Default|Public)$' } | ForEach-Object { $_.LocalPath }) } catch {}\nif (-not $profiles.Count) { $profiles = @(Get-ChildItem -LiteralPath \"$env:SystemDrive\\Users\" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^(Public|Default|Default User|All Users|defaultuser\\d*)$' } | ForEach-Object { $_.FullName }) }\nif (-not $profiles.Count) { Write-Host 'No user accounts found.' -ForegroundColor Yellow; Stop-Here 1 }\n\nWrite-Host ''\nWrite-Host \"Backup of $env:COMPUTERNAME - measuring folders (this can take a minute)...\" -ForegroundColor Cyan\n$plan = @(); $notes = @()\nforeach ($p in $profiles) {\n  $user = Split-Path $p -Leaf\n  foreach ($f in $Folders) {\n    $src = Join-Path $p $f\n    if (Test-Path -LiteralPath $src) { $st = Get-FolderStats $src; if ($st.Files) { $plan += [pscustomobject]@{ User = $user; Folder = $f; Src = $src; Files = $st.Files; Bytes = $st.Bytes } } }\n  }\n  foreach ($od in @(Get-ChildItem -LiteralPath $p -Directory -Filter 'OneDrive*' -ErrorAction SilentlyContinue)) {\n    $notes += \"$user has a OneDrive folder ($($od.Name)). Files kept only in OneDrive come back when the customer signs in to OneDrive, so they are not copied.\"\n  }\n}\n$total = [double]($plan | Measure-Object Bytes -Sum).Sum\nWrite-Host ''\nWrite-Host ('{0,-20} {1,-12} {2,10} {3,10}' -f 'User', 'Folder', 'Files', 'Size')\nforeach ($x in $plan) { Write-Host ('{0,-20} {1,-12} {2,10} {3,10}' -f $x.User, $x.Folder, $x.Files, (Format-Size $x.Bytes)) }\nWrite-Host (\"Total: {0}\" -f (Format-Size $total)) -ForegroundColor Cyan\n$notes | ForEach-Object { Write-Host \"Note: $_\" -ForegroundColor DarkGray }\n$free = $null; try { $free = ([IO.DriveInfo]::new([IO.Path]::GetPathRoot($here))).AvailableFreeSpace } catch {}\nif ($free -ne $null) {\n  Write-Host (\"Free space on the backup drive: {0}\" -f (Format-Size $free))\n  if ($free -lt $total * 1.02) { Write-Host 'Not enough free space on the backup drive. Free up space or use a bigger drive.' -ForegroundColor Yellow; Stop-Here 1 }\n}\nWrite-Host ''\n$ans = Read-Host \"Press Enter to back up to $root (or type N to stop)\"\nif ($ans -match '^[nN]') { Write-Host 'Stopped. Nothing was copied.'; Stop-Here 0 }\nNew-Item -ItemType Directory -Force -Path $root | Out-Null\n\n$rows = @()\nforeach ($x in $plan) {\n  Write-Host \"Copying $($x.User)\\$($x.Folder) ($(Format-Size $x.Bytes))...\" -ForegroundColor Cyan\n  $dst = Join-Path $root \"$($x.User)\\$($x.Folder)\"\n  $code = Copy-Tree $x.Src $dst\n  $done = (Get-FolderStats $dst).Files\n  $res = if ($code -lt 8 -and $done -ge $x.Files) { 'ok' } elseif ($code -lt 8) { \"$($x.Files - $done) file(s) not copied (in use or locked)\" } else { \"copy errors (robocopy code $code)\" }\n  $rows += [pscustomobject]@{ User = $x.User; Folder = $x.Folder; Files = $x.Files; Copied = $done; Size = (Format-Size $x.Bytes); Result = $res }\n}\n\n# Browser bookmarks (Chrome, Edge: Bookmarks file per browser profile; Firefox: places.sqlite + favicons.sqlite)\n$bm = @()\nif ($DoBrowsers) {\n  foreach ($p in $profiles) {\n    $user = Split-Path $p -Leaf\n    foreach ($b in @(@('Chrome', 'AppData\\Local\\Google\\Chrome\\User Data'), @('Edge', 'AppData\\Local\\Microsoft\\Edge\\User Data'))) {\n      $ud = Join-Path $p $b[1]\n      foreach ($bf in @(Get-ChildItem -LiteralPath $ud -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'Bookmarks') })) {\n        $d = Join-Path $root \"$user\\_Browsers\\$($b[0])\\$($bf.Name)\"\n        New-Item -ItemType Directory -Force -Path $d | Out-Null\n        try { Copy-Item -LiteralPath (Join-Path $bf.FullName 'Bookmarks') -Destination $d -Force -ErrorAction Stop; $bm += \"$user - $($b[0]) ($($bf.Name)) bookmarks\" } catch { $bm += \"$user - $($b[0]) ($($bf.Name)) bookmarks NOT copied\" }\n      }\n    }\n    foreach ($ff in @(Get-ChildItem -LiteralPath (Join-Path $p 'AppData\\Roaming\\Mozilla\\Firefox\\Profiles') -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'places.sqlite') })) {\n      $d = Join-Path $root \"$user\\_Browsers\\Firefox\\$($ff.Name)\"\n      New-Item -ItemType Directory -Force -Path $d | Out-Null\n      $okF = $true\n      foreach ($n in 'places.sqlite', 'favicons.sqlite') { $s = Join-Path $ff.FullName $n; if (Test-Path -LiteralPath $s) { try { Copy-Item -LiteralPath $s -Destination $d -Force -ErrorAction Stop } catch { $okF = $false } } }\n      $bm += \"$user - Firefox ($($ff.Name)) bookmarks\" + $(if ($okF) { '' } else { ' NOT copied (close Firefox and run again)' })\n    }\n  }\n  if (-not $bm.Count) { $bm += 'No Chrome, Edge or Firefox bookmarks found' }\n}\n\n# Wi-Fi passwords and product keys\n$keyLines = @()\nif ($DoKeys) {\n  $kd = Join-Path $root '_Keys and WiFi'\n  New-Item -ItemType Directory -Force -Path (Join-Path $kd 'WiFi') | Out-Null\n  $keyLines += 'WINDOWS'\n  $oem = ''; try { $oem = \"$((Get-CimInstance SoftwareLicensingService -ErrorAction Stop).OA3xOriginalProductKey)\".Trim() } catch {}\n  $keyLines += '  Key in the BIOS (OEM)   : ' + $(if ($oem) { $oem } else { 'none (normal for self-built PCs and older PCs)' })\n  $reg = Get-WindowsKeyFromRegistry\n  if ($reg) { $keyLines += \"  Installed key (registry): $reg\" }\n  try {\n    $lic = @(Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL AND Name LIKE 'Windows%'\" -ErrorAction Stop)[0]\n    if ($lic) { $keyLines += \"  Edition / licence       : $($lic.Name) / $($lic.Description)\"; $keyLines += \"  Key ends with           : $($lic.PartialProductKey)\"; $keyLines += '  Activated               : ' + $(if ($lic.LicenseStatus -eq 1) { 'Yes' } else { 'No' }) }\n  } catch {}\n  $keyLines += '  Most Windows 10/11 PCs have a digital licence and activate again by themselves after a reinstall of the same edition.'\n  $keyLines += ''\n  $keyLines += 'OFFICE'\n  $off = @()\n  try { $c2r = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Office\\ClickToRun\\Configuration' -ErrorAction Stop; if ($c2r.ProductReleaseIds) { $off += \"  $($c2r.ProductReleaseIds) (version $($c2r.VersionToReport))\" } } catch {}\n  $off += @(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^Microsoft (Office|365)' } | ForEach-Object { \"  $($_.DisplayName)\" } | Sort-Object -Unique)\n  $keyLines += $(if ($off.Count) { $off } else { '  No Microsoft Office found' })\n  $keyLines += '  Microsoft 365 and Office 2019/2021/2024 are tied to the customer''s Microsoft account: they sign in again, no key needed.'\n  $keyLines += ''\n  $keyLines += 'WI-FI NETWORKS'\n  try { netsh wlan export profile key=clear folder=\"$(Join-Path $kd 'WiFi')\" | Out-Null } catch {}\n  $wifi = @(Get-ChildItem -LiteralPath (Join-Path $kd 'WiFi') -Filter *.xml -File -ErrorAction SilentlyContinue)\n  foreach ($w in $wifi) {\n    try { [xml]$x = Get-Content -LiteralPath $w.FullName -Raw; $nm = $x.WLANProfile.name; $pw = $x.WLANProfile.MSM.security.sharedKey.keyMaterial\n      $keyLines += ('  {0,-32} password: {1}' -f $nm, $(if ($pw) { $pw } else { '(none / not saved)' })) } catch {}\n  }\n  if (-not $wifi.Count) { $keyLines += '  No saved Wi-Fi networks (or this PC has no Wi-Fi)' }\n  $keyLines += ''\n  $keyLines += 'KEEP THIS FILE PRIVATE: it contains Wi-Fi passwords. Delete the \"_Keys and WiFi\" folder when the job is done.'\n  Set-Content -LiteralPath (Join-Path $kd 'Keys and WiFi.txt') -Value (@(\"Keys and Wi-Fi - $env:COMPUTERNAME - $stamp\", ('=' * 60)) + $keyLines) -Encoding UTF8\n}\n\n# Report on the backup drive\n$okCount = @($rows | Where-Object { $_.Result -eq 'ok' }).Count\n$lines = @(Get-ShopHeader 'Backup report') + @(('=' * 76), \"PC name : $env:COMPUTERNAME\", \"Date    : $stamp\", \"Saved to: $root\", '',\n  ('{0,-18} {1,-11} {2,8} {3,8} {4,10}  {5}' -f 'User', 'Folder', 'Files', 'Copied', 'Size', 'Result'), ('-' * 76))\n$lines += @($rows | ForEach-Object { '{0,-18} {1,-11} {2,8} {3,8} {4,10}  {5}' -f $_.User, $_.Folder, $_.Files, $_.Copied, $_.Size, $_.Result })\n$lines += @('', \"Total: $(Format-Size $total). $okCount of $($rows.Count) folders copied completely.\")\nif ($bm.Count) { $lines += @('', 'BROWSER BOOKMARKS') + @($bm | ForEach-Object { \"- $_\" }) }\nif ($DoKeys) { $lines += @('', 'KEYS AND WI-FI: saved in \"_Keys and WiFi\\Keys and WiFi.txt\" (kept separate because it has passwords).') }\nif ($notes.Count) { $lines += @('', 'NOTES') + @($notes | ForEach-Object { \"- $_\" }) }\nif (Test-Path -LiteralPath $root) { Set-Content -LiteralPath (Join-Path $root 'Backup report.txt') -Value $lines -Encoding UTF8 }\nWrite-Host ''\n$lines | Select-Object -Skip 4 | ForEach-Object { Write-Host $_ }\nWrite-Host ''\nWrite-Host 'Backup finished. After reinstalling Windows, sign in as the customer and double-click Restore.cmd on this drive.' -ForegroundColor Green\nStop-Here 0", "restore": "# Restore - App Installer. After reinstalling Windows: sign in AS THE CUSTOMER, then double-click\n# Restore.cmd on the USB stick or external drive that has the Backups folder.\n# Puts the files back into this user's folders (newer files already on the PC are kept),\n# restores browser bookmarks and adds the saved Wi-Fi networks.\nfunction Get-KnownFolder([string]$name) {\n  switch ($name) {\n    'Desktop'   { [Environment]::GetFolderPath('Desktop') }\n    'Documents' { [Environment]::GetFolderPath('MyDocuments') }\n    'Pictures'  { [Environment]::GetFolderPath('MyPictures') }\n    'Videos'    { [Environment]::GetFolderPath('MyVideos') }\n    'Music'     { [Environment]::GetFolderPath('MyMusic') }\n    'Favorites' { [Environment]::GetFolderPath('Favorites') }\n    'Downloads' { Join-Path $env:USERPROFILE 'Downloads' }\n    default     { Join-Path $env:USERPROFILE $name }\n  }\n}\n$bk = Join-Path $here 'Backups'\n$sets = @(Get-ChildItem -LiteralPath $bk -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending)\nif (-not $sets.Count) { Write-Host \"No Backups folder next to this file ($here). Run Backup.cmd first.\" -ForegroundColor Yellow; Stop-Here 1 }\nWrite-Host ''\nWrite-Host 'Backups on this drive (newest first):' -ForegroundColor Cyan\nfor ($i = 0; $i -lt $sets.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $sets[$i].Name) }\n$a = Read-Host 'Press Enter for the newest one, or type its number'\n$set = if ($a -match '^\\d+$' -and [int]$a -ge 1 -and [int]$a -le $sets.Count) { $sets[[int]$a - 1] } else { $sets[0] }\n$users = @(Get-ChildItem -LiteralPath $set.FullName -Directory | Where-Object { $_.Name -notlike '_*' })\nif (-not $users.Count) { Write-Host 'That backup has no user folders.' -ForegroundColor Yellow; Stop-Here 1 }\n$from = $users[0]\nif ($users.Count -gt 1) {\n  Write-Host ''\n  Write-Host 'This backup has more than one user:' -ForegroundColor Cyan\n  for ($i = 0; $i -lt $users.Count; $i++) { Write-Host ('{0,4}. {1}' -f ($i + 1), $users[$i].Name) }\n  $match = @($users | Where-Object { $_.Name -eq $env:USERNAME })\n  $def = if ($match.Count) { $match[0] } else { $users[0] }\n  $a = Read-Host \"Which one goes into this account ($env:USERNAME)? Press Enter for $($def.Name), or type its number\"\n  $from = if ($a -match '^\\d+$' -and [int]$a -ge 1 -and [int]$a -le $users.Count) { $users[[int]$a - 1] } else { $def }\n}\nWrite-Host ''\nWrite-Host \"Restoring $($set.Name)\\$($from.Name) into this account ($env:USERNAME).\" -ForegroundColor Cyan\n\n$rows = @()\nforeach ($f in @(Get-ChildItem -LiteralPath $from.FullName -Directory | Where-Object { $_.Name -notlike '_*' })) {\n  $dst = Get-KnownFolder $f.Name\n  Write-Host \"Copying $($f.Name) -> $dst ...\" -ForegroundColor Cyan\n  $want = (Get-FolderStats $f.FullName).Files\n  $code = Copy-Tree $f.FullName $dst -KeepNewer\n  $rows += [pscustomobject]@{ Folder = $f.Name; Files = $want; To = $dst; Result = $(if ($code -lt 8) { 'ok' } else { \"copy errors (robocopy code $code)\" }) }\n}\n\n$bm = @()\n$bdir = Join-Path $from.FullName '_Browsers'\nif (Test-Path -LiteralPath $bdir) {\n  Read-Host 'Close Chrome, Edge and Firefox if they are open, then press Enter to restore bookmarks' | Out-Null\n  foreach ($b in @(@('Chrome', (Join-Path $env:LOCALAPPDATA 'Google\\Chrome\\User Data')), @('Edge', (Join-Path $env:LOCALAPPDATA 'Microsoft\\Edge\\User Data')))) {\n    foreach ($pf in @(Get-ChildItem -LiteralPath (Join-Path $bdir $b[0]) -Directory -ErrorAction SilentlyContinue)) {\n      $src = Join-Path $pf.FullName 'Bookmarks'\n      if (-not (Test-Path -LiteralPath $src)) { continue }\n      $d = Join-Path $b[1] $pf.Name\n      if (-not (Test-Path -LiteralPath $d)) {\n        $why = if (-not (Test-Path -LiteralPath $b[1])) { \"$($b[0]) is not installed or not opened yet. Install it, open it once\" } elseif ($pf.Name -eq 'Default') { \"$($b[0]) has not been opened yet. Open it once\" } else { \"$($b[0]) has no '$($pf.Name)' profile yet. Add a second profile in $($b[0])\" }\n        $fd = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Restored bookmarks\\$($b[0]) $($pf.Name)\"\n        New-Item -ItemType Directory -Force -Path $fd | Out-Null; Copy-Item -LiteralPath $src -Destination $fd -Force\n        $bm += \"$($b[0]) ($($pf.Name)): $why, then run Restore.cmd again. (File saved in Desktop\\Restored bookmarks.)\"\n        continue\n      }\n      $t = Join-Path $d 'Bookmarks'\n      if (Test-Path -LiteralPath $t) { Copy-Item -LiteralPath $t -Destination \"$t.before-restore\" -Force -ErrorAction SilentlyContinue }\n      try { Copy-Item -LiteralPath $src -Destination $t -Force -ErrorAction Stop; $bm += \"$($b[0]) ($($pf.Name)): restored\" } catch { $bm += \"$($b[0]) ($($pf.Name)): NOT restored - close $($b[0]) and run again\" }\n    }\n  }\n  $ffBk = @(Get-ChildItem -LiteralPath (Join-Path $bdir 'Firefox') -Directory -ErrorAction SilentlyContinue)\n  if ($ffBk.Count) {\n    $ffNew = @(Get-ChildItem -LiteralPath (Join-Path $env:APPDATA 'Mozilla\\Firefox\\Profiles') -Directory -ErrorAction SilentlyContinue | Sort-Object { $_.Name -notlike '*default-release*' })\n    if ($ffNew.Count) {\n      foreach ($n in 'places.sqlite', 'favicons.sqlite') {\n        $s = Join-Path $ffBk[0].FullName $n; $t = Join-Path $ffNew[0].FullName $n\n        if (Test-Path -LiteralPath $s) {\n          if (Test-Path -LiteralPath $t) { Copy-Item -LiteralPath $t -Destination \"$t.before-restore\" -Force -ErrorAction SilentlyContinue }\n          Copy-Item -LiteralPath $s -Destination $t -Force -ErrorAction SilentlyContinue\n        }\n      }\n      $bm += \"Firefox: bookmarks restored into profile $($ffNew[0].Name)\"\n    } else {\n      $d = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Restored bookmarks\\Firefox'\n      New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item -Path (Join-Path $ffBk[0].FullName '*') -Destination $d -Force\n      $bm += 'Firefox: not installed yet - files saved in Desktop\\Restored bookmarks. Install Firefox, open it once, then run Restore.cmd again.'\n    }\n  }\n}\n\n$wf = @()\n$wdir = Join-Path $set.FullName '_Keys and WiFi\\WiFi'\nforeach ($x in @(Get-ChildItem -LiteralPath $wdir -Filter *.xml -File -ErrorAction SilentlyContinue)) {\n  netsh wlan add profile filename=\"$($x.FullName)\" user=current | Out-Null\n  $wf += \"$($x.BaseName -replace '^(Wi-Fi|WLAN)[^-]*-', ''): \" + $(if ($LASTEXITCODE -eq 0) { 'added' } else { 'not added' })\n}\n\n$now = Get-Date\n$lines = @(Get-ShopHeader 'Restore report') + @(('=' * 76), \"PC name : $env:COMPUTERNAME\", \"Account : $env:USERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), \"From    : $($set.Name)\\$($from.Name)\", '',\n  ('{0,-12} {1,8}  {2,-12} {3}' -f 'Folder', 'Files', 'Result', 'Put back in'), ('-' * 76))\n$lines += @($rows | ForEach-Object { '{0,-12} {1,8}  {2,-12} {3}' -f $_.Folder, $_.Files, $_.Result, $_.To })\nif ($bm.Count) { $lines += @('', 'BROWSER BOOKMARKS') + @($bm | ForEach-Object { \"- $_\" }) }\nif ($wf.Count) { $lines += @('', 'WI-FI NETWORKS') + @($wf | ForEach-Object { \"- $_\" }) }\n$keysTxt = Join-Path $set.FullName '_Keys and WiFi\\Keys and WiFi.txt'\nif (Test-Path -LiteralPath $keysTxt) { $lines += @('', \"Product keys: see $keysTxt\") }\n$report = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Restore report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\ntry { Set-Content -LiteralPath $report -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $report -Leaf)\" -ForegroundColor Cyan } catch {}\n$lines | Select-Object -Skip 5 | ForEach-Object { Write-Host $_ }\nWrite-Host ''\nWrite-Host 'Restore finished.' -ForegroundColor Green\nStop-Here 0", "winkey": "# Reads the product key stored in the registry (DigitalProductId). On PCs activated by a\n# digital licence this can be a generic key, which is normal.\nfunction ConvertFrom-ProductId([byte[]]$id) {\n  if (-not $id -or $id.Length -lt 67) { return '' }\n  $key = [byte[]]$id[52..66]\n  $isWin8 = [int][Math]::Floor($key[14] / 6) -band 1\n  $key[14] = ($key[14] -band 0xF7) -bor (($isWin8 -band 2) * 4)\n  $chars = 'BCDFGHJKMPQRTVWXY2346789'\n  $out = ''; $last = 0\n  for ($i = 24; $i -ge 0; $i--) {\n    $cur = 0\n    for ($j = 14; $j -ge 0; $j--) {\n      $cur = $cur * 256 + $key[$j]\n      $key[$j] = [byte][Math]::Floor($cur / 24)\n      $cur = $cur % 24\n    }\n    $out = $chars[$cur] + $out\n    $last = $cur\n  }\n  if ($isWin8 -eq 1) { $s = $out.Substring(1); $out = $s.Substring(0, $last) + 'N' + $s.Substring($last) }\n  return ($out.Substring(0, 5) + '-' + $out.Substring(5, 5) + '-' + $out.Substring(10, 5) + '-' + $out.Substring(15, 5) + '-' + $out.Substring(20, 5))\n}\nfunction Get-WindowsKeyFromRegistry {\n  try { return ConvertFrom-ProductId (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction Stop).DigitalProductId } catch { return '' }\n}"};
-const BK_KEY = "app-installer-backup";
-const BK_FOLDERS = ["Desktop", "Documents", "Pictures", "Videos", "Music", "Downloads", "Favorites"];
-function bkOpts(){
-  let v = {}; try { v = JSON.parse(localStorage.getItem(BK_KEY)) || {}; } catch(e) {}
-  const o = {folders: {}, browsers: v.browsers !== false, keys: v.keys !== false};
-  BK_FOLDERS.forEach(f => o.folders[f] = !(v.folders && v.folders[f] === false));
-  return o;
-}
-function saveBk(o){ try { localStorage.setItem(BK_KEY, JSON.stringify(o)); } catch(e) {} }
-function psShopFn(){
-  const h = shopHeader("\u0001");
-  return "function Get-ShopHeader([string]$t) { @(" + h.map((l, i) => i === 0 ? psq(l.replace("\u0001", "")) + " + $t" : psq(l)).join(", ") + ") }";
-}
-function backupScript(){
-  const o = bkOpts();
-  return [
-    "# Backup.cmd - App Installer",
-    "$Folders = " + psArr(BK_FOLDERS.filter(f => o.folders[f])),
-    "$DoBrowsers = $" + o.browsers, "$DoKeys = $" + o.keys,
-    BK_PS.common, BK_PS.winkey, psShopFn(), BK_PS.backup
-  ].join("\n");
-}
-function restoreScript(){ return ["# Restore.cmd - App Installer", BK_PS.common, psShopFn(), BK_PS.restore].join("\n"); }
-function renderBackup(){
-  if (os !== "win") {
-    panel.append(el("p", {className:"note"}, "Backup & restore is for Windows PCs. On a Mac, use Time Machine or Migration Assistant to move a customer's files."));
-    return;
-  }
-  const ol = el("ol", {className:"usbsteps"});
-  ["Put Backup.cmd and Restore.cmd on your USB stick or external drive (big enough for the customer's files).",
-   "Before reinstalling: double-click Backup.cmd on the drive and click Yes. It shows each folder's size and the free space, then copies everything into Backups\\<PC name> <date>.",
-   "After reinstalling: sign in as the customer, double-click Restore.cmd on the drive, and pick the backup. Files go back into their folders, bookmarks into the browsers, and Wi-Fi networks are added."
-  ].forEach(t => ol.append(el("li", {}, t)));
-  panel.append(ol);
-  const o = bkOpts(), ul = el("ul", {className:"tunelist"});
-  const item = (label, help, checked, on) => { const li = el("li"), lab = el("label"), cb = el("input", {type:"checkbox", checked}); cb.onchange = () => on(cb.checked); const t = el("span", {}, label); if (help) t.append(el("small", {}, help)); lab.append(cb, t); li.append(lab); ul.append(li); };
-  item("Folders of every user account", BK_FOLDERS.join(", ") + ". Untick below to leave some out.", BK_FOLDERS.every(f => o.folders[f]), v => { BK_FOLDERS.forEach(f => o.folders[f] = v); saveBk(o); renderInstall(); });
-  const sub = el("div", {className:"row", style:"margin:0 0 6px 28px;gap:12px"});
-  BK_FOLDERS.forEach(f => { const l = el("label", {className:"chk"}), c = el("input", {type:"checkbox", checked: o.folders[f]}); c.onchange = () => { o.folders[f] = c.checked; saveBk(o); renderInstall(); }; l.append(c, " " + f); sub.append(l); });
-  ul.append(sub);
-  item("Browser bookmarks", "Chrome, Edge and Firefox bookmarks for every user.", o.browsers, v => { o.browsers = v; saveBk(o); renderInstall(); });
-  item("Wi-Fi passwords and product keys", "Saved Wi-Fi networks with passwords, the Windows key (from the BIOS and the registry), the licence type and Office version. Kept in a separate _Keys and WiFi folder: delete it when the job is done.", o.keys, v => { o.keys = v; saveBk(o); renderInstall(); });
-  panel.append(ul);
-  panel.append(el("p", {className:"note"}, "OneDrive folders are not copied (those files come back when the customer signs in). Files in use are reported in the backup report."));
-  const row = el("div", {className:"row"});
-  const b1 = () => asCmd(backupScript(), true), b2 = () => asCmd(restoreScript(), false);
-  if (EMBEDDED) {
-    const c1 = el("button", {className:"btn primary", type:"button"}, "Copy Backup script"); c1.onclick = () => copy(b1());
-    const c2 = el("button", {className:"btn", type:"button"}, "Copy Restore script"); c2.onclick = () => copy(b2());
-    row.append(c1, c2);
-    panel.append(el("p", {className:"note"}, "Paste each script into Notepad and save it on the drive as Backup.cmd and Restore.cmd (Save as type: All files)."));
-  } else {
-    const d1 = el("button", {className:"btn primary", type:"button"}, "Download Backup.cmd"); d1.onclick = () => download("Backup.cmd", b1());
-    const d2 = el("button", {className:"btn primary", type:"button"}, "Download Restore.cmd"); d2.onclick = () => download("Restore.cmd", b2());
-    row.append(d1, d2);
-  }
-  panel.append(row);
-  const det = el("details"); det.append(el("summary", {}, "Show the Backup script")); det.append(el("pre", {}, b1())); panel.append(det);
-  panel.append(shopField());
-}
-/* ---------- Fresh Windows setup ---------- */
-const PS_FRESH = "# Fresh Windows setup - App Installer. Run it right after installing Windows, signed in as the customer.\n# Changes this user's settings (and a few PC settings when it has administrator rights).\n$ErrorActionPreference = 'Continue'\n$log = @()\nfunction Set-Reg([string]$path, [string]$name, $value, [string]$type = 'DWord') {\n  try {\n    if (-not (Test-Path -LiteralPath $path)) { New-Item -Path $path -Force -ErrorAction Stop | Out-Null }\n    New-ItemProperty -LiteralPath $path -Name $name -Value $value -PropertyType $type -Force -ErrorAction Stop | Out-Null\n    return $true\n  } catch { return $false }\n}\n$isAdmin = $false\ntry { $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch {}\n$build = 0; try { $build = [int](Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' -ErrorAction Stop).CurrentBuildNumber } catch {}\n$win11 = $build -ge 22000\n$cdm = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager'\n$adv = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'\nWrite-Host \"Fresh Windows setup for $env:USERNAME on $env:COMPUTERNAME...\" -ForegroundColor Cyan\n\nif ($Opt.ads) {\n  $ok = $true\n  foreach ($n in 'SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled', 'SubscribedContent-338393Enabled', 'SubscribedContent-353694Enabled', 'SubscribedContent-353696Enabled', 'SubscribedContent-310093Enabled', 'SystemPaneSuggestionsEnabled', 'SilentInstalledAppsEnabled', 'SoftLandingEnabled', 'PreInstalledAppsEnabled', 'OemPreInstalledAppsEnabled', 'RotatingLockScreenOverlayEnabled') { $ok = (Set-Reg $cdm $n 0) -and $ok }\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo' 'Enabled' 0) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement' 'ScoobeSystemSettingEnabled' 0) -and $ok\n  $ok = (Set-Reg $adv 'Start_IrisRecommendations' 0) -and $ok\n  $log += $(if ($ok) { 'Ads, tips and suggested apps turned off (Start, lock screen, \"finish setting up\" screens)' } else { 'Ads and suggestions: some settings could not be changed' })\n}\nif ($Opt.search) {\n  $ok = Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search' 'SearchboxTaskbarMode' 1\n  $ok = (Set-Reg 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer' 'DisableSearchBoxSuggestions' 1) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings' 'IsDynamicSearchBoxEnabled' 0) -and $ok\n  $log += $(if ($ok) { 'Search: small search icon on the taskbar, no Bing web results in Start' } else { 'Search settings could not all be changed' })\n}\nif ($Opt.taskbar) {\n  $done = @(); $hand = ''\n  if (Set-Reg $adv 'ShowTaskViewButton' 0) { $done += 'Task view' }\n  if ($win11) {\n    if (Set-Reg $adv 'TaskbarMn' 0) { $done += 'Chat' }\n    if (Set-Reg $adv 'TaskbarDa' 0) { $done += 'Widgets' } else { $hand = ' Widgets: turn off by hand in Settings > Personalisation > Taskbar (Windows blocks this change).' }\n  } else {\n    if (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds' 'ShellFeedsTaskbarViewMode' 2) { $done += 'News and interests' }\n    Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\People' 'PeopleBand' 0 | Out-Null\n  }\n  if ($Opt.left -and $win11) { if (Set-Reg $adv 'TaskbarAl' 0) { $done += 'Start button moved to the left' } }\n  $log += \"Taskbar tidied: $($done -join ', ') hidden.$hand\"\n}\nif ($Opt.explorer) {\n  $ok = Set-Reg $adv 'HideFileExt' 0\n  $ok = (Set-Reg $adv 'LaunchTo' 1) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel' '{20D04FE0-3AEA-1069-A2D8-08002B30309D}' 0) -and $ok\n  $log += $(if ($ok) { 'File Explorer: shows file extensions, opens on \"This PC\", This PC icon on the desktop' } else { 'File Explorer settings could not all be changed' })\n}\nif ($Opt.power) {\n  $laptop = $false; try { $laptop = [bool](Get-CimInstance Win32_Battery -ErrorAction Stop) } catch {}\n  & powercfg /change monitor-timeout-ac 15 2>$null | Out-Null\n  & powercfg /change standby-timeout-ac $(if ($laptop) { 30 } else { 0 }) 2>$null | Out-Null\n  & powercfg /change monitor-timeout-dc 5 2>$null | Out-Null\n  & powercfg /change standby-timeout-dc 15 2>$null | Out-Null\n  $log += $(if ($laptop) { 'Power: plugged in, screen off 15 min and sleep 30 min; on battery 5 / 15 min' } else { 'Power: screen off after 15 min, the PC never sleeps' })\n}\nif ($Opt.time) {\n  if ($isAdmin) {\n    Set-Reg 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\tzautoupdate' 'Start' 3 | Out-Null\n    Set-Reg 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters' 'Type' 'NTP' 'String' | Out-Null\n    try { Start-Service w32time -ErrorAction Stop; & w32tm /resync /force 2>$null | Out-Null } catch {}\n    $tz = ''; try { $tz = (Get-TimeZone).DisplayName } catch {}\n    $log += \"Time: set time zone automatically and synced the clock (now: $tz)\"\n  } else { $log += 'Time zone: skipped (needs administrator rights)' }\n}\nif ($Opt.khmer) {\n  # Adds the Khmer (NIDA) keyboard after the keyboards that are already there. The display language stays the same.\n  try {\n    $nida = '0453:00010453'\n    $ll = Get-WinUserLanguageList -ErrorAction Stop\n    $km = @($ll | Where-Object { $_.LanguageTag -match '^km(-|$)' })[0]\n    if ($km -and $km.InputMethodTips -contains $nida) { $log += 'Khmer keyboard: already on (Windows key + Space switches)' }\n    else {\n      if (-not $km) { $ll.Add('km-KH'); $km = $ll[$ll.Count - 1]; $km.InputMethodTips.Clear() }\n      $km.InputMethodTips.Add($nida)\n      Set-WinUserLanguageList -LanguageList $ll -Force -ErrorAction Stop\n      $now2 = @(Get-WinUserLanguageList -ErrorAction Stop | ForEach-Object { $_ } | Where-Object { $_.InputMethodTips -contains $nida })\n      $log += $(if ($now2.Count) { 'Khmer keyboard (NIDA) added. Windows key + Space switches between keyboards' } else { 'Khmer keyboard could not be added: add it by hand in Settings > Time & language > Language' })\n    }\n  } catch { $log += 'Khmer keyboard could not be added: add it by hand in Settings > Time & language > Language' }\n}\nif ($Opt.privacy) {\n  $ok = Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy' 'TailoredExperiencesWithDiagnosticDataEnabled' 0\n  $ok = (Set-Reg 'HKCU:\\Control Panel\\International\\User Profile' 'HttpAcceptLanguageOptOut' 1) -and $ok\n  $ok = (Set-Reg 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced' 'Start_TrackProgs' 0) -and $ok\n  $log += $(if ($ok) { 'Privacy: no tailored ads from diagnostic data, websites cannot read the language list' } else { 'Privacy settings could not all be changed' })\n}\nif ($Opt.edge) {\n  if ($isAdmin) {\n    $e = 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge'\n    $ok = Set-Reg $e 'HideFirstRunExperience' 1\n    $ok = (Set-Reg $e 'ShowRecommendationsEnabled' 0) -and $ok\n    $ok = (Set-Reg $e 'PromotionalTabsEnabled' 0) -and $ok\n    $log += $(if ($ok) { 'Edge: no first-run pages or pop-up promotions' } else { 'Edge settings could not all be changed' })\n  } else { $log += 'Edge: skipped (needs administrator rights)' }\n}\n# Restart Explorer so taskbar and Explorer changes show now\ntry { Get-Process explorer -ErrorAction Stop | Stop-Process -Force -ErrorAction Stop; Start-Sleep -Seconds 2; if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe } } catch {}\n\n$now = Get-Date\n$lines = @(Get-ShopHeader 'Fresh Windows setup') + @(('=' * 60), \"PC name : $env:COMPUTERNAME\", \"User    : $env:USERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '', 'DONE') + @($log | ForEach-Object { \"- $_\" })\n$lines += @('', 'Some changes show fully after signing out and in again.')\nWrite-Host ''; $log | ForEach-Object { Write-Host \"  $_\" }\n$f = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Setup report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"\ntry { Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $f -Leaf)\" -ForegroundColor Cyan } catch {}\nWrite-Host ''\nWrite-Host 'Fresh setup finished. Sign out and in again to see every change.' -ForegroundColor Green\nif ($env:AI_SELF) { Read-Host 'Press Enter to close' | Out-Null }";
-const FRESH_KEY = "app-installer-fresh";
-const FRESH_OPTS = [
-  ["ads", true, "Turn off ads and suggestions", "Suggested apps in Start, tips, lock screen ads, the advertising ID and the “Let's finish setting up your device” screens."],
-  ["search", true, "Simple search", "A small search icon instead of the wide search box, and no Bing web results when searching in Start."],
-  ["taskbar", true, "Tidy the taskbar", "Hides Task view, Chat and Widgets (Windows 11) or News and interests (Windows 10)."],
-  ["left", false, "Start button on the left (Windows 11)", "For customers used to Windows 10."],
-  ["explorer", true, "File Explorer", "Shows file extensions, opens on This PC, and puts a This PC icon on the desktop."],
-  ["power", true, "Power and sleep", "Desktops: screen off after 15 minutes and never sleep. Laptops: 15/30 minutes plugged in, 5/15 on battery."],
-  ["time", true, "Time zone and clock", "Sets the time zone automatically and syncs the clock."],
-  ["khmer", true, "Khmer keyboard", "Adds the Khmer Unicode (NIDA) keyboard next to the one already there. Windows key + Space switches between them. Windows stays in the same language."],
-  ["privacy", true, "Privacy", "No tailored ads from diagnostic data, and websites cannot read the language list."],
-  ["edge", true, "Quiet Edge", "Skips Edge's first-run pages and stops its pop-up promotions."]
-];
-function freshOpts(){
-  let v = {}; try { v = JSON.parse(localStorage.getItem(FRESH_KEY)) || {}; } catch(e) {}
-  const o = {}; FRESH_OPTS.forEach(([k, d]) => o[k] = typeof v[k] === "boolean" ? v[k] : d); return o;
-}
-function freshScript(){
-  const o = freshOpts();
-  return ["# Fresh-Setup.cmd - App Installer",
-    "$Opt = @{ " + FRESH_OPTS.map(([k]) => `${k} = $${o[k]}`).join("; ") + " }",
-    psShopFn(), PS_FRESH].join("\n");
-}
-function renderFresh(){
-  if (os !== "win") { panel.append(el("p", {className:"note"}, "Fresh Windows setup is for Windows PCs. Switch to Windows to use it.")); return; }
-  panel.append(el("p", {className:"note"}, "Run it right after installing Windows (or on a new PC), signed in as the customer, before restoring their files. Tick what you want:"));
-  const ul = el("ul", {className:"tunelist"}), o = freshOpts();
-  FRESH_OPTS.forEach(([k, , label, help]) => {
-    const li = el("li"), lab = el("label"), cb = el("input", {type:"checkbox", checked: o[k]});
-    cb.onchange = () => { const n = freshOpts(); n[k] = cb.checked; try { localStorage.setItem(FRESH_KEY, JSON.stringify(n)); } catch(e) {} renderInstall(); };
-    const txt = el("span", {}, label); txt.append(el("small", {}, help));
-    lab.append(cb, txt); li.append(lab); ul.append(li);
-  });
-  panel.append(ul);
-  panel.append(el("p", {className:"note"}, "It only changes settings: nothing is installed or removed, and everything can be changed back in Settings. The customer's account must be an administrator (the first account on a new PC always is). A Setup report is saved on the Desktop. The screen flickers once when the taskbar restarts."));
-  const body = () => asCmd(freshScript(), true);
-  const row = el("div", {className:"row"});
-  const d = el("button", {className:"btn primary", type:"button"}, "Download Fresh-Setup.cmd"); d.onclick = () => download("Fresh-Setup.cmd", body());
-  const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
-  EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row);
-  if (EMBEDDED) panel.append(el("p", {className:"note"}, "Paste it into Notepad and save it as Fresh-Setup.cmd (Save as type: All files)."));
-  const det = el("details"); det.append(el("summary", {}, "Show the script")); det.append(el("pre", {}, body())); panel.append(det);
-  panel.append(shopField());
-}
-
-/* ---------- USB toolkit: one Start.cmd with a menu ---------- */
-const b64 = t => btoa(unescape(encodeURIComponent(t)));
-function healthJob(){
-  return [PS_HEALTH, PS_SPEED, psShopFn(),
-    "Write-Host 'Checking this PC...' -ForegroundColor Cyan",
-    "$health = @(Get-PcHealth); $speed = @(Invoke-SpeedTest $env:AI_DIR)",
-    "$now = Get-Date",
-    "$lines = @(Get-ShopHeader 'PC health report') + @(('=' * 60), \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '') + $health + @('', 'SPEED TEST') + $speed",
-    "$lines | ForEach-Object { Write-Host $_ }",
-    "$f = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Health report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"",
-    "try { Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop; Write-Host ''; Write-Host \"Report saved on the Desktop: $(Split-Path $f -Leaf)\" -ForegroundColor Cyan } catch {}",
-    "if ($env:AI_SELF) { Read-Host 'Press Enter to go back' | Out-Null }"].join("\n");
-}
-function removeJob(){
-  return [PS_REMOVE, psShopFn(),
-    "$log = @(Invoke-RemovePrograms)",
-    "Write-Host ''; $log | ForEach-Object { Write-Host \"  $_\" }",
-    "if (-not ($log -match '^(Removed|Still)')) { if ($env:AI_SELF) { Read-Host 'Press Enter to go back' | Out-Null }; return }",
-    "$now = Get-Date",
-    "$lines = @(Get-ShopHeader 'Programs removed') + @(('=' * 60), \"PC name : $env:COMPUTERNAME\", ('Date    : ' + $now.ToString('yyyy-MM-dd HH:mm')), '') + $log",
-    "$f = Join-Path ([Environment]::GetFolderPath('Desktop')) \"Remove report $env:COMPUTERNAME $($now.ToString('yyyy-MM-dd HHmm')).txt\"",
-    "try { Set-Content -LiteralPath $f -Value $lines -Encoding UTF8 -ErrorAction Stop } catch {}",
-    "if ($env:AI_SELF) { Read-Host 'Press Enter to go back' | Out-Null }"].join("\n");
-}
-function toolkitPacks(){
-  const keep = os; os = "win";
-  try {
-    const mk = (title, ids) => { const list = ids.map(id => byId[id]).filter(a => a && a.win); return list.length ? {title: `${title} (${list.length} apps)`, body: script(list)} : null; };
-    const out = [];
-    const now = selectedAvail();
-    if (now.length) out.push({title: `Apps picked on the page (${now.length} apps)`, body: script(now)});
-    PACKS.forEach(p => out.push(mk(p.name, p.apps)));
-    myPacks().forEach(p => out.push(mk(p.name, p.apps)));
-    return out.filter(Boolean);
-  } finally { os = keep; }
-}
-function toolkitScript(){
-  const entry = (title, kind, body, admin) => `  @{ Title = ${psq(title)}; Kind = '${kind}'; Admin = $${!!admin}; B64 = '${body ? b64(body) : ""}' }`;
-  const packs = toolkitPacks();
-  return [
-    "# Start.cmd - App Installer toolkit. Double-click it on your USB stick for a menu of every job.",
-    "# Made on " + new Date().toLocaleDateString("en-CA") + " with the packs, tune-up and backup choices from the page.",
-    "$ShopTitle = " + psq(shopName()),
-    "$Packs = @(",
-    packs.map(p => entry(p.title, "job", p.body, true)).join(",\n"),
-    ")",
-    "$Menu = @(",
-    [entry("Install apps (internet)", "packs", "", true),
-     entry("Install apps from this USB (offline)", "usb", "", false),
-     entry("Update & tune-up", "job", tuneScript(), true),
-     entry("Backup customer files (before a reinstall)", "job", backupScript(), true),
-     entry("Restore customer files (after a reinstall)", "job", restoreScript(), false),
-     entry("Remove unwanted programs", "job", removeJob(), true),
-     entry("PC health + speed test", "job", healthJob(), true),
-     entry("Fresh Windows setup (after a reinstall)", "job", freshScript(), true)].join(",\n"),
-    ")",
-    PS_MENU
-  ].join("\n");
-}
-function renderToolkit(){
-  if (os !== "win") { panel.append(el("p", {className:"note"}, "The USB toolkit is for Windows PCs. Switch to Windows to make one.")); return; }
-  panel.append(el("p", {className:"note"}, "One file for your USB stick instead of many. Double-click Start.cmd at the customer's PC and pick a job from the menu:"));
-  const ol = el("ol", {className:"usbsteps"});
-  ["Install apps (internet): choose Basic PC, Office, Student, Gamer, Repair shop, Developer, or the apps picked on this page",
-   "Install apps from this USB (offline): runs Install-from-USB if the stick has offline installers",
-   "Update & tune-up, with your choices from Tune-up",
-   "Backup and Restore customer files, with your choices from Backup",
-   "Remove unwanted programs (it lists them and asks first)",
-   "PC health + speed test: run it when the PC comes in and again after your work, and the report shows before and after",
-   "Fresh Windows setup, with your choices from Fresh Windows"].forEach(t => ol.append(el("li", {}, t)));
-  panel.append(ol);
-  panel.append(el("p", {className:"note"}, "Jobs that need administrator rights ask for Yes and open in their own window. Make a new Start.cmd after you change the tune-up, backup or fresh setup choices, or shop details."));
-  const body = () => asCmd(toolkitScript(), false);
-  const row = el("div", {className:"row"});
-  const d = el("button", {className:"btn primary", type:"button"}, "Download Start.cmd"); d.onclick = () => download("Start.cmd", body());
-  const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
-  EMBEDDED ? row.append(c) : row.append(d, c);
-  panel.append(row);
-  if (EMBEDDED) panel.append(el("p", {className:"note"}, "Paste it into Notepad and save it on the stick as Start.cmd (Save as type: All files)."));
-  panel.append(shopField());
-}
-function renderAuto(list, sys){
-  if (tab === "usb") { renderUsb(list); return; }
-  const mas = os === "mac" ? list.filter(isMas) : [], dl = os === "mac" ? list.filter(isDl) : [];
-  if (tab !== "ninite" && mas.length) panel.append(el("p", {className:"note warn"}, "From the Mac App Store, so sign in to the App Store on this Mac first: " + mas.map(a=>a.name).join(", ")));
-  if (tab === "cmd" && dl.length) {
-    panel.append(el("p", {className:"note warn"}, "Use the Install file tab for these: " + dl.map(a=>a.name).join(", ")));
-    if (dl.length === list.length) return;
-  }
-  if (tab === "cmd") {
-    panel.append(el("p", {className:"note"}, os === "win"
-      ? "Open PowerShell as administrator (right-click Start → Terminal (Admin)) and paste this. It uses winget, which comes with Windows 10 and 11, and Chocolatey for a few apps."
-      : "Open Terminal and paste this. It needs Homebrew; if you don't have it, use the Install file tab, which sets it up first."));
-    panel.append(el("pre", {}, command()));
-    const row = el("div", {className:"row"});
-    const c = el("button", {className:"btn primary", type:"button"}, "Copy command");
-    c.onclick = () => copy(command());
-    row.append(c);
-    if (os === "mac") { const h = el("button", {className:"btn", type:"button"}, "Copy Homebrew setup"); h.onclick = () => copy(BREW_INSTALL); row.append(h); }
-    panel.append(row);
-  } else if (tab === "ninite") {
-    if (os !== "win") { panel.append(el("p", {className:"note warn"}, "Ninite only makes Windows installers. Switch to Windows, or use the command or script for Mac.")); }
-    else {
-      const url = niniteUrl();
-      const nin = list.filter(a => a.ninite), not = list.filter(a => !a.ninite);
-      if (!url) panel.append(el("p", {className:"note warn"}, "None of your picked apps are on Ninite. Use the command or script instead."));
-      else {
-        panel.append(el("p", {className:"note"}, `Ninite covers ${nin.length} of your ${list.length} apps. It downloads one installer that sets them all up silently with no toolbars.`));
-        panel.append(el("pre", {}, url));
-        const row = el("div", {className:"row"});
-        const a = el("a", {className:"btn primary", href:url, target:"_blank", rel:"noopener"}, "Get Ninite installer");
-        const c = el("button", {className:"btn", type:"button"}, "Copy link"); c.onclick = () => copy(url);
-        row.append(a, c); panel.append(row);
-        if (not.length) panel.append(el("p", {className:"note warn"}, "Not on Ninite (use the command for these): " + not.map(a=>a.name).join(", ")));
-      }
-    }
-  } else {
-    const win = os === "win";
-    const fname = win ? "Install-Apps.cmd" : "install-apps.sh";
-    const body = () => win ? asCmd(script(), true) : script();
-    panel.append(el("p", {className:"note"}, EMBEDDED
-      ? (win
-        ? `Copy the script, paste it into Notepad and save it as ${fname} (set “Save as type” to All files). On the customer's PC, double-click it and click Yes. It installs each app, then saves a report on the Desktop.`
-        : `Copy the script, paste it into a new file named ${fname} in Downloads, then in Terminal run: bash ~/Downloads/${fname} It installs Homebrew if needed, then each app, then saves a report on the Desktop.`)
-      : (win
-        ? "Download it onto your USB stick, then on the customer's PC double-click it and click Yes on the admin prompt. It installs each app and saves a report on the Desktop. If Windows shows “Windows protected your PC”, click More info → Run anyway."
-        : "Download, then in Terminal run: bash ~/Downloads/install-apps.sh It installs Homebrew if needed, then each app, then saves a report on the Desktop.")));
-    
-    const row = el("div", {className:"row"});
-    const d = el("button", {className:"btn primary", type:"button"}, "Download " + fname);
-    d.onclick = () => download(fname, body());
-    const c = el("button", {className: EMBEDDED ? "btn primary" : "btn", type:"button"}, "Copy script"); c.onclick = () => copy(body());
-    const box = codeBox(body()), more = el("div", {className:"row"});
-    if (EMBEDDED) row.append(c); else {
-      row.append(d); more.append(c);
-      if (win) { const p = el("button", {className:"btn", type:"button"}, "Download as .ps1"); p.onclick = () => download("install-apps.ps1", script()); more.append(p); }
-      box.append(more);
-    }
-    panel.append(row, box);
-  }
-  if (tab === "script") panel.append(shopField());
-}
-
+function el(tag, props = {}, text){ const e = document.createElement(tag); Object.assign(e, props); if (text != null) e.textContent = text; return e; }
 /* ---------- helpers ---------- */
-let toastT;
-const topLayer = () => [...document.querySelectorAll("dialog[open]")].pop() || document.body;  // a page under an open panel can't be used
-function toast(msg){ const t = document.getElementById("toast"); topLayer().append(t); void t.offsetWidth; t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 1600); }
-async function copy(text){
-  try { await navigator.clipboard.writeText(text); toast("Copied"); }
-  catch(e){ const ta = el("textarea"); ta.value = text; topLayer().append(ta); ta.select(); try{document.execCommand("copy"); toast("Copied");}catch(_){toast("Copy failed");} ta.remove(); }
-}
-function download(name, text){
-  const body = (name.endsWith(".ps1") ? "\uFEFF" : "") + text.replace(/\n/g, os === "win" ? "\r\n" : "\n");
-  const blob = new Blob([body], {type:"text/plain"});
-  const a = el("a", {href:URL.createObjectURL(blob), download:name});
-  topLayer().append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+let toastT, copiedT;
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1600); }
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch(e) {}
+  const ta = el("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch(e) {}
+  ta.remove(); return ok;
 }
 
 /* ---------- wire up ---------- */
+document.getElementById("goBtn").onclick = async () => {
+  const b = document.getElementById("goBtn"), ok = await copyText(command(selectedAvail()));
+  b.focus(); openPicks(true);  // on small screens this shows the steps
+  b.textContent = ok ? "Copied" : "Copy command";
+  if (!ok) {  // copying is blocked here: show the command, selected, ready for Ctrl+C
+    document.getElementById("cmdBox").open = true; getSelection().selectAllChildren(document.getElementById("cmd")); toast(`Press ${/Mac/.test(navigator.platform) ? "⌘" : "Ctrl+"}C to copy`);
+  }
+  clearTimeout(copiedT); copiedT = setTimeout(() => { b.textContent = "Copy command"; }, 2000);
+};
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { os = b.dataset.os; if (cat && !here(cat).length) cat = ""; refresh(); });
 document.getElementById("q").addEventListener("input", refresh);
 document.getElementById("pickToggle").onclick = () => { if (selectedAvail().length) openPicks(!rt.classList.contains("open")); };
 document.addEventListener("keydown", e => {  // "/" jumps to the search, Esc empties it
   const q = document.getElementById("q");
-  if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && !document.querySelector("dialog[open]")) { e.preventDefault(); q.focus(); }
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
   if (e.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; refresh(); }
 });
-document.querySelectorAll("dialog").forEach(d => {
-  d.querySelector("[data-close]").onclick = () => d.close();
-  d.addEventListener("click", e => { if (e.target === d) { const b = d.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close(); } });
-  d.addEventListener("close", () => document.body.append(document.getElementById("toast")));
-});
-document.querySelectorAll("[data-job]").forEach(b => b.onclick = () => openPanel(b.dataset.job));
 /* Two clicks to clear (no pop-up confirm, which some viewers block). */
 let clearArmed = null;
 document.getElementById("clearBtn").onclick = () => {
@@ -2222,11 +1501,8 @@ document.getElementById("clearBtn").onclick = () => {
     return;
   }
   clearTimeout(clearArmed); clearArmed = null; b.textContent = "Clear all"; b.classList.remove("armed");
-  ticked.clear(); dlg.close(); refresh(); toast("List cleared");
+  ticked.clear(); refresh(); toast("List cleared");
 };
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.tab; renderInstall(); save(); });
-document.getElementById("goBtn").onclick = () => openPanel(null);
-
 /* ---------- app packs ---------- */
 const PACKS = [
   {id:"basic", name:"Basic PC", apps:["google-chrome","firefox","vlc","7-zip","adobe-acrobat-reader","zoom","anydesk","vc-redist-2015-x64","vc-redist-2015-x86","net-desktop-runtime-8-x64"]},
@@ -2277,13 +1553,9 @@ async function loadAppCheck(){
   if (!r || !r.checked) return;
   const run = el("a", {href: "https://github.com/Sanlong-15/app-installer/actions/workflows/app-check.yml", target: "_blank", rel: "noopener"}, "check again");
   box.textContent = "";
-  if (!r.problems || !r.problems.length) {
-    document.getElementById("appCheckOk").append(`Every app name was checked on ${new Date(r.checked + "T00:00").toLocaleDateString(undefined, {day:"numeric", month:"long", year:"numeric"})} and still works. `, run); run.textContent = "Check again"; return;
-  } else {
-    box.classList.add("warn");
-    box.append(`⚠ App name check ${r.checked}: ${r.problems.length} app name(s) changed, so they may fail to install: ` +
-      r.problems.map(p => `${p.name} (${p.kind}${p.new ? ", now " + p.new : ""})`).join(", ") + ". Leave them out for now and ask for a page update. (", run, ")");
-  }
+  if (!r.problems || !r.problems.length) return;
+  box.append(`App name check ${r.checked}: ${r.problems.length} app name(s) changed, so they may fail to install: ` +
+    r.problems.map(p => `${p.name} (${p.kind}${p.new ? ", now " + p.new : ""})`).join(", ") + ". Leave them out for now and ask for a page update. (", run, ")");
   box.hidden = false;
 }
 function applySharedLink(){
@@ -2297,36 +1569,7 @@ function applySharedLink(){
   try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
   setTimeout(() => toast(`Opened a shared list of ${ids.length} apps`), 300);
 }
-
-/* ---------- shop details + QR card ---------- */
-const shopForm = document.getElementById("shopForm");
-const shopDlg = document.getElementById("shopDlg");
-function renderShop(){
-  const i = shopInfo(), line = document.getElementById("shopLine"), more = [i.phone, i.address, i.web].filter(Boolean);
-  line.textContent = ""; line.append(el("b", {}, i.name)); more.forEach(x => line.append(el("span", {}, x)));
-  document.getElementById("pcName").textContent = i.name;
-  document.getElementById("pcContact").textContent = [i.phone, i.address].filter(Boolean).join(" · ");
-}
-function openShopForm(){
-  const i = shopInfo();
-  document.getElementById("shName").value = i.name; document.getElementById("shPhone").value = i.phone;
-  document.getElementById("shAddr").value = i.address; document.getElementById("shWeb").value = i.web;
-  shopDlg.showModal(); document.getElementById("shName").focus();
-}
-document.getElementById("shopBtn").onclick = openShopForm;
-shopForm.addEventListener("submit", e => {
-  e.preventDefault();
-  const v = {name: cleanField(document.getElementById("shName").value, 40), phone: cleanField(document.getElementById("shPhone").value, 40),
-             address: cleanField(document.getElementById("shAddr").value, 80), web: cleanField(document.getElementById("shWeb").value, 80)};
-  try { localStorage.setItem(SHOPINFO_KEY, JSON.stringify(v)); } catch(err) { toast("This browser can't save shop details"); return; }
-  renderShop(); if (dlg.open) renderInstall(); shopDlg.close(); toast("Shop details saved");
-});
-document.getElementById("printQrBtn").onclick = () => {
-  renderShop();
-  try { window.print(); } catch(e) { toast("Printing is blocked here. Open the page from its website to print."); }
-};
-
-build(); applySharedLink(); loadAppCheck(); renderShop(); refresh();
+build(); applySharedLink(); loadAppCheck(); refresh();
 window.addEventListener("hashchange", () => { if (/[#&]apps=/.test(location.hash)) { applySharedLink(); refresh(); } });
 </script>
 </body>

@@ -65,6 +65,6 @@ while ($true) {
   } elseif ($m.Kind -eq 'usb') {
     $u = Join-Path $here 'Install-from-USB.ps1'
     if (Test-Path -LiteralPath $u) { & $PsExe -NoProfile -ExecutionPolicy Bypass -File $u }
-    else { Write-Host 'No offline installers on this stick yet. Make them at the shop with Make-Offline-USB.cmd (page: Offline USB tab).' -ForegroundColor Yellow }
+    else { Write-Host 'No offline installers on this stick yet. At the shop, with internet, run Make-Offline-USB.cmd on this stick.' -ForegroundColor Yellow }
   } else { Invoke-Job $m.Title $m.B64 $m.Admin }
 }
