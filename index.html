@@ -162,6 +162,8 @@ summary:hover{color:var(--ink)}
   .rt h2{margin:0;font-size:17px}
   .toggle{display:block;grid-column:1;grid-row:1;width:100%;padding:9px 0;font-size:17px;font-weight:700}
   .toggle::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 11px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(-45deg)}
+  .toggle:disabled{color:var(--mut);cursor:default}
+  .toggle:disabled::after{display:none}
   .rt.open .toggle::after{transform:rotate(135deg);margin-bottom:5px}
   .rt h2,.rt .hint,.rt .jobs{display:none}
   .go{grid-column:2;grid-row:1;width:auto;padding:12px 30px}
@@ -189,6 +191,11 @@ summary:hover{color:var(--ink)}
   .topjobs{margin:0 -16px 12px;padding:0 16px}
   .grid{grid-template-columns:1fr}
   section.cat h2{padding:0 6px}.app{padding:8px 6px}
+}
+@media (max-width:360px){
+  .find{gap:8px}
+  .find input{padding:11px 10px}
+  .seg button{padding:7px 8px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog{animation:none!important;transition:none!important}}
 
@@ -1461,7 +1468,7 @@ function refresh(){
     empty.append(el("small", {}, also.length ? `Only for ${os === "win" ? "Mac" : "Windows"}: ${also.map(a => a.name).join(", ")}.` : "Check the spelling, or type only the first letters."));
   }
   const total = here().length;
-  document.getElementById("q").placeholder = `Search ${total} apps`;
+  document.getElementById("q").placeholder = innerWidth < 370 ? "Search apps" : `Search ${total} apps`;
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
   document.querySelectorAll(".winonly").forEach(b => b.hidden = os !== "win");
   document.getElementById("packBtns").hidden = !!(q || cat);
@@ -1474,7 +1481,7 @@ const X_ICON = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stro
 function renderPicks(picked){
   const n = picked.length, ul = document.getElementById("picks"), title = n ? `${n} app${n > 1 ? "s" : ""} picked` : "No apps picked yet";
   const at = [...ul.querySelectorAll("button")].indexOf(document.activeElement);
-  document.getElementById("pickH").textContent = title; document.getElementById("pickToggle").textContent = title;
+  document.getElementById("pickH").textContent = title; document.getElementById("pickToggle").textContent = title; document.getElementById("pickToggle").disabled = !n;
   document.getElementById("pickHint").hidden = n > 0;
   document.getElementById("goBtn").disabled = !n; document.getElementById("keep").hidden = !n;
   if (!n) { openPicks(false); }
@@ -1919,7 +1926,7 @@ function renderTune(){
   EMBEDDED ? row.append(c) : row.append(d, c); panel.append(row, codeBox(body()));
   panel.append(el("p", {className:"note"}, EMBEDDED
     ? "Paste the script into Notepad and save it as Tune-Up.cmd (Save as type: All files). Double-click it on the customer's PC and click Yes."
-    : "Double-click Tune-Up.cmd on the customer's PC and click Yes. If Windows shows “Windows protected your PC”, click More info → Run anyway. Tip: install apps first, then run the tune-up so they are updated too. Run it from your USB stick to add it to the job log."));
+    : "Double-click Tune-Up.cmd on the customer's PC and click Yes. If Windows shows “Windows protected your PC”, click More info → Run anyway. Tip: install apps first, then run the tune-up so they are updated too. Run it from your USB stick, so its speed test is saved for the before and after comparison."));
   panel.append(shopField());
 }
 /* ---------- backup & restore ---------- */
